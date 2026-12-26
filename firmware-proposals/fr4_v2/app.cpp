@@ -371,7 +371,11 @@ static void onKey(const KeyEvent& e) {
       wake();
       // HF-25: A, B and 5 act and wake; every other key only wakes
       bool passes = !m.locked && isPlayerScreen() && (e.key == 'A' || e.key == 'B' || e.key == '5');
-      if (!passes) { consumed[i] = true; return; }
+      if (!passes) {
+        consumed[i] = true;
+        if (m.locked) toast("Keys locked", "Hold * to unlock");
+        return;
+      }
     } else {
       wake();
     }
@@ -422,8 +426,11 @@ static void onAudio(const AudioEvent& e) {
   switch (e.type) {
     case AudioEvType::BtLinkChanged:
       if ((BtLink)e.a == BtLink::Connected) {
-        if (vol > VOL_BOOT_CAP) vol = VOL_BOOT_CAP;          // HF-31
-        if (m.source == Source::Bluetooth) { applyVolume(); audioRampFromMute(); }
+        if (m.source == Source::Bluetooth) {
+          if (vol > VOL_BOOT_CAP) vol = VOL_BOOT_CAP;        // HF-31
+          applyVolume();
+          audioRampFromMute();
+        }
         toast("Phone connected");
       } else {
         toast("Phone disconnected");
@@ -441,6 +448,9 @@ static void onAudio(const AudioEvent& e) {
       showHud();
       break;
     }
+    case AudioEvType::BtPlayChanged:
+      if (m.source == Source::Bluetooth && (PlayState)e.a == PlayState::Playing) audioRampFromMute();   // HF-32
+      break;
     case AudioEvType::BtStartedInactive:
       if (m.source != Source::Synth) toast("Phone is playing", "D: switch source");
       break;

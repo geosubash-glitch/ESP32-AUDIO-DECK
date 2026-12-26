@@ -16,3 +16,18 @@
 - Standards read via secondary sources: ISO 9241-410/-303, MIL-STD-1472H, H.870 figures. Verify before external use.
 - Casing / aesthetics teams still to pick up HF-02..05, HF-11..13 (not started yet).
 - No user testing yet.
+
+# ixd-implementation status
+
+## Done
+- interaction-spec.md: states, state diagram, key map per state, timing and sounds, screen grid and layouts with coordinates, messages.
+- screens/: 17 screen renders from the firmware's own drawing code (screens/render/build.sh regenerates them).
+- firmware-proposals/fr4_v2/: v2 sketch. Compiles with ESP32 core 3.3.13 for both the v2 PCB profile and the v1 perfboard profile, no warnings from sketch files. Not run on hardware.
+- ixd-report.md: decisions with reasons, v1 to v2 changes, hardware test plan, open questions.
+- Agreed with pcb-electrical: pin map adopted unchanged; BAT54WS Schottky key diodes (1N4148 margin to VIL was ~0.1 V); buzzer CMT-8504 at 4 kHz; battery divider 470k/470k.
+- Agreed with aesthetics / pcb-layout: board key words PREV PLAY NEXT VOL+ VOL- VIEW SOURCE MUTE MENU (+ HOLD LOCK).
+
+## Open
+- Owner: synth layout Rising (default) or Phone; Bluetooth name "FR4 Deck".
+- Hardware tests T1 to T12 in ixd-report.md; synth latency and CPU not measured.
+- dBA calibration of volume steps (HF-35); battery curve of the real cell.

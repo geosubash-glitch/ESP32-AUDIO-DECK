@@ -305,8 +305,9 @@ static bool startTrack(int i, bool play) {
     if (openTrack(j)) {
       sIndex = j;
       setSdTitle(j);
-      if (play) { sSdPlay = PlayState::Playing; audioRampFromMute(); }
-      else sSdPlay = PlayState::Paused;
+      // no ramp here: track changes while playing start at full level (gapless albums stay intact);
+      // ramps are for resume, boot and source switch (HF-32)
+      sSdPlay = play ? PlayState::Playing : PlayState::Paused;
       postEvent(AudioEvType::SdTrackChanged);
       return true;
     }
@@ -334,7 +335,7 @@ static void sdHandle(const SdMsg& m) {
       if (!ready) return;
       if (sSdPlay == PlayState::Playing) startFadeToPause();
       else if (sIndex >= 0 && sFile) { sSdPlay = PlayState::Playing; audioRampFromMute(); postEvent(AudioEvType::SdTrackChanged); }
-      else startTrack(0, true);
+      else if (startTrack(0, true)) audioRampFromMute();
       break;
     case SdCmd::Pause:
       if (sSdPlay == PlayState::Playing) startFadeToPause();

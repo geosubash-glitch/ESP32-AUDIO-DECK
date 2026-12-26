@@ -3,16 +3,16 @@
 #include "config_ux.h"
 #include <esp_sleep.h>
 
-static uint32_t sLastSample = 0, sLastAdc = 0;
+[[maybe_unused]] static uint32_t sLastSample = 0, sLastAdc = 0;
 static int32_t sAvg = -1;
-static uint32_t sAcc = 0;
-static uint8_t sN = 0;
-static bool sJack = true, sJackRaw = true;
-static uint32_t sJackSince = 0;
+[[maybe_unused]] static uint32_t sAcc = 0;
+[[maybe_unused]] static uint8_t sN = 0;
+[[maybe_unused]] static bool sJack = true, sJackRaw = true;
+[[maybe_unused]] static uint32_t sJackSince = 0;
 
 // ASSUMPTION: generic Li-ion open-circuit-ish curve at light load; replace with a measured
 // discharge curve of the chosen cell (pcb-electrical) before release.
-static int8_t pctFromMv(int mv) {
+[[maybe_unused]] static int8_t pctFromMv(int mv) {
   static const int16_t mvT[] = {3300, 3450, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200};
   static const int8_t pT[]   = {   0,    5,   10,   20,   35,   50,   65,   80,   90,  100};
   if (mv <= mvT[0]) return 0;

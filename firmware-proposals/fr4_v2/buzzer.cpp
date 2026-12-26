@@ -32,7 +32,7 @@ static void step(void*) {
   const Step& s = p[sIdx];
   if (s.ms == 0) { out(0); sPat = nullptr; return; }
   out(s.hz);
-  sIdx++;
+  sIdx = sIdx + 1;
   esp_timer_start_once(sTimer, (uint64_t)s.ms * 1000);
 }
 

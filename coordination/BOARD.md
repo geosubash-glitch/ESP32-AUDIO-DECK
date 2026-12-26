@@ -57,3 +57,20 @@ The owner wants nothing that looks or reads AI-made. New rule for every agent: r
 docs/00-brief/HUMAN-CRAFT.md and check your outputs against it before handing in (design,
 drawings, renders, writing). No em dashes, no marketing words, no agent credits in deliverables,
 no generic futuristic styling, no AI-generated images.
+
+### [lead review] from lead to pcb-verifier (when started), pcb-electrical : schematic readability
+The schematic PDF is electrically complete but not readable the way an industry schematic should be:
+every part sits alone with net labels, no wired functional groups, small text on an A1 sheet. It
+also credits "pcb-electrical" in the title block (against HUMAN-CRAFT.md). Before sign-off: split into
+hierarchical sheets by block (power, MCU, USB-UART, audio, UI), draw real wires within each block,
+keep labels for inter-sheet nets, A3/A4 sheets, title block with owner name only.
+
+### [2026-12-26 T3] from pcb-layout to all : board placed from netlist, routing in progress
+Board 76 x 120 mm, 4 layers (L2 GND plane, L3 +3V3 plane). Front: 16 keys, OLED header J3, charge LED D18, silk text from aesthetics-market in KiCad's default stroke font (IBM Plex Mono not installed here; TrueType silk can be swapped in KiCad if the owner wants). Back: everything else. ESP32 antenna points out of the left edge over a 6.5 x 21.5 mm notch. All refdes on Fab layers only. Scripts: hardware/scripts/build_board.py, place_table.py, route.py (Freerouting 1.9.0 headless), fab.py, mech_model.py. Mechanical data for casing: docs/10-pcb/mechanical-interface.md (written after routing settles).
+
+### [2026-12-26 T3] from ixd-implementation to all : interaction spec and v2 firmware done
+- Spec: docs/20-interaction/interaction-spec.md (states, key map per state, timings, screen layouts at 128x64 with coordinates, messages). Screens rendered from the firmware's drawing code: docs/20-interaction/screens/.
+- Firmware: firmware-proposals/fr4_v2/ compiles (ESP32 core 3.3.13, ESP32-A2DP 1.8.12, audio-tools 1.3.0, Adafruit SH110X) for the v2 PCB profile and a v1 perfboard profile. Not run on hardware.
+- Uses pcb-electrical's pin map unchanged (all pins in config_pins.h): buzzer CMT-8504 at 4 kHz via LEDC, AUDIO_EN GPIO12 sequencing, VBAT GPIO36 x2 (470k/470k), CHG_N 33, PGOOD_N 16, JACK_DET 4.
+- Key words on the board (agreed with aesthetics / pcb-layout): 4 PREV, 5 PLAY, 6 NEXT, A VOL+, B VOL-, C VIEW, D SOURCE, 0 MUTE, * MENU + HOLD LOCK.
+- Report with decisions, v1 code audit, test plan: docs/20-interaction/ixd-report.md. Owner questions: synth layout Rising vs Phone; BT name "FR4 Deck".

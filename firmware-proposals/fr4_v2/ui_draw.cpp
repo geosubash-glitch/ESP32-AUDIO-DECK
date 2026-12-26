@@ -250,7 +250,7 @@ static void synth(Adafruit_GFX& g, const UiModel& m) {
     }
   }
   if (m.shiftHeld) {
-    char f[22];
+    char f[32];
     snprintf(f, sizeof f, "D+A/B volume   %2u/%u", m.volStep, m.volMax);
     footer(g, f);
   } else {

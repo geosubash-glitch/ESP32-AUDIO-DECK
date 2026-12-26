@@ -1,8 +1,9 @@
 // FR4 Deck v2 - audio: one output path for all sources (HF-30).
 //
-//   A2DP sink ---> btPort  --\
-//   SD WAV reader -> sdPort --+--> [active-source gate] -> level meter -> volume/ramp -> I2S -> PCM5102A
-//   synth -------> synPort --/
+//   A2DP sink     -> btPort  -.
+//   SD WAV reader -> sdPort  --+-> active-source gate -> level meter -> volume/ramp -> I2S -> PCM5102A
+//   synth         -> synPort -'
+
 //
 // The Bluetooth stack stays up in every mode (no a2dp end()/start() cycles; v1 never restarted
 // A2DP after SD mode). Inactive sources are gated: their data is dropped.

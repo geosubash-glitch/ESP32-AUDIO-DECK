@@ -3,8 +3,10 @@
 #include "config_ux.h"
 #include <esp_sleep.h>
 
-static uint32_t sLastSample = 0;
+static uint32_t sLastSample = 0, sLastAdc = 0;
 static int32_t sAvg = -1;
+static uint32_t sAcc = 0;
+static uint8_t sN = 0;
 static bool sJack = true, sJackRaw = true;
 static uint32_t sJackSince = 0;
 
@@ -37,6 +39,17 @@ void powerBegin() {
 
 bool powerUpdate(PowerState& s) {
   uint32_t now = millis();
+#if PIN_VBAT_SENSE >= 0
+  // one ADC sample every 50 ms (470k/470k + 100 nF divider wants >= 1 ms between samples)
+  if (sAvg < 0) {                       // first reading at boot
+    for (int i = 0; i < 16; i++) { sAcc += analogReadMilliVolts(PIN_VBAT_SENSE); delay(2); }
+    sN = 16;
+  } else if (now - sLastAdc >= 50) {
+    sLastAdc = now;
+    sAcc += analogReadMilliVolts(PIN_VBAT_SENSE);
+    sN++;
+  }
+#endif
   if (now - sLastSample < VBAT_SAMPLE_MS && sAvg >= 0) return false;
   sLastSample = now;
   PowerState old = s;
@@ -47,9 +60,9 @@ bool powerUpdate(PowerState& s) {
   s.charging = digitalRead(PIN_CHG_N) == LOW;
 #endif
 #if PIN_VBAT_SENSE >= 0
-  uint32_t acc = 0;
-  for (int i = 0; i < 16; i++) acc += analogReadMilliVolts(PIN_VBAT_SENSE);
-  int32_t mv = (int32_t)(acc / 16 * VBAT_DIVIDER);
+  if (sN == 0) return false;
+  int32_t mv = (int32_t)(sAcc / sN * VBAT_DIVIDER);
+  sAcc = 0; sN = 0;
   sAvg = sAvg < 0 ? mv : (sAvg * 3 + mv) / 4;        // light smoothing against load steps
   s.mv = sAvg;
   s.pct = pctFromMv(sAvg);

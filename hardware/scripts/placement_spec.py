@@ -8,7 +8,7 @@ BOARD_H = 120.0
 # Module is rotated so the antenna points out of the left edge (pcb-electrical suggestion): antenna edge
 # to OLED module ~14 mm, to key caps ~21 mm.
 NOTCH_W = 6.5
-NOTCH_H = 20.0
+NOTCH_H = 21.5
 
 # key grid: 12x12 tact, 16 mm pitch, A-D column +18 mm from column 3
 KEY_COL_X = [13.0, 29.0, 45.0, 63.0]
@@ -25,8 +25,8 @@ OLED_ACTIVE = (29.42, 14.7)
 OLED_ACTIVE_CENTER = (38.0, 20.0)    # ASSUMPTION: active area centred in module (varies by vendor)
 
 # ESP32-WROOM-32E module on the back side, rotated, antenna end at the left edge over the notch
-ESP32_BODY = (0.0, 1.0, 25.6, 19.0)  # x0, y0, x1, y1
-ANTENNA = (0.0, 1.0, 6.2, 19.0)
+ESP32_BODY = (0.0, 2.5, 25.6, 20.5)  # x0, y0, x1, y1
+ANTENNA = (0.0, 2.5, 6.2, 20.5)
 ANTENNA_KEEPOUT_MM = 15.0
 
 MOUNT_HOLES = [(3.5, 38.0), (72.5, 3.5), (3.5, 70.0), (72.5, 70.0), (22.0, 116.5), (72.5, 116.5)]

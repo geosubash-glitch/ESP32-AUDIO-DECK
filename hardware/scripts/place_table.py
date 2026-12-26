@@ -16,9 +16,11 @@ NETCLASSES = [  # name, width, clearance, via dia, via drill
     ("Rail", 0.3, 0.2, 0.6, 0.3),
     ("Audio", 0.3, 0.2, 0.6, 0.3),
     ("USB", 0.3, 0.15, 0.6, 0.3),
+    ("Plane", 0.3, 0.15, 0.6, 0.3),
 ]
 CLASS_OF = {
-    "Power": ["/VBUS", "/VBUS_C", "/VSYS", "/VBAT", "/VBAT_CONN", "/+3V3", "/GND"],
+    "Power": ["/VBUS", "/VBUS_C", "/VSYS", "/VBAT", "/VBAT_CONN"],
+    "Plane": ["/+3V3", "/GND"],
     "Rail": ["/+3V3_DAC", "/+3V3_HP", "/+3V3_DACD", "/TPA_HPVDD", "/TPA_HPVSS", "/DAC_VNEG", "/DAC_LDOO",
              "/DAC_CAPP", "/DAC_CAPM", "/TPA_CPP", "/TPA_CPN", "/BZ_P", "/BZ_N"],
     "Audio": ["/DAC_L", "/DAC_R", "/AMP_INL", "/AMP_INR", "/TPA_INLP", "/TPA_INLN", "/TPA_INRP", "/TPA_INRN",
@@ -80,7 +82,7 @@ def pad_xy(fp, num):
 
 # areas on the back that auto-placement must leave free (x0,y0,x1,y1)
 KEEP_FREE = [
-    (0.0, 19.0, 12.0, 34.0),   # board below the antenna end (RF clearance), see layout-rules.md section 4
+    (0.0, 20.5, 12.0, 35.5),   # board below the antenna end (RF clearance), see layout-rules.md section 4
 ]
 
 
@@ -99,6 +101,7 @@ class Placer:
         for p in fp.Pads():
             q = p.GetPosition() - pos
             d.setdefault(p.GetNumber(), []).append((pcbnew.ToMM(q.x), pcbnew.ToMM(q.y)))
+        d["__all__"] = [(pcbnew.ToMM((p.GetPosition() - pos).x), pcbnew.ToMM((p.GetPosition() - pos).y)) for p in fp.Pads()]
         return d
 
     def set(self, ref, x, y, rot=0, side="B"):
@@ -114,13 +117,8 @@ class Placer:
     def affine(self, ref):
         """f(lx, ly) -> board (x, y) for local (rot 0, unflipped) footprint coordinates."""
         fp = self.fps[ref]
-        pos = {}
-        for p in fp.Pads():
-            pos.setdefault(p.GetNumber(), []).append(xy(p.GetPosition()))
-        L, B = [], []
-        for num, lst in self.local[ref].items():
-            if num and num in pos and len(pos[num]) == len(lst) == 1:
-                L.append(lst[0]); B.append(pos[num][0])
+        L = self.local[ref]["__all__"]                      # pad order is stable
+        B = [xy(p.GetPosition()) for p in fp.Pads()]
         A = np.array([[lx, ly, 1.0] for lx, ly in L]); Bm = np.array(B)
         M, *_ = np.linalg.lstsq(A, Bm, rcond=None)
         return lambda lx, ly: tuple(np.array([lx, ly, 1.0]) @ M)
@@ -145,6 +143,9 @@ class Placer:
 
     def rect(self, ref):
         fp = self.fps[ref]
+        if ref == "U1":  # library courtyard includes the antenna clearance drawing; use the module body
+            x0, y0, x1, y1 = ESP32_BODY
+            return (x0, y0 - 0.3, x1 + 0.3, y1 + 0.3)
         bb = None
         for g in fp.GraphicalItems():
             if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
@@ -226,7 +227,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
 
     # ---- back: ESP32, antenna end at the left edge over the notch
     pl.orient("U1", "B", (0, 1), (1, 0))                    # local +y = away from the antenna
-    pl.align("U1", (0.0, -15.79), (0.0, 10.0))               # antenna end of the module at x = 0
+    pl.align("U1", (0.0, -15.79), (0.0, 11.5))               # antenna end of the module at x = 0
     pl.commit("U1")
 
     # audio corner (top right, back)
@@ -258,7 +259,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.align("J5", (0.0, 8.12), (-0.2, yd))
     pl.commit("J5")
     pl.set("BZ1", 29.0, 70.0, 0, "B"); pl.commit("BZ1")
-    pl.near("SW18", 31.0, 6.5); pl.near("SW19", 31.0, 14.0)
+    pl.near("SW18", 34.0, 6.0); pl.near("SW19", 34.0, 14.5)
 
     # ---- key diodes, under each key next to switch pin 1
     for n in range(1, 17):
@@ -319,11 +320,22 @@ SPECIAL_TARGET = {
     "C9": ("U5", "1", (0, 2.5)), "C10": ("U5", "5", (0, -2.5)),
     "R32": ("U6", "6", (-2.5, 0)), "R34": ("U6", "7", (-2.5, 0)),
     "R33": ("U6", "6", (-2.5, 2)), "R35": ("U6", "7", (-2.5, 2)),
-    "C29": ("U7", "2", (-3, 2)), "C30": ("U7", "3", (-3, 2)),
+    "C29": ("U7", "2", (-3, 2)),
+    "R28": ("U1", "30", (0, 2.5)), "R29": ("U1", "11", (0, -2.5)), "R30": ("U1", "10", (0, -2.5)),
+    "R31": ("U1", "36", (0, 2.5)), "C30": ("U7", "3", (-3, 2)),
 }
 
 
 def _target(pl, ref, comps, pinnet, fps):
+    t = _target0(pl, ref, comps, pinnet, fps)
+    x0, y0, x1, y1 = ESP32_BODY
+    if x0 - 0.5 <= t[0] <= x1 + 0.5 and y0 - 1 <= t[1] <= y1 + 0.5:
+        # U1 pins escape below the module (top-row pins via tented vias under the module edge)
+        return max(t[0], 13.5), y1 + 2.0
+    return t
+
+
+def _target0(pl, ref, comps, pinnet, fps):
     if ref in SPECIAL_TARGET:
         a, pin, (dx, dy) = SPECIAL_TARGET[ref]
         x, y = pad_xy(fps[a], pin)
@@ -407,3 +419,49 @@ def power_zones():
     full = [(NOTCH_W + 0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5),
             (0.5, NOTCH_H + 0.5), (NOTCH_W + 0.5, NOTCH_H + 0.5)]
     return [("/+3V3", pcbnew.In2_Cu, full, 0)]
+
+
+def preroute(b):
+    """ESP32 ground pad: 9 vias inside pad 39 to the L2 plane (heat + RF ground)."""
+    u1 = [f for f in b.GetFootprints() if f.GetReference() == "U1"][0]
+    gnd = b.GetNetsByName()["/GND"]
+    seen = set()
+    for p in u1.Pads():
+        if p.GetNumber() == "39":
+            x, y = xy(p.GetPosition())
+            k = (round(x, 1), round(y, 1))
+            if k in seen:
+                continue
+            seen.add(k)
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(p.GetPosition()); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
+            v.SetNet(gnd); v.SetLocked(True)
+            b.Add(v)
+            if len(seen) >= 9:
+                break
+
+
+def patch_dsn(path):
+    """inner layers are planes (L2 GND, L3 +3V3): no signal routing there."""
+    s = open(path).read()
+    for ln in ("In1.Cu", "In2.Cu"):
+        s = s.replace("(layer %s\n      (type signal)" % ln, "(layer %s\n      (type power)" % ln)
+    open(path, "w").write(s)
+
+
+def postroute(b):
+    gnd = b.GetNetsByName()["/GND"]
+    full = [(NOTCH_W + 0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5),
+            (0.5, NOTCH_H + 0.5), (NOTCH_W + 0.5, NOTCH_H + 0.5)]
+    for layer, name in ((pcbnew.F_Cu, "GND_F"), (pcbnew.B_Cu, "GND_B")):
+        z = pcbnew.ZONE(b)
+        z.SetLayer(layer); z.SetNet(gnd); z.SetAssignedPriority(0)
+        z.SetLocalClearance(mm(0.3)); z.SetMinThickness(mm(0.25))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetThermalReliefGap(mm(0.3)); z.SetThermalReliefSpokeWidth(mm(0.4))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        z.SetZoneName(name)
+        o = z.Outline(); o.NewOutline()
+        for x, y in full:
+            o.Append(mm(OX + x), mm(OY + y))
+        b.Add(z)

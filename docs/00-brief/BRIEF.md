@@ -56,4 +56,5 @@ an aesthetic/market position, and a casing designed around the PCB. All document
    Playwright/Chromium for rendering, web search/fetch for research. Headless only (use `xvfb-run`
    if a tool needs a display).
 6. Do not push, open PRs, or touch the portfolio repo. The lead (main session) commits.
-7. When finished, reply to the lead with: what you made (paths), key decisions, open risks.
+7. Follow docs/00-brief/HUMAN-CRAFT.md (owner: no AI-looking design or writing).
+8. When finished, reply to the lead with: what you made (paths), key decisions, open risks.

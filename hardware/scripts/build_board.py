@@ -168,7 +168,7 @@ def main():
 
     place_table.place(b, fps, comps, nets, pinnet, P)
 
-    gnd = netinfo.get("GND")
+    gnd = netinfo.get("/GND")
     add_holes(b, gnd)
     add_fiducials(b)
 
@@ -177,8 +177,8 @@ def main():
         rule_area(b, poly, allcu, nm)
 
     add_zone(b, gnd, pcbnew.In1_Cu, board_poly(0.5), 0, "GND_L2", thermal=False)
-    add_zone(b, gnd, pcbnew.F_Cu, board_poly(0.5), 0, "GND_F")
-    add_zone(b, gnd, pcbnew.B_Cu, board_poly(0.5), 0, "GND_B")
+    # F.Cu / B.Cu GND pours are added after routing (route.py -> place_table.postroute) so the
+    # autorouter does not see them as obstacles
     for net, layer, poly, prio in place_table.power_zones():
         if net in netinfo:
             add_zone(b, netinfo[net], layer, poly, prio, net + "_pour", thermal=False)

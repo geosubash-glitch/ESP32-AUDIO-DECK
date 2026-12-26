@@ -25,7 +25,7 @@ static bool sInit = false;
 static const float kAttack = 1.0f / (SYNTH_ATTACK_MS * SYNTH_SAMPLE_RATE / 1000.0f);
 static const float kRelease = 1.0f / (SYNTH_RELEASE_MS * SYNTH_SAMPLE_RATE / 1000.0f);
 
-static void init() {
+static void initTables() {
   for (int i = 0; i <= 256; i++) sSine[i] = sinf(2.0f * (float)M_PI * i / 256.0f);
   sInit = true;
 }
@@ -79,7 +79,7 @@ static inline float blep(float t, float dt) {
 }
 
 void synthRender(int16_t* out, int n) {
-  if (!sInit) init();
+  if (!sInit) initTables();
   int8_t target = sTarget;
   float level;
   Wave w = sWave;

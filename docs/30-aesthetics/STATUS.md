@@ -13,5 +13,5 @@
 - pcb-electrical: switch actuator height and battery size (drive thickness, HF-02).
 - OLED module glass outline (plate aperture, silk frame).
 - JLC live quote: is ENIG offered with black mask on 4-layer 1.6 mm.
-- Owner decisions: direction B, key legend typeface (Anybody vs mono), tray colour.
+- Owner decisions (2026-12-26): direction B approved; legends in IBM Plex Mono, no portfolio styling; tray warm grey (team pick, owner left it to us).
 - Not checked: BT receiver/DAC prices (FiiO BTR, Qudelix), Flipper official price, injection tooling cost, tinted MJF availability.

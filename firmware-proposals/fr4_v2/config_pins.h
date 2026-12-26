@@ -37,13 +37,14 @@
   #define KEY_ROWS_PINS    {34, 35, 39, 15}
   #define KEY_ROWS_INTERNAL_PULLUP 0
 
-  // ---- Passive magnetic buzzer MLT-8530 via NPN, LEDC tone ----
+  // ---- Passive magnetic buzzer CMT-8504-100-SMT (rated 4 kHz) via 10R + NPN, LEDC tone ----
   #define PIN_BUZZER       2    // strap pin, has pull-down; LOW at boot
   #define BUZZER_PASSIVE   1
-  #define BUZZER_FREQ_HZ   2700 // resonance of MLT-8530
+  #define BUZZER_FREQ_HZ   4000
+  #define BUZZER_DUTY      256  // of 1023: loudness, pcb-electrical suggests 10-50 %. ASSUMPTION: tune by ear
 
   // ---- Power ----
-  #define PIN_VBAT_SENSE   36   // ADC1_CH0, divider 100k/100k -> VBAT = 2 x Vadc
+  #define PIN_VBAT_SENSE   36   // ADC1_CH0, divider 470k/470k + 100 nF -> VBAT = 2 x Vadc
   #define VBAT_DIVIDER     2.0f
   #define PIN_CHG_N        33   // LOW = charging
   #define PIN_PGOOD_N      16   // LOW = USB power present
@@ -69,6 +70,7 @@
   #define PIN_BUZZER       4
   #define BUZZER_PASSIVE   0    // 5 V active buzzer on a GPIO
   #define BUZZER_FREQ_HZ   0
+  #define BUZZER_DUTY      0
   #define PIN_VBAT_SENSE   -1
   #define VBAT_DIVIDER     2.0f
   #define PIN_CHG_N        -1

@@ -60,8 +60,8 @@ pocket, and open with one screwdriver.
 | Screws | M3 stainless, countersunk or button | same |
 | Board | Black mask, white silk, ENIG or HASL | same |
 
-Typography: cap legends in Anybody (wide, OFL; the owner's portfolio type) unless the owner picks the
-monospace; cap height 4.5-5 mm. Board text is IBM Plex Mono (pcb-layout places it).
+Typography (owner decision 2026-12-26): cap legends in IBM Plex Mono, same as the board; no portfolio
+type or styling on the device. Cap height 4.5-5 mm. Board text is IBM Plex Mono (pcb-layout places it).
 
 ## 5. References (described and linked, not copied)
 

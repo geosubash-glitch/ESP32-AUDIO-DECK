@@ -8,9 +8,9 @@ struct Step { uint16_t hz; uint16_t ms; };   // hz 0 = silence
 static const Step kTick[]   = {{BUZZER_FREQ_HZ, TICK_MS}, {0, 0}};
 static const Step kDouble[] = {{BUZZER_FREQ_HZ, TICK_MS}, {0, 40}, {BUZZER_FREQ_HZ, TICK_MS}, {0, 0}};
 static const Step kMode[]   = {{BUZZER_FREQ_HZ, 100}, {0, 0}};
-static const Step kRefuse[] = {{1400, 160}, {0, 0}};
-static const Step kWarn[]   = {{2000, 80}, {0, 60}, {2000, 80}, {0, 0}};
-static const Step kBoot[]   = {{2000, 40}, {0, 30}, {BUZZER_FREQ_HZ, 60}, {0, 0}};
+static const Step kRefuse[] = {{BUZZER_FREQ_HZ / 2, 160}, {0, 0}};
+static const Step kWarn[]   = {{BUZZER_FREQ_HZ * 3 / 4, 80}, {0, 60}, {BUZZER_FREQ_HZ * 3 / 4, 80}, {0, 0}};
+static const Step kBoot[]   = {{BUZZER_FREQ_HZ * 3 / 4, 40}, {0, 30}, {BUZZER_FREQ_HZ, 60}, {0, 0}};
 
 static esp_timer_handle_t sTimer;
 static const Step* volatile sPat = nullptr;
@@ -19,7 +19,7 @@ static bool sEnabled = true, sSuppressed = false;
 
 static void out(uint16_t hz) {
 #if BUZZER_PASSIVE
-  if (hz) ledcWriteTone(PIN_BUZZER, hz);
+  if (hz) { ledcWriteTone(PIN_BUZZER, hz); ledcWrite(PIN_BUZZER, BUZZER_DUTY); }
   else ledcWrite(PIN_BUZZER, 0);
 #else
   digitalWrite(PIN_BUZZER, hz ? HIGH : LOW);   // active buzzer: fixed pitch

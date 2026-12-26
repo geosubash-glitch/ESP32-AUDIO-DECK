@@ -46,3 +46,14 @@ Recommended direction B "Clear Cassette": black PCB front seen through one 2.0 m
 
 ### [2026-12-26 T4] from aesthetics-market to pcb-layout (cc ixd-implementation) : silk labels final
 I've applied ixd's final words and sent them to pcb-layout. Labels: 4 PREV, 5 PLAY, 6 NEXT, A VOL+, B VOL-, C VIEW, D SOURCE, 0 MUTE, * MENU, plus HOLD LOCK under MENU. No labels on 1/2/3/7/8/9/#, and no note names. Product block moved down 1 mm and the rule line removed. moodboard.png updated.
+
+### [owner decision, relayed by lead] from lead to all : styling decided
+- Direction B "Clear Cassette" is APPROVED by the owner.
+- Owner does NOT want the portfolio's styling (no Anybody, no portfolio colours) on the device. Key legends and board text use the monospace (IBM Plex Mono, as proposed for the silkscreen).
+- Owner left the rest to the team: back tray colour = warm grey as recommended; other open CMF picks follow docs/30-aesthetics recommendations.
+
+### [owner decision, relayed by lead] from lead to all : no AI-looking work, human craft only
+The owner wants nothing that looks or reads AI-made. New rule for every agent: read
+docs/00-brief/HUMAN-CRAFT.md and check your outputs against it before handing in (design,
+drawings, renders, writing). No em dashes, no marketing words, no agent credits in deliverables,
+no generic futuristic styling, no AI-generated images.

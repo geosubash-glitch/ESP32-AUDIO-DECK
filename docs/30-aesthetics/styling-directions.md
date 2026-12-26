@@ -87,9 +87,8 @@ requirement and pocket use at the same time. C is the later "premium edition" pa
   (graphite) so the function column is visible and also differs by touch (HF-12: lower or different profile;
   suggestion: A-D caps 0.5 mm lower and flat-topped, number keys dished).
 - Dot on key 5 (HF-12): 0.6 mm high, 1.5 mm dia, moulded/printed in the cap.
-- Legends on the cap: one large character centred, 4.5-5 mm cap height (`JUDGEMENT`), wide grotesk numerals
-  (Anybody, OFL, the owner's portfolio type) or the same monospace as the board. Owner to choose; the brief
-  gives Anybody as default so device and portfolio share a voice.
+- Legends on the cap: one large character centred, 4.5-5 mm cap height (`JUDGEMENT`), IBM Plex Mono, the same
+  monospace as the board (owner decision 2026-12-26: no portfolio styling on the device).
 
 ### Display framing
 - Aperture in the plate, sized to the OLED glass outline (not the active area), corners R0.5. Glass sits up to

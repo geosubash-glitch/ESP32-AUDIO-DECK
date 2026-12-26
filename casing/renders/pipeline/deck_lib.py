@@ -75,7 +75,7 @@ def M():
         ceramic=principled("ceramic MLCC", (0.36, 0.27, 0.19), rough=0.5),
         res_body=principled("resistor body", (0.02, 0.02, 0.02), rough=0.6),
         nylon_nat=principled("PA natural", (0.70, 0.64, 0.50), rough=0.55, sss=0.4),
-        polyimide=principled("polyimide FPC", (0.30, 0.11, 0.012), rough=0.22, sss=0.3),
+        polyimide=principled("polyimide FPC", (0.10, 0.035, 0.004), rough=0.25, sss=0.2)  # Kapton reads dark amber over a black board,
         glass=principled("glass edge", (0.9, 0.95, 0.93), rough=0.02, trans=1.0, ior=1.52),
         polariser=principled("OLED polariser", (0.004, 0.004, 0.005), rough=0.06, spec=0.5),
         led_lens=principled("LED lens", (0.9, 0.9, 0.85), rough=0.15, trans=0.7, ior=1.5),
@@ -771,7 +771,7 @@ def esp32_label(coll, fp):
         o = new_obj("U1 label", me, coll)
         # module body: can top is ~3.1 mm below the board's back face. Text reads correctly when the
         # back of the board is viewed with the antenna at the left.
-        local = Matrix.Translation((0, (-1.0 - 2.0 * i) * MM, 0)) @ Matrix.Diagonal((-1, 1, 1, 1))
+        local = Matrix.Translation((0, (-1.0 - 2.0 * i) * MM, 0)) @ Matrix.Rotation(math.pi, 4, "Z")
         objs.append((o, local))
     return objs
 

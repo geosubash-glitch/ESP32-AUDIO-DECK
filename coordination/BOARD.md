@@ -129,3 +129,12 @@ Model, checks and exports: casing/cad/deck_case.py (/usr/bin/python3), out/ in c
 ### [2026-12-26 T8] from casing-render to lead, all : blend files ready, final renders running
 - Six packed .blend files in casing/renders/blend/ (README: which camera on which frame, frame ranges, settings): pcb_front_stills, pcb_back_stills, pcb_turntable, device_stills, device_turntable, device_exploded. Built from the routed hardware/kicad/fr4-deck.kicad_pcb and casing-designer's v1 GLB, 4.3 mm key.
 - Final queue running (casing/renders/pipeline/run_all.sh): PCB stills -> casing/renders/pcb/, device stills -> casing/renders/device/, MP4s -> casing/renders/video/. Docs: docs/40-casing/renders.md, render-STATUS.md.
+
+### [2026-12-26 T9] from casing-verifier to pcb-layout, casing-render, lead : casing verified, final plan out
+Verdict: pass with corrections. docs/40-casing/VERIFICATION.md and FINAL-PLAN.md (wins over casing-design.md where they differ).
+- Fixed in the model: jack opening was at x 64.0, J2 is at 61.5 (2.5 mm off; the old interference check missed it because the jack body was hard-coded). Openings now checked against the board's J1/J2/J5/SW17.
+- Cell moved +5.5 mm in x (board x 18.0-69.0): the Li-Po pouch was 11.4 mm in plan from the antenna, now 15.0. Lead leaves the lower rib near the right end, straight down to J4.
+- pcb-layout: battery zone is now x 17.5-69.5, y 29.5-65.0, 1.1 mm budget. U4 (SOT-23-5, 1.45 max) at (42, 31) is over it but still 1.05 mm from the cell top: not blocking; move to y <= 28 if cheap.
+- Fasteners M3 -> M2.5 button head (plate web at H1 was 0.62 / 1.92 mm, now 1.12 / 2.17). Board holes unchanged.
+- Cap free play 0.3 -> 0.15 mm (tilt about 1.3 deg). Boss tops chamfered 0.5 (SW1 lead pad 3.81 mm from H1).
+- casing-render: GLB changed, re-import. Drawings FR4-C-001 rev B.

@@ -1,5 +1,8 @@
 # Casing design, FR4 Deck v2
 
+> Superseded in parts by `FINAL-PLAN.md` (verification 2026-12-26): jack at x 61.5, cell at board x 18.0-69.0,
+> M2.5 fasteners, cap free play 0.15. Numbers below are the designer's v1.
+
 Direction B "Clear Cassette" (owner approved), built around the board in `hardware/kicad/fr4-deck.kicad_pcb`.
 Read with `docs/30-aesthetics/FINAL-PLAN.md` (wins over the casing brief), `casing-design-brief.md` (M1-M18)
 and `docs/20-interaction/hf-requirements.md` (HF ids).

@@ -82,7 +82,7 @@ def pad_xy(fp, num):
 
 BOSS_DIA = 8.0   # case boss keep-clear around each M3 hole on the back (casing)
 # battery zone on the back (casing): only parts <= 1.1 mm (passives, SOD, SOT) here
-BATTERY_ZONE = (12.0, 29.5, 64.0, 65.0)
+BATTERY_ZONE = (17.5, 29.5, 69.5, 65.0)
 
 # areas on the back that auto-placement must leave free (x0,y0,x1,y1)
 KEEP_FREE = [
@@ -147,9 +147,6 @@ class Placer:
 
     def rect(self, ref):
         fp = self.fps[ref]
-        if ref == "U1":  # library courtyard includes the antenna clearance drawing; use the module body
-            x0, y0, x1, y1 = ESP32_BODY
-            return (x0, y0 - 0.3, x1 + 0.3, y1 + 0.3)
         bb = None
         for g in fp.GraphicalItems():
             if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
@@ -288,7 +285,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.commit("J2")
     pl.set("U7", 53.0, 9.0, 0, "B"); pl.commit("U7")
     pl.set("U6", 50.0, 24.0, 0, "B"); pl.commit("U6")
-    pl.set("U4", 42.0, 31.0, 0, "B"); pl.commit("U4")
+    pl.set("U4", 41.0, 26.0, 0, "B"); pl.commit("U4")
     pl.set("U5", 63.0, 24.0, 0, "B"); pl.commit("U5")
 
     # bottom edge: USB-C, ESD, charger, LDO, battery, slide switch, CH340, SD
@@ -331,6 +328,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
         t.SetMirrored(fp.IsFlipped())
         fp.Value().SetVisible(False)
     add_front_silk(b)
+    check_silk(b)
     check_case_zones(pl)
     return pl
 
@@ -432,12 +430,54 @@ def _target0(pl, ref, comps, pinnet, fps):
 SILK_TEXT = [  # text, x, y, height, justify ("c" centred on x/y, "l" left at x, "r" right at x; y = baseline for l/r)
     ("PREV", 13, 70, 1.2, "c"), ("PLAY", 29, 70, 1.2, "c"), ("NEXT", 45, 70, 1.2, "c"),
     ("VOL+", 63, 54, 1.2, "c"), ("VOL-", 63, 70, 1.2, "c"), ("VIEW", 63, 86, 1.2, "c"),
-    ("MENU", 13, 102, 1.2, "c"), ("MUTE", 29, 102, 1.2, "c"), ("SOURCE", 63, 102, 1.2, "c"),
-    ("HOLD LOCK", 13, 103.6, 1.0, "c"),
-    ("FR4 DECK", 7, 108, 2.5, "l"), ("16-KEY TACTILE AUDIO TERMINAL", 69, 108, 1.2, "r"),
-    ("DAP-ESP32-M16  REV 2.0  2026", 7, 111.2, 1.2, "l"), ("DESIGNED BY GEO / NID AMARAVATI", 69, 111.2, 1.2, "r"),
-    ("CHG", 40.5, 113.5, 1.2, "lc"),
+    ("MENU", 13, 101.8, 1.2, "c"), ("MUTE", 29, 101.8, 1.2, "c"), ("SOURCE", 63, 101.8, 1.2, "c"),
+    ("HOLD LOCK", 13, 103.7, 1.0, "c"),
+    ("FR4 DECK", 7, 108.8, 2.5, "l"), ("16-KEY TACTILE AUDIO TERMINAL", 69, 108.8, 1.2, "r"),
+    ("DAP-ESP32-M16  REV 2.0  2026", 7, 111.6, 1.2, "l"), ("DESIGNED BY GEO / NID AMARAVATI", 69, 111.6, 1.2, "r"),
+    ("CHG", 41.0, 113.5, 1.2, "lc"),
 ]
+
+
+SILK_ITEMS = []
+
+
+def silk_boxes(pad=0.3):
+    out = []
+    for t in SILK_ITEMS:
+        bb = t.GetBoundingBox()
+        out.append((t.GetText(), pcbnew.ToMM(bb.GetLeft()) - OX - pad, pcbnew.ToMM(bb.GetTop()) - OY - pad,
+                    pcbnew.ToMM(bb.GetRight()) - OX + pad, pcbnew.ToMM(bb.GetBottom()) - OY + pad))
+    return out
+
+
+def check_silk(b):
+    """front silk text must not touch other text, front pads, or front footprint outlines."""
+    boxes = silk_boxes(0.0)
+    bad = 0
+    for i, a in enumerate(boxes):
+        for c in boxes[i + 1:]:
+            if a[1] < c[3] and a[3] > c[1] and a[2] < c[4] and a[4] > c[2]:
+                print("SILK overlap:", a[0], "/", c[0]); bad += 1
+        for f in b.GetFootprints():
+            if f.IsFlipped():
+                continue
+            for p in f.Pads():
+                if not p.IsOnLayer(pcbnew.F_Cu):
+                    continue
+                bb = p.GetBoundingBox()
+                x0, y0 = pcbnew.ToMM(bb.GetLeft()) - OX, pcbnew.ToMM(bb.GetTop()) - OY
+                x1, y1 = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
+                if a[1] < x1 + 0.2 and a[3] > x0 - 0.2 and a[2] < y1 + 0.2 and a[4] > y0 - 0.2:
+                    print("SILK on pad:", a[0], f.GetReference(), p.GetNumber()); bad += 1
+            for g in f.GraphicalItems():
+                if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() != "FP_TEXT":
+                    bb = g.GetBoundingBox()
+                    x0, y0 = pcbnew.ToMM(bb.GetLeft()) - OX, pcbnew.ToMM(bb.GetTop()) - OY
+                    x1, y1 = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
+                    if a[1] < x1 + 0.2 and a[3] > x0 - 0.2 and a[2] < y1 + 0.2 and a[4] > y0 - 0.2:
+                        print("SILK on outline:", a[0], f.GetReference()); bad += 1; break
+    print("silk check:", bad, "problems")
+    return bad
 
 
 def _silk_line(b, x0, y0, x1, y1, w=0.15):
@@ -451,7 +491,8 @@ def add_front_silk(b):
     for txt, x, y, hgt, j in SILK_TEXT:
         t = pcbnew.PCB_TEXT(b)
         t.SetText(txt); t.SetLayer(pcbnew.F_SilkS)
-        t.SetTextSize(pcbnew.VECTOR2I(mm(hgt), mm(hgt)))
+        wf = 1.0 if hgt >= 2.0 or j == "c" or j == "lc" else 0.8   # long 1.2 mm lines set narrow so the two columns do not meet
+        t.SetTextSize(pcbnew.VECTOR2I(mm(hgt * wf), mm(hgt)))
         t.SetTextThickness(mm(max(0.15, hgt * 0.15)))
         t.SetPosition(P(x, y))
         if j == "c":
@@ -462,6 +503,7 @@ def add_front_silk(b):
             t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if j == "l" else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
             t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_BOTTOM)
         b.Add(t)
+        SILK_ITEMS.append(t)
     # display frame: 1 mm outside the planned 34 x 20 plate aperture
     x0, y0, x1, y1 = 38 - 18, 20 - 11, 38 + 18, 20 + 11
     # skipped: it would sit under the OLED module body (module 35.4 x 33.5 covers it); see mechanical-interface.md

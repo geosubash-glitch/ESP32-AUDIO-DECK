@@ -184,6 +184,16 @@ def main():
     for side, (fx, fy) in place_table.FIDUCIALS:  # 3 mm clear copper ring around each fiducial (JLC guidance)
         poly = [(fx + 1.6 * math.cos(a * math.pi / 8), fy + 1.6 * math.sin(a * math.pi / 8)) for a in range(16)]
         rule_area(b, poly, [pcbnew.F_Cu if side == "F" else pcbnew.B_Cu], "FID_CLEAR", pads=False)
+    # keep front tracks out from under the silk labels (they show through the black mask)
+    for txt, x0, y0, x1, y1 in place_table.silk_boxes(0.3):
+        z = pcbnew.ZONE(b)
+        z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(False)
+        z.SetDoNotAllowPads(False); z.SetDoNotAllowCopperPour(False); z.SetDoNotAllowFootprints(False)
+        z.SetLayer(pcbnew.F_Cu); z.SetZoneName("SILK_" + txt[:12])
+        o = z.Outline(); o.NewOutline()
+        for x, y in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]:
+            o.Append(mm(OX + x), mm(OY + y))
+        b.Add(z)
     for poly in place_table.edge_keepouts():
         rule_area(b, poly, allcu, "EDGE_CLEAR", pads=False, pours=False)
 

@@ -21,3 +21,13 @@ Needs from others
 - pcb-layout: back parts <= 1.1 mm in the cell zone (x 12-64, y 29.5-65), dia 8 keep-out at the six holes,
   key leads trimmed to 1.0 mm (BOARD.md T7).
 - lead/owner: order the 103450 cell with leads >= 80 mm.
+
+## casing-verifier
+
+Done
+- VERIFICATION.md (independent checks against fr4-deck.kicad_pcb), FINAL-PLAN.md (parts, processes, assembly,
+  tolerances, test prints, risks). Model fixed (V-01..V-07), check report 0 FAIL, drawings rev B, GLB re-exported.
+
+Open
+- pcb-layout: U4 out of the cell zone (x 17.5-69.5, y 29.5-65.0) if cheap.
+- Test prints T1-T8 (FINAL-PLAN s6); owner: side seam after holding a print.

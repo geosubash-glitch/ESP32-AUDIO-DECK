@@ -80,9 +80,12 @@ def tube_y(x,z,length,clear=False):
     for k in range(60):                                              # knurl on the twist cap
         a=2*math.pi*k/60; box(0.7,5,0.7,(x+11.55*math.cos(a),L/2-3.5,z+11.55*math.sin(a)),'alu',rot=(0,-a,0))
     cyl(11.6,2.2,(x,L/2-8.2,z),'org')                                # power index ring
-    j=cyl(3.1,10,(x,L/2,z),'hole'); 
+    j=cyl(3.1,10,(x,L/2,z),'hole'); cut(top,j)
     bot=cyl(11.5,7,(x,-L/2+3.5,z),'alu',bev=0.6)
-    u=box(9.2,10,3.4,(x,-L/2,z),'hole',bev=1.5)
+    u=box(9.2,10,3.4,(x,-L/2,z),'hole',bev=1.5); cut(bot,u)
+    # what you see inside the openings: a dark socket floor and the USB-C tongue
+    cyl(3.1,0.5,(x,L/2-4.6,z),'hole'); box(8.4,0.5,2.6,(x,-L/2+4.6,z),'hole',bev=0.8)
+    box(6.6,3.2,0.7,(x,-L/2+3.0,z),'pcb')
     lan=cyl(1.6,30,(x,-L/2+3.5,z+7),'hole',rot=(0,math.pi/2,0)); cut(bot,lan)
     return top,bot
 def tube_x(y,z,length):

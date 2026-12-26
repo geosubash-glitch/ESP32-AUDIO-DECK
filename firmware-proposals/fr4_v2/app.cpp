@@ -307,7 +307,7 @@ static void playerKey(const KeyEvent& e) {
       break;
     case '4': case '6': {
       int dir = e.key == '6' ? 1 : -1;
-      if (e.type == KeyEv::Down) buzzerPlay(Beep::Tick);
+      if (e.type == KeyEv::Down) buzzerPlay(sd || btLink() == BtLink::Connected ? Beep::Tick : Beep::Refuse);
       else if (e.type == KeyEv::Up && e.heldMs < KEY_LONG_MS) {
         if (sd) { if (dir > 0) sdNext(); else sdPrev(); }
         else if (btLink() == BtLink::Connected) { if (dir > 0) btNext(); else btPrev(); }

@@ -92,10 +92,12 @@ Calculated, not measured:
   table look-up or a PolyBLEP (a few float multiply-adds) and the envelope. At 44.1 kHz that is a
   small share of a 240 MHz core, but the real number needs `micros()` around `synthRender()`
   (test T9).
-- Latency budget: 1 ms scan + about 3 ms debounce + up to 1.45 ms render block + up to 5.8 ms I2S
-  DMA queue (4 x 64 frames). About 6 ms typical, 11 ms worst case, against the HF-49 target of
-  10 ms. If the worst case is a problem, the DMA queue can go to 3 x 64 frames and the debounce
-  to 2 scans.
+- Latency budget (corrected in verification, see `VERIFICATION.md`): the first estimate counted the
+  DMA queue as half full on average, but the audio task blocks on the write, so the queue is
+  always full and adds its whole length. With 4 x 64 frames that gave about 10.5 ms typical and
+  12 ms worst. The queue is now 3 x 64 frames: 3 to 4 ms debounce + 4.35 ms DMA + up to 1.45 ms
+  render block + about 0.5 ms DAC filter, so about 9 ms typical and 10.5 ms worst. Debounce stays
+  at 3 scans because row GPIO39 sees the ESP32 ADC glitch. Measure in T10.
 - Playback uses 8 x 256 frame DMA buffers (46 ms). v1 used 32 x 2048 for BT (about 1.5 s of
   buffer in DMA alone), which made every volume change and pause lag.
 
@@ -118,7 +120,9 @@ arrives; the rest need the v2 board.
 | T10 Synth latency | Film key and headphone output at 240 fps, or scope a key line against the DAC output | Key-to-sound at or under 10 ms (HF-49) |
 | T11 Battery | Run from battery to empty (or use a bench supply stepping down) | "Battery low" below 3.45 V, repeated every 5 min; shutdown screen and deep sleep below 3.30 V; plugging USB-C starts charging and wakes it. Compare the % shown against a meter |
 | T12 Jack | Play, pull the headphones | Pauses with "Headphones out"; plugging back in does not resume |
-| T13 Card | Choose SD with no card, insert one | "No SD card", then "SD card found" within about 3 s |
+| T13 Card | Choose SD with no card, insert one | "No SD card / Insert a card", then "SD card found" within about 3 s |
+| T14 SD pause and switch | SD playing: 5, wait, 5. Then 5 (pause), D, 5 to Bluetooth | Resume is audible at the set volume (bug found in verification: resume was silent). BT plays at the set volume |
+| T15 Phone volume on connect | Phone at full volume, connect | Deck stays at or below step 10 |
 
 ## 6. Open questions
 

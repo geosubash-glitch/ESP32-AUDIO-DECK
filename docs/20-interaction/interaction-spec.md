@@ -42,12 +42,13 @@ Conditions that sit on top of any state (they are flags, not states):
 | Flag | Effect | Set | Cleared |
 |---|---|---|---|
 | Dim | Contrast to 0 | 20 s with no key (setting: 10 s, 20 s, 60 s, never) | Any key |
-| Screen off | Panel off, audio continues | 60 s with no key (30 s, 60 s, 5 min, never), or Menu > Screen off | Any key; A, B and 5 also act (HF-25) |
+| Screen off | Panel off, audio continues. An open list closes to the player first, so A, B and 5 work in the pocket | 60 s with no key (30 s, 60 s, 5 min, never), or Menu > Screen off | Any key; A, B and 5 also act (HF-25). When locked, `*` passes so one hold wakes and unlocks |
 | Locked | Lock icon in the status bar; keys only show "Keys locked / Hold * to unlock" | Hold `*` 1 s on any screen except synth | Hold `*` 1 s |
 | Muted | "MUTED" in place of the volume bar | 0 on a player screen | 0 again, or A/B |
 | Toast | Box with two lines, 2 s | Errors and confirmations (table in section 7) | Time |
 | Volume HUD | Large volume number and bar, 1.2 s | A, B, 0, phone volume change | Time |
 | Hint bar | Footer "5 play 4/6 skip *menu", 2 s | A key with no function on a player screen | Time |
+| Early battery notice | Toast "Battery 15%" once, no beep | Shown percent at or below 15 % (assumed curve) | USB power resets it |
 | Low battery | Battery outline blinks, toast and beep every 5 min | Below 3.45 V | Above 3.50 V or USB power |
 
 ### State diagram
@@ -171,12 +172,12 @@ is silent in synth (HF-23). Octave and waveform are remembered.
 | Warning | Two 80 ms tones: battery low, loud volume (sounds even with clicks off) | HF-22 |
 | Volume ramp | 400 ms from silence at boot, phone connect, phone resume, SD resume, source switch | HF-32 |
 | Fade out | 80 ms before pause (SD) and before a source switch | HF-32 |
-| Volume boot cap | Last used, at most step 10 (-20 dB) at boot and on phone connect | HF-31 |
-| Loud warning | Above step 15 (-10 dB): second A press within 2 s; asked again after every power-off | HF-33 |
+| Volume boot cap | Last used, at most step 10 (-20 dB) at boot and on phone connect. For 3 s after a phone connects, the level the phone sends is also held to step 10 | HF-31 |
+| Loud warning | Above step 15 (-10 dB): second A press within 2 s; asked again after every power-off. Holding A stops at 15 and shows the warning; it never passes it | HF-33 |
 | Screen | Dim 20 s, off 60 s; redraw at most 20 fps and only when something changed | HF-25 |
 | Burn-in | Status bar moves 1 px every 3 minutes | HF-18 |
 | Title scroll | 30 px/s after a 1.5 s pause, 36 px gap between copies | HF-47 |
-| Synth latency | Scan 1 ms + debounce ~3 ms + render block 1.45 ms + DMA queue 4 x 64 frames (5.8 ms): about 6 ms typical, 11 ms worst | HF-49 |
+| Synth latency | Debounce 3 to 4 ms + DMA queue 3 x 64 frames (4.35 ms, always full while the writer blocks) + up to one render block 1.45 ms + DAC filter about 0.5 ms (ASSUMPTION): about 9 ms typical, 10.5 ms worst. Not measured (T10) | HF-49 |
 
 ## 5. Screen layouts
 
@@ -270,9 +271,9 @@ still sees source, lock and battery.
 |---|---|---|---|
 | Switch to SD | SD card | Reading card... | mode |
 | Switch to BT | Bluetooth | Phone connected / Waiting for phone | mode |
-| No card | No SD card | Insert card, press D | refuse |
-| Card has no WAV | No WAV files | Copy 16-bit WAV files | refuse |
-| Card pulled during play | SD card removed | Insert card, press D | refuse |
+| No card | No SD card | Insert a card (found by the 3 s retry) | refuse |
+| Card has no WAV | No WAV files | Add WAVs, press 5 | refuse |
+| Card pulled during play | SD card removed | Insert a card | refuse |
 | Only unsupported files | No playable WAV | 16-bit PCM WAV only | refuse |
 | Card found by the 3 s retry | SD card found | | |
 | Last track ended | End of list | | |
@@ -283,6 +284,7 @@ still sees source, lock and battery.
 | Lock / any key while locked | Keys locked | Hold * to unlock | double tick |
 | Unlock | Keys unlocked | | double tick |
 | Headphones unplugged | Headphones out | Paused | |
+| Shown percent at or below 15 % | Battery 15% | Charge soon | |
 | Battery below 3.45 V | Battery low | Charge soon | warning |
 | D tap in synth | Hold D to exit | D + A/B: volume | |
 

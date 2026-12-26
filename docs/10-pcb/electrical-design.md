@@ -261,3 +261,13 @@ cosmetic (labels on pin ends instead of wires).
 | R9 | Jack SJ-3524-SMT not stocked at LCSC | Hand-place, or pick an LCSC jack with tip-normal contact and draw its footprint |
 | R10 | Several LCSC numbers unverified (marked in bom.csv) | Check in the JLC BOM tool before ordering |
 | R11 | Battery pack without protection PCB would rely only on firmware and charger | BOM note: buy protected packs only; rev B can add DW01A + FS8205A |
+
+## 9. Update 2026-12-26 (from aesthetics/casing thickness request)
+
+- Low-profile key alternative: XUNPU TS-1010DGD-BR04326 (LCSC C720424, listing: 12 x 12 mm THT 4-pin,
+  4.3 mm height, 260 gf = 2.55 N, inside HF-10's 1.6-2.6 N). Same electrical footprint class as
+  SW_PUSH-12mm, but pad spacing must be checked against its datasheet before swapping. A 4.3 mm part has
+  no tall stem: key caps must press on the body plunger, so casing designs the cap/plunger. Stock was low
+  (350 pcs) in the listing; LCSC number verified by search, height/force from the listing only.
+- Battery confirmed: 103450 1S Li-Po ~1800 mAh, protected, JST-PH (casing). Charge current stays 0.5 A
+  (R3 1.78k, ~0.28 C, ~4 h charge, lower heat in U2). Estimated play time ~9 h at ~200 mA.

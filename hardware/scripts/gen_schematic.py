@@ -233,8 +233,9 @@ for r in range(4):
     for c in range(4):
         n = r * 4 + c + 1
         add(ref=f"SW{n}", sym="Switch:SW_Push", val=f"KEY {KEYS[n-1]}", fp="Button_Switch_THT:SW_PUSH-12mm",
-            mpn="12x12x7.3 mm THT tact (1.6-2.6 N)", lcsc="C318938", pins={"1": f"KEY_{n}", "2": f"KEY_COL{c}"},
-            block=7, note=f"row {r} col {c}")
+            mpn="XUNPU TS-1010DGD-BR04326 (12x12x4.3 mm, 260 gf); alt C318938 12x12x7.3 mm", lcsc="C720424",
+            pins={"1": f"KEY_{n}", "2": f"KEY_COL{c}"},
+            block=7, note=f"row {r} col {c}; pin pitch 12.5 x 5.0 mm assumed (standard 12x12 THT), datasheet not reachable")
         add(ref=f"D{n}", sym="Device:D_Schottky", val="BAT54WS", fp="Diode_SMD:D_SOD-323", mpn="BAT54WS",
             lcsc="C2991936", pins={"2": f"KEY_ROW{r}", "1": f"KEY_{n}"}, block=7)
 PARTS += [R("R39", "10k", "KEY_ROW0", "+3V3", L_10K), R("R40", "10k", "KEY_ROW1", "+3V3", L_10K),

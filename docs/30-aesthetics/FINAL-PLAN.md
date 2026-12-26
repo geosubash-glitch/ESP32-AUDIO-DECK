@@ -103,6 +103,10 @@ few hundred rupees in material and are not in the 1-unit column.
    gives about 25-26 mm. Ways back under 22: trim switch leads flush (saves ~2 mm), a 12 x 12 mm tact
    with a shorter actuator (4.3-5 mm versions exist; pcb-electrical to pick an orderable part), or an
    8 mm cell (~1,200-1,500 mAh, shorter battery life). Casing designer and pcb-electrical to settle.
+   Update 2026-12-26 from pcb-electrical: low-profile option XUNPU TS-1010DGD-BR04326 (LCSC C720424),
+   12 x 12 mm THT, 4.3 mm, 2.55 N, electrical drop-in. Unverified: no datasheet found, height and force
+   from the listing only, 350 in stock; pin spacing to be checked by pcb-layout; caps then need a plunger
+   that presses on the body. Battery confirmed: 103450, ~1800 mAh, protected, JST-PH, ~9 h play.
 2. JLCPCB live quote: black mask with ENIG on 4 layers at 1.6 mm, and the real board price.
 3. Grey MJF or a painted tray: quote needed; fallback is a dyed black tray.
 4. Exact OLED module outline and glass size from the module actually bought, before the plate is cut.

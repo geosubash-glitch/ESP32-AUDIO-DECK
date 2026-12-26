@@ -72,8 +72,8 @@ vias = np.asarray(vias, dtype=np.float32) / 255
 
 # mask colours (linear). Black LPI mask is not pure black: it reads as very dark warm grey,
 # a touch lighter and greyer where it lies on copper.
-MASK_ON_FR4 = lin("#18191a")
-MASK_ON_CU = lin("#202020")
+MASK_ON_FR4 = lin("#131415")
+MASK_ON_CU = lin("#1b1b1b")
 SILK = lin("#e6e4dc")       # white epoxy ink is slightly warm, never pure white
 ENIG = np.array([0.94, 0.73, 0.40])   # gold, metallic F0 (linear)
 HASL = np.array([0.80, 0.80, 0.80])
@@ -94,7 +94,7 @@ for side in ("F", "B"):
 
     # ---- height in microns
     hgt = 35 * cu_soft + mask * (25 - 13 * cu_soft) + 15 * blur(silk, 12)
-    hgt += mask * (0.8 * large_n + 0.25 * fine_n)
+    hgt += mask * (0.3 * large_n + 0.25 * fine_n)
     hgt -= 30 * blur(vias, 40) * mask          # tented via: mask sags into the hole
     solder = blur(paste * pad, 60)
     hgt = hgt + 45 * np.sqrt(np.clip(solder, 0, 1)) * pad  # reflowed solder dome on SMD pads
@@ -102,7 +102,7 @@ for side in ("F", "B"):
 
     # ---- base colour
     mcol = MASK_ON_FR4[None, None, :] * (1 - cu_soft[..., None]) + MASK_ON_CU[None, None, :] * cu_soft[..., None]
-    mcol = mcol * (1 + 0.04 * large_n[..., None])
+    mcol = mcol * (1 + 0.015 * large_n[..., None])
     padcol = ENIG if FINISH == "ENIG" else HASL
     pcol = padcol[None, None, :] * (1 - solder[..., None]) + SOLDER[None, None, :] * solder[..., None]
     base = mcol * mask[..., None] + pcol * pad[..., None] + FR4_RAW * (opening * (1 - cu))[..., None]
@@ -110,7 +110,7 @@ for side in ("F", "B"):
     base = base * (1 - s) + SILK * (1 + 0.03 * fine_n[..., None]) * s
 
     # ---- roughness / metallic
-    rough = mask * (0.34 + 0.03 * large_n + 0.02 * fine_n)  # JLC black: "not too matte or too glossy"
+    rough = mask * (0.36 + 0.008 * large_n + 0.015 * fine_n)  # JLC black: "not too matte or too glossy"
     rough += pad * ((0.22 if FINISH == "ENIG" else 0.16) * (1 - solder) + 0.30 * solder)
     rough += opening * (1 - cu) * 0.6
     rough = rough * (1 - s[..., 0]) + 0.72 * s[..., 0]

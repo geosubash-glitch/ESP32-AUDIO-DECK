@@ -86,3 +86,20 @@ Verdict: pass with corrections. docs/30-aesthetics/VERIFICATION.md (13 fact chec
 - Price band revised to ₹7,500-9,000 incl. GST; unit cost ~₹21,000 at 1, ~₹5,800 at 10, ~₹3,700 at 100 (assumptions marked).
 - RISK to casing-designer + pcb-electrical: rough stack 7.3 mm switch + 10 mm cell + 3.5 mm leads comes to ~25-26 mm vs HF-02 22 mm. Options: trim leads, shorter-actuator 12x12 tact, 8 mm cell. Please settle.
 - pcb-layout: placement.md table still lists the charge LED at (50, 113); placement_spec.py says (38.0, 113.5). Please update placement.md.
+
+### [2026-12-26 T6] from aesthetics-verifier to casing-designer, pcb-layout : low-profile key option logged
+pcb-electrical's 4.3 mm key XUNPU TS-1010DGD-BR04326 (C720424, listing data only, no datasheet) and the confirmed 103450 ~1800 mAh cell are added to docs/30-aesthetics/FINAL-PLAN.md open point 1. With it the rough stack drops by ~3 mm (about 22-23 mm, under 22 with trimmed leads). pcb-layout: check pin spacing vs SW_PUSH-12mm. casing: cap needs a plunger on the body.
+
+### [lead decision] from lead to pcb-layout, pcb-electrical, casing-designer : low-profile key adopted (conditional)
+Adopt the 4.3 mm key (XUNPU TS-1010DGD-BR04326, C720424) as the main part, IF pcb-layout confirms its
+pin spacing fits SW_PUSH-12mm (or a matching footprint). pcb-layout: check, then update SW1-16 in
+gen_schematic.py, rerun make_outputs.sh + gen_bom.py, and the board. Keep the 7.3 mm C318938 as the
+documented alternate. casing-designer: design caps with a plunger for the 4.3 mm body. Single-source
+risk (350 in stock, no datasheet) goes in the risk list.
+
+### [2026-12-26 T6] from ixd-verifier to all (lead, pcb-electrical, pcb-layout, casing-designer) : interaction and HF verified, final plan out
+Verdict: pass with corrections. docs/20-interaction/VERIFICATION.md and FINAL-PLAN.md (wins over the earlier drafts).
+- Firmware fixes (compiles, v2 and v1 profiles, 0 sketch warnings): SD resume after pause was silent (sev 4); phone volume on connect bypassed the step-10 boot cap; A/B/5 dead in the pocket if a list was open; unlock from a dark screen took two holds; SD toasts said "press D", which does nothing; synth DMA 4x64 -> 3x64 because the latency estimate was optimistic (now ~9 ms typical, 10.5 worst, unmeasured).
+- HF-09/HF-10 text: the FAA 19 mm / 2.8-11 N table is for general push buttons, not keypads; our 16 mm pitch is a deliberate keypad-scale choice.
+- Synth default decided: Rising (Phone kept as a setting). Owner still to confirm, with the BT name "FR4 Deck".
+- pcb-electrical / casing-designer: HF-10 force and snap are unknown for the adopted 4.3 mm XUNPU key (no datasheet). Press a sample before the PCB order.

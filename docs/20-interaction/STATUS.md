@@ -31,3 +31,14 @@
 - Owner: synth layout Rising (default) or Phone; Bluetooth name "FR4 Deck".
 - Hardware tests T1 to T12 in ixd-report.md; synth latency and CPU not measured.
 - dBA calibration of volume steps (HF-35); battery curve of the real cell.
+
+# ixd-verifier status
+
+## Done
+- VERIFICATION.md: 14 source checks, compile re-run (both profiles exit 0), full firmware read, walkthrough. 11 problems fixed (one sev 4: SD resume silent after pause).
+- FINAL-PLAN.md: requirements in force, key map, synth layout decision (Rising), flows, firmware status, test order, owner decisions.
+
+## Open
+- Owner: synth default (team says Rising), Bluetooth name (team says "FR4 Deck").
+- Measurements: synth latency T10, dBA per step (HF-35), battery curve, 4.3 mm key force (HF-10).
+- 20 h cumulative loud-volume re-warning, after calibration.

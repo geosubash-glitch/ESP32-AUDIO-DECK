@@ -43,11 +43,8 @@ scene.render.use_persistent_data = True
 vl = scene.view_layers[0]
 vl.cycles.denoising_store_passes = True
 
-try:
-    import pyoidn
-except ImportError:
-    pyoidn = None
-    print("pyoidn not available: frames stay noisy")
+import subprocess
+HELPER = "/home/user/esp32-audio-deck/casing/renders/pipeline/oidn_npy.py" if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oidn_npy.py")) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "oidn_npy.py")
 
 # compositor: write noisy colour + albedo + normal as float EXRs
 scene.use_nodes = True
@@ -112,9 +109,16 @@ for f in frames:
     alb = load_exr(os.path.join(tmpdir, f"albedo_{tag}.exr"))
     nrm = load_exr(os.path.join(tmpdir, f"normal_{tag}.exr"))
     rgb = col[..., :3].copy()
-    if pyoidn is not None:
-        rgb = pyoidn.denoise(np.ascontiguousarray(rgb), np.ascontiguousarray(np.clip(alb[..., :3], 0, 1)),
-                             np.ascontiguousarray(np.clip(nrm[..., :3], -1, 1)), hdr=True)
+    if "--no-denoise" not in argv:
+        npz = os.path.join(tmpdir, f"pass_{tag}.npz")
+        np.savez(npz, color=rgb, albedo=np.clip(alb[..., :3], 0, 1), normal=np.clip(nrm[..., :3], -1, 1))
+        r = subprocess.run(["/usr/bin/python3", HELPER, npz, npz + ".out.npy"], capture_output=True, text=True)
+        if r.returncode == 0:
+            rgb = np.load(npz + ".out.npy").astype(np.float32)
+            os.remove(npz + ".out.npy")
+        else:
+            print("DENOISE FAILED", r.stderr[-500:])
+        os.remove(npz)
     h, w = rgb.shape[:2]
     out = bpy.data.images.new("den", w, h, float_buffer=True, alpha=True)
     px = np.concatenate([rgb, np.ones((h, w, 1), np.float32)], axis=2)

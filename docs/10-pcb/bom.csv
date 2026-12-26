@@ -34,7 +34,7 @@ R21 R22,2,4.7k,0603 1% 4.7k,Resistor_SMD:R_0603_1608Metric,C23162,"unverified (J
 R28 R29 R30 R31,4,33R,0603 1% 33R,Resistor_SMD:R_0603_1608Metric,C23140,"unverified (JLC basic passive, check)",bottom
 R32 R33 R34 R35 R37,5,1k,0603 1% 1k,Resistor_SMD:R_0603_1608Metric,C21190,"unverified (JLC basic passive, check)",bottom
 R36,1,10R,0603 1% 10R,Resistor_SMD:R_0603_1608Metric,,not on LCSC / pick equivalent,bottom
-SW1 SW2 SW3 SW4 SW5 SW6 SW7 SW8 SW9 SW10 SW11 SW12 SW13 SW14 SW15 SW16,16,12x12 tact key,12x12x7.3 mm THT tact (1.6-2.6 N),Button_Switch_THT:SW_PUSH-12mm,C318938,unverified,top
+SW1 SW2 SW3 SW4 SW5 SW6 SW7 SW8 SW9 SW10 SW11 SW12 SW13 SW14 SW15 SW16,16,12x12 tact key,"XUNPU TS-1010DGD-BR04326 (12x12x4.3 mm, 260 gf); alt C318938 12x12x7.3 mm",Button_Switch_THT:SW_PUSH-12mm,C720424,unverified,top
 SW17,1,Power slide,PCM12SMTR,Button_Switch_SMD:SW_SPDT_PCM12,C221841,verified,bottom
 SW18,1,BOOT,TS-1187A-B-A-B,Button_Switch_SMD:SW_SPST_TL3342,C318884,unverified,bottom
 SW19,1,RESET,TS-1187A-B-A-B,Button_Switch_SMD:SW_SPST_TL3342,C318884,unverified,bottom

@@ -9,7 +9,7 @@ drift apart. Final as-built coordinates are in `mechanical-interface.md`.
 | Decision | Value | From |
 |---|---|---|
 | Only input = 4x4 grid, right column A-D | kept | ixd-implementation (BOARD.md, "controls decision") |
-| Key switch | 12 x 12 mm THT tact, tactile snap, 1.5-2.6 N | hf-research HF-10 (`docs/20-interaction/hf-requirements.md`) |
+| Key switch | 12 x 12 mm THT tact, XUNPU TS-1010DGD-BR04326, 4.3 mm tall, 260 gf (alt. C318938, 7.3 mm) | hf-research HF-10, lead decision |
 | Key pitch | 16.0 mm; A-D column 18.0 mm from column 3 | hf-research + ixd (touch distinction of function keys) |
 | Key to board edge | >= 6 mm (we have 7 mm) | hf-research (case wall) |
 | Display | 1.3" 128x64 OLED (SH1106), top-centre, centred on the grid, bottom >= 8 mm above row 1 | hf-research (16 arcmin legibility at ~350 mm) |
@@ -23,14 +23,14 @@ drift apart. Final as-built coordinates are in `mechanical-interface.md`.
 
 ## Outline
 
-- 76.0 x 120.0 mm rectangle, 1.6 mm FR4, with a 6.5 x 20.0 mm notch at the top-left corner so there is no
-  board under the ESP32 antenna.
+- 76.0 x 120.0 mm rectangle, 1.6 mm FR4, with a 6.5 x 21.5 mm notch at the top-left corner so there is no
+  board under the ESP32 antenna (module body y 2.5 to 20.5, antenna end x 0 to 6.2).
 - Corners square on the PCB; the case rounds its own corners (hf-research asks for >= 3 mm case radius, the
   nearest parts are >= 3.5 mm from each corner).
-- 6 x M3 holes (3.2 mm plated, 6.0 mm pad, GND), at (3.5, 38), (72.5, 3.5), (3.5, 70), (72.5, 70),
-  (22, 116.5), (72.5, 116.5). Two mid-height holes stop the board flexing under the keys. The upper-left hole
-  sits just outside the 15 mm antenna clearance; the casing must use a plastic screw or none there if a metal
-  screw would be within 15 mm of the antenna (it is 19 mm from the antenna edge, so a metal screw is fine).
+- 6 x M3 holes (3.2 mm plated, 6.4 mm pad, GND), at (3.9, 39), (72.1, 3.9), (3.9, 70), (72.1, 70),
+  (22.0, 116.1), (72.1, 116.1). They started 3.5 mm from the edges; DRC showed the 6.4 mm pad 0.3 mm from the
+  edge, so they moved 0.4 mm in. Two mid-height holes stop the board flexing under the keys. The upper-left hole
+  is 18.5 mm below the antenna end, so an M3 head (5.5 mm) stays more than 15 mm away; metal or nylon both work.
 
 ## Front side (faces the user)
 
@@ -40,7 +40,7 @@ drift apart. Final as-built coordinates are in `mechanical-interface.md`.
 | OLED active area 29.4 x 14.7 | (38.0, ~20) | depends on the module vendor |
 | Keys, columns | x = 13, 29, 45, 63 | 16 / 16 / 18 mm |
 | Keys, rows | y = 46, 62, 78, 94 | row 1 cap top at y = 40; OLED glass bottom ~31, so ~9 mm gap |
-| Charge LED (0603) | (50, 113) | under a light pipe or window in the case |
+| Charge LED (0603) | (38, 113.5) | just above the USB-C, under a light pipe or window in the case |
 
 Nothing else goes on the front, so a faceplate can sit directly on the switch bodies.
 
@@ -70,4 +70,4 @@ Why this arrangement:
 - OLED module dimensions and header position vary by vendor: confirm with the exact part (pcb-electrical / lead)
   before the case is cut.
 - Battery size and position are a casing decision; the back of the key area is kept free of tall parts
-  (tallest there: buzzer 3 mm, switch pins ~3.5 mm).
+  (tallest there: buzzer 3 mm, switch pins about 2 mm past the back face).

@@ -22,7 +22,7 @@ OX, OY = 50.0, 50.0
 T = 1.6
 
 HEIGHTS = [  # footprint name contains, height above board surface (mm), source
-    ("SW_PUSH-12mm", 7.3, "12 x 12 tact, top of actuator (ASSUMPTION: 7.3 mm variant, final part per BOM)"),
+    ("SW_PUSH-12mm", 4.3, "XUNPU TS-1010DGD-BR04326 12 x 12 x 4.3 mm (LCSC listing); alternate C318938 is 7.3 mm"),
     ("ESP32-WROOM", 3.2, "ESP32-WROOM-32E datasheet 18 x 25.5 x 3.1 mm"),
     ("Jack_3.5mm_CUI_SJ-3524", 5.0, "ASSUMPTION: CUI SJ-3524-SMT about 5 mm, check datasheet"),
     ("USB_C_Receptacle_HRO_TYPE-C-31-M-12", 3.3, "HRO TYPE-C-31-M-12 3.26 mm"),

@@ -65,7 +65,7 @@ def M():
         solder=principled("solder SAC305", (0.72, 0.72, 0.73), rough=0.28, metal=1.0),
         gold=principled("ENIG gold", (0.94, 0.73, 0.40), rough=0.25, metal=1.0),
         copper=principled("copper", (0.93, 0.60, 0.47), rough=0.3, metal=1.0),
-        steel=principled("stainless", (0.66, 0.65, 0.63), rough=0.22, metal=1.0, aniso=0.4),
+        steel=principled("stainless", (0.62, 0.61, 0.59), rough=0.3, metal=1.0),
         nickel=principled("nickel shield", (0.70, 0.69, 0.66), rough=0.30, metal=1.0),
         alu=principled("aluminium", (0.91, 0.91, 0.92), rough=0.35, metal=1.0),
         brass=principled("brass", (0.89, 0.72, 0.42), rough=0.3, metal=1.0),
@@ -139,6 +139,7 @@ def board_surface_material(side):
     nt.links.new(nrm.outputs[0], nm.inputs["Color"])
     nt.links.new(nm.outputs[0], b.inputs["Normal"])
     b.inputs["IOR"].default_value = 1.55  # epoxy acrylate mask
+    b.inputs["Coat Weight"].default_value = 0.0
     _mats[name] = m
     return m
 
@@ -298,6 +299,8 @@ def build_board(coll, min_drill=0.5):
     me.materials.append(board_surface_material("B"))
     me.materials.append(fr4_edge_material())
     me.materials.append(M()["gold"])
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
     uv = me.uv_layers.new(name="UVMap")
     outline = META["outline"][0]
     segs = [(outline[i], outline[(i + 1) % len(outline)]) for i in range(len(outline))]
@@ -327,7 +330,7 @@ def build_board(coll, min_drill=0.5):
         for li in p.loop_indices:
             co = me.vertices[me.loops[li].vertex_index].co
             uv.data[li].uv = (co.x / MM / BW, 1 + co.y / MM / BH)
-        p.use_smooth = True
+        p.use_smooth = abs(nz) < 0.5  # flat faces stay flat: long fan triangles would smear normals
     me.use_auto_smooth = True
     me.auto_smooth_angle = math.radians(40)
     return new_obj("PCB", me, coll)
@@ -401,7 +404,7 @@ def kicad_model_mesh(path):
     return out
 
 
-FLIP_AXIS = "Y"  # KiCad flips bottom models about the board Y axis (checked against pads, see renders.md)
+FLIP_AXIS = "X"  # KiCad 7 3D viewer: Ry(pi) @ Rz(pi) == Rx(pi) for flipped footprints (checked: antenna lands on the notch)
 
 
 def fp_matrix(fp, z_top=0.0):
@@ -628,26 +631,9 @@ def oled_module(coll, cx, cy, z0, screen_png="04-sd-paused.png", lit=True):
     tape = box_mesh("oled tape", 34.0 * MM, 22.5 * MM, 0.25 * MM)
     o = new_obj("OLED tape", tape, coll, mm_["epoxy"]); place(o, P(cx, py, z0 + t_pcb)); objs.append(o)
     upper = box_mesh("oled glass upper", 34.5 * MM, 19.6 * MM, 0.55 * MM, bevel=0.03 * MM)
-    o = new_obj("OLED glass upper", upper, coll, mm_["glass"]); place(o, P(cx, py - 1.6, z0 + t_pcb + 0.95)); objs.append(o)
-    # the OLED layer itself, between the glasses (emissive pixels)
-    scr = bpy.data.meshes.new("oled pixels")
-    w2, h2 = 29.42 * MM / 2, 14.70 * MM / 2
-    scr.from_pydata([(-w2, -h2, 0), (w2, -h2, 0), (w2, h2, 0), (-w2, h2, 0)], [], [(0, 1, 2, 3)])
-    scr.uv_layers.new().data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1])
-    o = new_obj("OLED pixels", scr, coll, oled_pixel_material(oled_screen_image(screen_png), lit))
-    place(o, P(cx, py - 1.2, z0 + t_pcb + 0.951)); objs.append(o)
-    # polariser on top
-    pol = box_mesh("oled polariser", 32.6 * MM, 17.6 * MM, 0.12 * MM, bevel=0.02 * MM)
-    o = new_obj("OLED polariser", pol, coll, oled_polariser_material()); place(o, P(cx, py - 1.4, z0 + t_pcb + 1.5)); objs.append(o)
-    # black inactive surround under the glass (printed black mask on upper glass underside)
-    sur = bpy.data.meshes.new("oled surround")
-    a, b_ = 33.8 / 2 * MM, 19.0 / 2 * MM
-    w3, h3 = 30.2 / 2 * MM, 15.4 / 2 * MM
-    v = [(-a, -b_, 0), (a, -b_, 0), (a, b_, 0), (-a, b_, 0), (-w3, -h3, 0), (w3, -h3, 0), (w3, h3, 0), (-w3, h3, 0)]
-    f = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-    sur.from_pydata(v, [], f)
-    o = new_obj("OLED surround", sur, coll, principled("OLED off black", (0.006, 0.006, 0.007), rough=0.4))
-    place(o, P(cx, py - 1.4, z0 + t_pcb + 0.952)); objs.append(o)
+    uv_planar(upper, 34.5, 19.6)
+    o = new_obj("OLED panel", upper, coll, oled_panel_material(screen_png, lit, 34.5, 19.6, 0.4))
+    place(o, P(cx, py - 1.6, z0 + t_pcb + 0.96)); objs.append(o)
     # FPC: from the panel's lower edge, over the module edge, to the back
     fpc_w = 12.0
     yb = py + 23.0 / 2  # lower edge of glass (KiCad y grows down)
@@ -911,12 +897,13 @@ def studio(coll, center=Vector((0, 0, 0)), floor_z=0.0, bg=0.55, key_power=40.0,
     o.location = (center.x, center.y, floor_z)
     lights = []
 
-    def area(name, size, size_y, loc, power, temp=None):
+    def area(name, size, size_y, loc, power, temp=None, spread=180):
         L = bpy.data.lights.new(name, "AREA")
         L.shape = "RECTANGLE"
         L.size = size
         L.size_y = size_y
         L.energy = power
+        L.spread = math.radians(spread)
         if temp:
             L.color = temp
         ob = bpy.data.objects.new(name, L)
@@ -927,15 +914,15 @@ def studio(coll, center=Vector((0, 0, 0)), floor_z=0.0, bg=0.55, key_power=40.0,
         lights.append(ob)
         return ob
 
-    area("Key softbox", 0.6 * s, 0.45 * s, (-0.45 * s, -0.40 * s, 0.55 * s), key_power, (1.0, 0.97, 0.93))
-    area("Overhead scrim", 0.9 * s, 0.6 * s, (0.05 * s, 0.10 * s, 0.75 * s), key_power * 0.9, (1.0, 1.0, 1.0))
-    area("Fill", 0.8 * s, 0.8 * s, (0.6 * s, -0.3 * s, 0.25 * s), key_power * 0.25, (0.95, 0.97, 1.0))
-    area("Rim strip", 0.7 * s, 0.07 * s, (0.15 * s, 0.55 * s, 0.22 * s), key_power * 0.35)
+    area("Key softbox", 0.6 * s, 0.45 * s, (-0.55 * s, -0.35 * s, 0.45 * s), key_power, (1.0, 0.97, 0.93), spread=60)
+    area("Top scrim", 0.5 * s, 0.35 * s, (0.30 * s, 0.45 * s, 0.60 * s), key_power * 0.35, (1.0, 1.0, 1.0))
+    area("Fill", 0.8 * s, 0.8 * s, (0.65 * s, -0.35 * s, 0.20 * s), key_power * 0.15, (0.95, 0.97, 1.0))
+    area("Rim strip", 0.7 * s, 0.07 * s, (0.10 * s, 0.60 * s, 0.18 * s), key_power * 0.3)
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (0.8, 0.8, 0.8, 1)
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.08
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.025
     return o, lights
 
 
@@ -970,10 +957,11 @@ def cycles_settings(scene, samples=256, res=(2400, 3200), final=True):
     cy.samples = samples
     cy.use_adaptive_sampling = True
     cy.adaptive_threshold = 0.01
-    cy.max_bounces = 12
-    cy.glossy_bounces = 6
-    cy.transmission_bounces = 8
-    cy.transparent_max_bounces = 8
+    cy.max_bounces = 8
+    cy.diffuse_bounces = 3
+    cy.glossy_bounces = 4
+    cy.transmission_bounces = 6
+    cy.transparent_max_bounces = 6
     cy.caustics_reflective = False
     cy.caustics_refractive = False
     cy.blur_glossy = 0.5
@@ -987,7 +975,7 @@ def cycles_settings(scene, samples=256, res=(2400, 3200), final=True):
     scene.render.resolution_percentage = 100
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Base Contrast"
+    scene.view_settings.look = "AgX - Medium High Contrast"
     scene.view_settings.exposure = 0.0
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_depth = "16"
@@ -1001,3 +989,56 @@ def clean_scene():
     _mats.clear()
     _model_cache.clear()
     _shared_meshes.clear()
+
+
+OLED_EMIT = 4.0  # emission strength of a lit pixel (tuned so white text sits just under clipping)
+
+
+def oled_panel_material(png_name, lit, w, h, dy):
+    """top glass of the OLED seen from outside: dark glossy glass, black inactive border printed under
+    it, the 128 x 64 pixel matrix (0.21 mm lit squares, 0.23 mm pitch) in the active area"""
+    from PIL import Image
+    src = os.path.join(ROOT, "docs", "20-interaction", "screens", png_name)
+    k = 60  # texels per mm
+    im = Image.open(src).convert("L")
+    sx, sy = im.width / 128, im.height / 64
+    s = im.load()
+    W_, H_ = int(w * k), int(h * k)
+    emis = Image.new("L", (W_, H_), 0)
+    base = Image.new("L", (W_, H_), 2)
+    ep, bp = emis.load(), base.load()
+    aw, ah = 29.42, 14.70
+    x0 = (w - aw) / 2 * k
+    y0 = (h / 2 + dy - ah / 2) * k
+    pitch = aw / 128 * k
+    lit_sz = 0.21 / 0.23
+    for j in range(64):
+        for i in range(128):
+            v = s[int(i * sx + sx / 2), int(j * sy + sy / 2)] > 100
+            xa = x0 + i * pitch + pitch * (1 - lit_sz) / 2
+            ya = y0 + j * pitch + pitch * (1 - lit_sz) / 2
+            for yy in range(int(ya), int(ya + pitch * lit_sz)):
+                for xx in range(int(xa), int(xa + pitch * lit_sz)):
+                    if v:
+                        ep[xx, yy] = 255
+                    bp[xx, yy] = 5
+    pe = os.path.join(WORK, "oled_emit_" + png_name)
+    pb = os.path.join(WORK, "oled_base_" + png_name)
+    emis.save(pe)
+    base.save(pb)
+    m = bpy.data.materials.new("OLED panel")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tb = image_node(nt, pb, "Non-Color", y=200)
+    te = image_node(nt, pe, "Non-Color", y=-200)
+    tb.interpolation = te.interpolation = "Linear"
+    nt.links.new(tb.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.03
+    b.inputs["IOR"].default_value = 1.52
+    b.inputs["Emission Color"].default_value = (0.85, 0.92, 1.0, 1)
+    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.name = "pixel strength"
+    mul.inputs[1].default_value = OLED_EMIT if lit else 0.0
+    nt.links.new(te.outputs[0], mul.inputs[0])
+    nt.links.new(mul.outputs[0], b.inputs["Emission Strength"])
+    return m

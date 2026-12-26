@@ -36,8 +36,10 @@ Compiled on 2026-12-26 with arduino-cli 1.1.1, core esp32:esp32 3.3.13, the libr
 
 | Profile | Result | Flash | RAM (static) |
 |---|---|---|---|
-| FR4_BOARD_V2 | compiles, no warnings from sketch files | 1,281,683 B (40 % of 3 MB) | 49,196 B (15 %) |
-| FR4_BOARD_V1 | compiles, no warnings from sketch files | 1,262,770 B (40 %) | 48,876 B (14 %) |
+| FR4_BOARD_V2 | compiles, no warnings from sketch files | 1,281,927 B (40 % of 3 MB) | 49,212 B (15 %) |
+| FR4_BOARD_V1 | compiles, no warnings from sketch files | 1,263,038 B (40 %) | 48,892 B (14 %) |
+
+Re-run after the verification fixes (same toolchain, same day).
 
 For comparison the v1 sketch compiles to 1,271,626 B / 46,316 B with the same toolchain.
 
@@ -110,8 +112,9 @@ SD is the source and no card is found, the mount is retried every 3 s.
 
 Phase-accumulator oscillator in float (the ESP32 has a single-precision FPU), PolyBLEP on saw and
 square to cut aliasing, 3 ms attack and 60 ms release, last-note priority with legato. 44.1 kHz,
-64-frame blocks, I2S DMA 4 x 64 frames. Estimated key-to-sound: 1 ms scan + ~3 ms debounce +
-up to 1.45 ms render + up to 5.8 ms DMA queue, about 6 ms typical and 11 ms worst case.
+64-frame blocks, I2S DMA 3 x 64 frames. Estimated key-to-sound: 3 to 4 ms debounce + 4.35 ms DMA
+queue (always full, because the audio task blocks on the write) + up to 1.45 ms render + about
+0.5 ms DAC filter: about 9 ms typical and 10.5 ms worst case. Not measured.
 While the synth plays, the phone is paused and BT audio is dropped, so the SBC decoder is idle.
 CPU use was not measured; it needs a test with a scope or `micros()` around `synthRender()`.
 

@@ -1,0 +1,48 @@
+newmtl pcb_black
+Kd 0.080 0.085 0.080
+d 1.00
+
+newmtl clear_plate
+Kd 0.950 0.970 0.970
+d 0.18
+
+newmtl cap_offwhite
+Kd 0.906 0.902 0.855
+d 1.00
+
+newmtl cap_graphite
+Kd 0.270 0.290 0.310
+d 1.00
+
+newmtl tray_warmgrey
+Kd 0.720 0.700 0.620
+d 1.00
+
+newmtl slide_orange
+Kd 0.960 0.270 0.070
+d 1.00
+
+newmtl metal
+Kd 0.720 0.720 0.700
+d 1.00
+
+newmtl brass
+Kd 0.780 0.620 0.300
+d 1.00
+
+newmtl part_black
+Kd 0.120 0.120 0.120
+d 1.00
+
+newmtl oled_glass
+Kd 0.030 0.030 0.035
+d 1.00
+
+newmtl battery_foil
+Kd 0.800 0.800 0.780
+d 1.00
+
+newmtl nylon_white
+Kd 0.920 0.910 0.860
+d 1.00
+

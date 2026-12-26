@@ -33,6 +33,7 @@ D.populate(pcb_coll)
 rig = bpy.data.objects.new("PCB rig", None)
 pcb_coll.objects.link(rig)
 rig.location = D.P(D.BW / 2, D.BH / 2, 0)
+bpy.context.view_layer.update()
 for o in pcb_coll.objects:
     if o is not rig and o.parent is None:
         mw = o.matrix_world.copy()
@@ -65,7 +66,7 @@ else:
     rig.rotation_euler = (0, math.pi, 0)
     rig.location = Vector((0, 0, 7.3 * MM))
 
-floor, lights = D.studio(studio_coll, Vector((0, 0, 0)), key_power=30.0)
+floor, lights = D.studio(studio_coll, Vector((0, 0, 0)), key_power=12.0)
 cams = []
 if ORIENT == "front":
     zc = (D.T + STANDOFF) * MM

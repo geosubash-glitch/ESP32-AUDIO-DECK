@@ -389,6 +389,7 @@ SPECIAL_TARGET = {
     "R32": ("U6", "6", (-2.5, 0)), "R34": ("U6", "7", (-2.5, 0)),
     "R33": ("U6", "6", (-2.5, 2)), "R35": ("U6", "7", (-2.5, 2)),
     "C29": ("U7", "2", (-3, 2)),
+    "R3": ("U2", "16", (1.2, -2.6)), "R6": ("U2", "15", (-0.3, -4.6)), "R5": ("U2", "14", (-1.8, -2.6)),
     "R28": ("U1", "30", (0, 2.5)), "R29": ("U1", "11", (0, -2.5)), "R30": ("U1", "10", (0, -2.5)),
     "R31": ("U1", "36", (0, 2.5)), "C30": ("U7", "3", (-3, 2)),
 }
@@ -439,7 +440,7 @@ SILK_TEXT = [  # text, x, y, height, justify ("c" centred on x/y, "l" left at x,
 
 
 SILK_ITEMS = []
-SILK_FONT = "IBM Plex Mono"   # OFL, installed system-wide; KiCad 7 renders TrueType silk headless
+SILK_FONT = "IBM Plex Mono Medm"   # Medium weight (Regular is below the silk stroke check at 1.2 mm); OFL, installed system-wide; KiCad 7 renders TrueType silk headless
 
 
 def patch_fonts(path):
@@ -596,6 +597,10 @@ def preroute(b):
         for (ux, uy) in vias:
             if math.hypot(vx - ux, vy - uy) < 2 * R + VCLR + 0.05:
                 return False
+            for i in range(0, 13):
+                sx = px + (vx - px) * i / 12; sy = py + (vy - py) * i / 12
+                if math.hypot(sx - ux, sy - uy) < R + TW / 2 + VCLR + 0.05 and (ux, uy) != (vx, vy):
+                    return False
         n = 12
         lay = pad_layer(pad)
         for (sx0, sy0, sx1, sy1, snet, slay) in stubs:

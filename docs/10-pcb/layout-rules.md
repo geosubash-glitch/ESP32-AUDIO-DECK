@@ -65,12 +65,27 @@ Why 4-layer:
 
 | Class | Nets | Width | Clearance | Via |
 |---|---|---|---|---|
-| Default | everything else | 0.20 mm | 0.15 mm | 0.6 / 0.3 mm |
-| Power | VBUS, VBAT, VSYS/BAT_SW, +5V, +3V3, SW nodes | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm |
-| Audio | DAC outputs, jack nets, VNEG, CAPP/CAPM | 0.30 mm | 0.20 mm | 0.6 / 0.3 mm |
+| Default | all signals not listed | 0.20 mm | 0.20 mm | 0.6 / 0.3 mm |
+| Power | VBUS, VBUS_C, VSYS, VBAT, VBAT_CONN | 0.50 mm | 0.15 mm | 0.8 / 0.4 mm |
+| Plane | GND, +3V3 (reach L2 / L3 through a fan-out via at every SMD pad) | 0.30 mm | 0.15 mm | 0.6 / 0.3 mm |
+| Rail | +3V3_DAC, +3V3_HP, +3V3_DACD, charge-pump and VNEG/LDOO nets, buzzer coil | 0.25 mm | 0.20 mm | 0.6 / 0.3 mm |
+| Audio | DAC_L/R, AMP_IN*, TPA_IN*, HP_L/R | 0.25 mm | 0.20 mm | 0.6 / 0.3 mm |
+| USB | USB_DP, USB_DM | 0.25 mm | 0.15 mm | 0.7 / 0.3 mm |
 
-0.5 mm, 1 oz outer: about 1.5 A at 10 C rise on the IPC-2221 external-layer chart (ASSUMPTION: read from the
-chart, not re-derived). The input is 5 V 1.0 A (product label), so this has margin.
+How these numbers were reached (first try did not pass):
+- The first routing used 0.15 mm clearance everywhere. DRC then found vias of different nets with only 0.40 to
+  0.45 mm between hole edges. JLCPCB's table gives 0.5 mm hole-to-hole for different nets and 0.254 mm for the
+  same net (https://jlcpcb.com/capabilities/pcb-capabilities, confirmed by a JLCPCB reply on the EasyEDA forum,
+  https://easyeda.com/forum/topic/Clarification-on-Capabilities-5a2e99688fd74b519a145c5023dda7c9). With 0.6 mm
+  vias, 0.2 mm copper clearance gives exactly 0.5 mm between 0.3 mm holes, so 0.2 mm became the default.
+- Power and USB keep 0.15 mm clearance so they can leave the 0.5 mm pitch USB-C and QFN pads; their bigger vias
+  (0.8 and 0.7 mm) keep the 0.5 mm hole spacing.
+- 0.5 mm, 1 oz outer: about 1.5 A at 10 C rise on the IPC-2221 external-layer chart (ASSUMPTION: read from the
+  chart, not re-derived). The input limit is 1.0 A (BQ24074 ILIM, R4 1.54 k), so this has margin.
+- Router-finished links (finish_route.py) are 0.20 mm wide whatever their class; on a Power net this is only
+  used for the last millimetres at a connector pin. Listed in layout-report.md.
+- Minimum drill is set to 0.2 mm because the QFN footprints (U2, U7) carry 0.2 mm thermal vias; JLCPCB's
+  multilayer minimum is 0.2 mm (section 1).
 
 ## 4. ESP32 module and antenna
 
@@ -87,14 +102,17 @@ https://vdoc.ai-thinker.com/_media/esp32/esp32_hardware_design_guidelines_en.pdf
 - "Sufficient ground copper and dense ground vias should be placed on the base board near the antenna."
 
 Applied:
-- Module at the top-left corner, antenna end over a notch in the outline (no FR4 under the antenna).
-- KiCad rule area (no tracks, vias, pours, footprints on all layers) covering antenna + 15 mm where it lands
-  on the board.
-- GND via fence (2.5 mm pitch) along the notch edge, EPAD stitched with a via array to L2.
-- Known conflict: the 1.3" OLED module on the front side is ~3 mm sideways from the antenna edge (board width
-  is set by the key grid, see placement.md). Listed as risk R1. Fallback: WROOM-32UE (U.FL) + adhesive
-  antenna on the case top wall, decided by pcb-electrical.
-- Casing: no metal within 15 mm of the antenna (mechanical-interface.md).
+- First plan: module at the top-left corner with the antenna on the top edge. That put the 1.3 in OLED module
+  about 3 mm from the antenna. Changed (pcb-electrical's suggestion): the module is turned 90 degrees so the
+  antenna points out of the left edge over a 6.5 x 21.5 mm notch, with no FR4 under it. Antenna end to OLED
+  module edge is now about 14 mm, to the nearest key cap about 21 mm.
+- KiCad rule area (no tracks, vias or pours on any layer) on the board below the antenna end: x 0 to 12,
+  y 21.5 to 35.5. The 15 mm figure cannot be met on the module side because the module body itself is there.
+- The module's pad 39 has plated holes in the KiCad footprint, which tie it to L2.
+- The library courtyard of RF_Module:ESP32-WROOM-32D includes the antenna clearance drawing (48 x 41 mm); the
+  build script replaces it with the module body plus pads so neighbouring parts can be placed.
+- Casing: no metal within 15 mm of the antenna end (mechanical-interface.md). The cell was moved 5.5 mm right
+  by the casing team to keep its aluminium pouch 15 mm away.
 
 ## 5. Audio: PCM5102A
 

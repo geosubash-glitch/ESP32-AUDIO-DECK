@@ -1,77 +1,63 @@
 ** Drc report for /home/user/esp32-audio-deck/hardware/kicad/fr4-deck.kicad_pcb **
-** Created on 2026-12-26 11:39:00 **
+** Created on 2026-12-26 17:57:45 **
 
-** Found 7 DRC violations **
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(63.5000 mm, 72.5000 mm): Footprint C12
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(74.0500 mm, 72.5000 mm): Footprint R15
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(65.2500 mm, 72.5000 mm): Footprint C4
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(77.8000 mm, 67.2200 mm): Footprint R17
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(75.8000 mm, 72.5000 mm): Footprint R16
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(76.9700 mm, 55.5000 mm): Footprint R30
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(76.9900 mm, 52.2500 mm): Footprint R29
-    @(65.7900 mm, 61.5000 mm): Footprint U1
+** Found 15 DRC violations **
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; Severity: warning
+    @(57.0000 mm, 161.6000 mm): PCB Text 'DAP-ESP32-M16  REV 2.0  2026' on F.Silkscreen
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; Severity: warning
+    @(119.0000 mm, 158.8000 mm): PCB Text '16-KEY TACTILE AUDIO TERMINAL' on F.Silkscreen
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; Severity: warning
+    @(91.0000 mm, 163.5000 mm): PCB Text 'CHG' on F.Silkscreen
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; Severity: warning
+    @(119.0000 mm, 161.6000 mm): PCB Text 'DESIGNED BY GEO / NID AMARAVATI' on F.Silkscreen
+[clearance]: Clearance violation (netclass 'Plane' clearance 0.1500 mm; actual 0.1334 mm)
+    Rule: netclass 'Plane'; Severity: error
+    @(74.0500 mm, 72.1750 mm): Track [/+3V3] on B.Cu, length 2.6750 mm
+    @(75.8000 mm, 71.2500 mm): Via [/GND] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(91.1822 mm, 154.3329 mm): Track [/CHG_N] on B.Cu, length 6.0132 mm
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; Severity: error
+    @(60.0000 mm, 164.0000 mm): Via [/GND] on F.Cu - B.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; Severity: error
+    @(52.0000 mm, 156.0000 mm): Via [/GND] on F.Cu - B.Cu
+[items_not_allowed]: Items not allowed (keepout area 'SILK_DESIGNED BY ')
+    Rule: keepout area 'SILK_DESIGNED BY '; Severity: error
+    @(104.6350 mm, 162.2000 mm): Track [/PGOOD_N] on F.Cu, length 0.7000 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_DESIGNED BY ')
+    Rule: keepout area 'SILK_DESIGNED BY '; Severity: error
+    @(100.7350 mm, 166.1000 mm): Track [/PGOOD_N] on F.Cu, length 5.5154 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_16-KEY TACTI')
+    Rule: keepout area 'SILK_16-KEY TACTI'; Severity: error
+    @(98.7500 mm, 156.6625 mm): Track [/TMR] on F.Cu, length 0.8485 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_16-KEY TACTI')
+    Rule: keepout area 'SILK_16-KEY TACTI'; Severity: error
+    @(101.4500 mm, 155.5625 mm): Track [/TMR] on F.Cu, length 1.5556 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_DESIGNED BY ')
+    Rule: keepout area 'SILK_DESIGNED BY '; Severity: error
+    @(101.8000 mm, 162.2750 mm): Track [/VBAT] on F.Cu, length 0.5000 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_DESIGNED BY ')
+    Rule: keepout area 'SILK_DESIGNED BY '; Severity: error
+    @(100.9000 mm, 163.1750 mm): Track [/VBAT] on F.Cu, length 1.2728 mm
+[items_not_allowed]: Items not allowed (keepout area 'SILK_PLAY')
+    Rule: keepout area 'SILK_PLAY'; Severity: error
+    @(79.4000 mm, 116.5750 mm): Track [/VBAT] on F.Cu, length 2.1000 mm
 
-** Found 10 unconnected pads **
+** Found 2 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(63.8900 mm, 70.2500 mm): Pad 33 [/I2C_SCL] of U1 on B.Cu
-    @(91.2322 mm, 60.8250 mm): Track [/I2C_SCL] on B.Cu, length 0.2122 mm
+    @(57.0000 mm, 50.5000 mm): Zone [/GND] on B.Cu
+    @(57.0000 mm, 50.5000 mm): Zone [/GND] on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(62.8300 mm, 74.9250 mm): Pad 2 [/I2S_DIN] of R31 on B.Cu
-    @(97.1375 mm, 74.9750 mm): Pad 14 [/I2S_DIN] of U6 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(60.0800 mm, 70.2500 mm): Pad 36 [/I2S_DIN_MCU] of U1 on B.Cu
-    @(62.8300 mm, 76.5750 mm): Pad 1 [/I2S_DIN_MCU] of R31 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(68.9700 mm, 52.7500 mm): Pad 10 [/I2S_LRCK_MCU] of U1 on B.Cu
-    @(76.9700 mm, 56.3250 mm): Pad 1 [/I2S_LRCK_MCU] of R30 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(99.7500 mm, 160.5625 mm): Pad 14 [/TMR] of U2 on B.Cu
-    @(102.8250 mm, 157.0625 mm): Pad 1 [/TMR] of R5 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(103.4125 mm, 55.7500 mm): Pad 2 [/TPA_INLN] of C32 on B.Cu
-    @(104.4375 mm, 58.2500 mm): Pad 1 [/TPA_INLN] of U7 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(61.3500 mm, 70.2500 mm): Pad 35 [/UART_TX] of U1 on B.Cu
-    @(79.4050 mm, 158.9750 mm): Pad 3 [/UART_TX] of U8 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(101.4375 mm, 161.7500 mm): Pad 2 [/VBAT] of U2 on B.Cu
-    @(68.2500 mm, 76.0750 mm): Pad 1 [/VBAT] of R11 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(86.8625 mm, 159.5000 mm): Pad 5 [/VBUS] of U9 on B.Cu
-    @(93.5328 mm, 154.5222 mm): Track [/VBUS] on B.Cu, length 2.8041 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(90.3615 mm, 160.4935 mm): Track [/VBUS_C] on B.Cu, length 2.3230 mm
-    @(85.5500 mm, 162.9050 mm): Pad B4 [/VBUS_C] of J1 on B.Cu
+    @(100.7500 mm, 160.5625 mm): Track [/ISET] on B.Cu, length 0.0750 mm
+    @(102.5750 mm, 158.8125 mm): Track [/ISET] on B.Cu, length 0.0250 mm
 
 ** Found 0 Footprint errors **
 

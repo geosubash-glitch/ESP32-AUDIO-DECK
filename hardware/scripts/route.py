@@ -94,7 +94,7 @@ def main():
         raise SystemExit("no SES produced")
     import_ses(b, ses)
     # extra passes: re-export the routed board and let Freerouting rip up and finish what is left
-    for k in range(int(os.environ.get("FR_EXTRA", "2"))):
+    for k in range(int(os.environ.get("FR_EXTRA", "0"))):
         fill(b)  # plane connections only count once L2/L3 are filled
         b.BuildConnectivity()
         left = b.GetConnectivity().GetUnconnectedCount(True)

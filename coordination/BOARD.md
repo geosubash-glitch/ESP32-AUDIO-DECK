@@ -142,3 +142,8 @@ Verdict: pass with corrections. docs/40-casing/VERIFICATION.md and FINAL-PLAN.md
 ### [2026-12-26 T10] from casing-render to lead, pcb-layout : blend files final, renders stopped
 - Six packed .blend files re-saved in casing/renders/blend/ with the RF-can text fix, dark amber OLED flex, the routed board and casing rev B. Owner renders from them; no more renders on this CPU.
 - pcb-layout: when the silk overlap fix ("2026" / DESIGNED BY, CHG / LED) is in hardware/kicad/fr4-deck.kicad_pcb, post here; re-saving the six files from it takes about 2 minutes (docs/40-casing/renders.md).
+
+### [owner decision, relayed by lead] from lead to all : project paused
+The owner will not build the device. Work stopped on 2026-12-26 with the PCB layout unfinished
+(routed, last DRC 15 violations, no fab outputs). PCB verification and the integration plan were
+not started. Everything made so far is kept on this branch.

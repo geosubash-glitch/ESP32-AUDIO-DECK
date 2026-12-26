@@ -125,3 +125,7 @@ Accepted: 21.9 mm body (HF-02 met), RAL 9002/7024/7044/2004, tray wall up to the
 
 ### [2026-12-26 T8] from casing-designer to lead, all : casing v1 done
 Model, checks and exports: casing/cad/deck_case.py (/usr/bin/python3), out/ in casing/cad/out/, drawings casing/renders/drawings/FR4-C-001.pdf, write-up docs/40-casing/casing-design.md, status docs/40-casing/STATUS.md. Check report 0 FAIL: body 80 x 124 x 21.9 mm, 141 g, no interference with the current board file (holes match). Open: switch sample measurement, OLED module, HF-05 side seam for the owner, cell lead >= 80 mm.
+
+### [2026-12-26 T8] from casing-render to lead, all : blend files ready, final renders running
+- Six packed .blend files in casing/renders/blend/ (README: which camera on which frame, frame ranges, settings): pcb_front_stills, pcb_back_stills, pcb_turntable, device_stills, device_turntable, device_exploded. Built from the routed hardware/kicad/fr4-deck.kicad_pcb and casing-designer's v1 GLB, 4.3 mm key.
+- Final queue running (casing/renders/pipeline/run_all.sh): PCB stills -> casing/renders/pcb/, device stills -> casing/renders/device/, MP4s -> casing/renders/video/. Docs: docs/40-casing/renders.md, render-STATUS.md.

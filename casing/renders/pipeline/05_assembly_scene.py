@@ -70,7 +70,7 @@ def mjf_tray():
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*D.lin("#a8a399"), 1)
+    b.inputs["Base Color"].default_value = (*D.lin("#948f86"), 1)
     b.inputs["Roughness"].default_value = 0.78
     tc = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
@@ -229,8 +229,10 @@ elif MODE == "exploded":
 
     def layer(o):
         n = o.name.lower()
-        if o.name in pcb.all_objects or o.parent and o.parent.name in pcb.all_objects:
+        if o.name in pcb.all_objects:
             return "pcb"
+        if o.name == "label sticker":
+            return "tray"
         for k in ("insert", "battery", "spacer", "washer", "screw", "plate", "tray", "slide_sleeve"):
             if n.startswith(k):
                 return k
@@ -240,28 +242,20 @@ elif MODE == "exploded":
 
     # holders: one empty per layer, parented to the rig, animated in local Z
     holders = {}
-    for o in list(rig.children):
-        if o.type == "EMPTY":
-            kids = list(o.children)
-            for k in kids:
-                mw = k.matrix_world.copy()
-                k.parent = rig
-                k.matrix_parent_inverse = rig.matrix_world.inverted()
-                k.matrix_world = mw
-    bpy.context.view_layer.update()
-    for o in list(rig.children):
-        if o.type != "MESH" and o.type != "CURVE" and o.type != "FONT":
-            continue
+    movers = [o for o in dev.all_objects if o.type in ("MESH", "CURVE", "FONT") and o is not rig]
+    for o in movers:
         L = layer(o) or "pcb"
         if L not in holders:
             h = bpy.data.objects.new("layer " + L, None)
             dev.objects.link(h)
             h.parent = rig
             holders[L] = h
+            bpy.context.view_layer.update()
         mw = o.matrix_world.copy()
         o.parent = holders[L]
         o.matrix_parent_inverse = holders[L].matrix_world.inverted()
         o.matrix_world = mw
+    print("exploded layers", {k: len(v.children) for k, v in holders.items()})
     # timing (24 fps): hold 1-24, apart 25-84, hold 85-108, together 109-156, hold 157-168
     for L, h in holders.items():
         d = OFF.get(L, 0) * MM
@@ -272,7 +266,7 @@ elif MODE == "exploded":
             for kp in fc.keyframe_points:
                 kp.interpolation = "BEZIER"
                 kp.easing = "EASE_IN_OUT"
-    cam = D.camera(studio_coll, "exploded", (-0.34, -0.50, 0.30), (0, 0.0, 0.058), lens=100, fstop=22)
+    cam = D.camera(studio_coll, "exploded", (-0.38, -0.56, 0.335), (0, 0.0, 0.058), lens=100, fstop=22)
     cam["res"] = (1080, 1080)
     cams.append(cam)
     scene.camera = cam

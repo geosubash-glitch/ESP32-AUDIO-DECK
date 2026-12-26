@@ -12,11 +12,11 @@ mm = pcbnew.FromMM
 OX, OY = 50.0, 50.0
 
 NETCLASSES = [  # name, width, clearance, via dia, via drill
-    ("Power", 0.5, 0.2, 0.8, 0.4),
-    ("Rail", 0.3, 0.2, 0.6, 0.3),
-    ("Audio", 0.3, 0.2, 0.6, 0.3),
-    ("USB", 0.3, 0.2, 0.6, 0.3),
-    ("Plane", 0.3, 0.2, 0.6, 0.3),
+    ("Power", 0.5, 0.15, 0.8, 0.4),
+    ("Rail", 0.25, 0.2, 0.6, 0.3),
+    ("Audio", 0.25, 0.2, 0.6, 0.3),
+    ("USB", 0.25, 0.15, 0.7, 0.3),
+    ("Plane", 0.3, 0.15, 0.6, 0.3),
 ]
 CLASS_OF = {
     "Power": ["/VBUS", "/VBUS_C", "/VSYS", "/VBAT", "/VBAT_CONN"],
@@ -229,6 +229,21 @@ def fix_switch_courtyard(fp):
         fp.Add(s)
 
 
+def set_courtyard(fp, r, layer=pcbnew.F_CrtYd):
+    for g in list(fp.GraphicalItems()):
+        if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+            fp.Remove(g)
+    x0, y0, x1, y1 = r
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for i in range(4):
+        s = pcbnew.FP_SHAPE(fp)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(layer); s.SetWidth(mm(0.05))
+        a, c = pts[i], pts[(i + 1) % 4]
+        s.SetStart0(pcbnew.VECTOR2I(mm(a[0]), mm(a[1]))); s.SetEnd0(pcbnew.VECTOR2I(mm(c[0]), mm(c[1])))
+        s.SetDrawCoord()
+        fp.Add(s)
+
+
 def edge_keepouts():
     """0.7 mm strip inside every board edge: no tracks or vias (Freerouting ignores KiCad's edge clearance)."""
     w = 0.7
@@ -262,6 +277,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.occ["F"].append((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
 
     # ---- back: ESP32, antenna end at the left edge over the notch
+    set_courtyard(fps["U1"], (-9.75, -16.04, 9.75, 10.6))  # module body + pads; lib courtyard includes the antenna zone
     pl.orient("U1", "B", (0, 1), (1, 0))                    # local +y = away from the antenna
     pl.align("U1", (0.0, -15.79), (0.0, 11.5))               # antenna end of the module at x = 0
     pl.commit("U1")
@@ -270,7 +286,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.orient("J2", "B", (0, -1), (0, -1))                  # plug opening at the top edge
     pl.align("J2", (0.0, -8.5), (EDGE_PARTS["J_AUDIO"]["x"], -0.5))
     pl.commit("J2")
-    pl.set("U7", 55.5, 9.0, 0, "B"); pl.commit("U7")
+    pl.set("U7", 53.0, 9.0, 0, "B"); pl.commit("U7")
     pl.set("U6", 50.0, 24.0, 0, "B"); pl.commit("U6")
     pl.set("U4", 42.0, 31.0, 0, "B"); pl.commit("U4")
     pl.set("U5", 63.0, 24.0, 0, "B"); pl.commit("U5")
@@ -284,7 +300,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.set("U3", 58.0, 104.5, 0, "B"); pl.commit("U3")
     ys = EDGE_PARTS["SW_POWER"]["y"]
     pl.orient("SW17", "B", (0, 1), (1, 0))
-    pl.align("SW17", (0.0, 3.15), (BOARD_W + 1.0, ys))       # knob 1 mm past the right edge
+    pl.align("SW17", (0.0, 3.15), (BOARD_W + 0.3, ys))       # knob 1 mm past the right edge
     pl.commit("SW17")
     pl.orient("J4", "B", (0, 1), (0, -1))                   # wire entry faces up (battery behind the keys)
     pl.align("J4", (0.0, 0.0), (62.0, 114.5))
@@ -292,9 +308,9 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.set("U8", 27.5, 106.5, 90, "B"); pl.commit("U8")
     yd = EDGE_PARTS["J_SD"]["y"]
     pl.orient("J5", "B", (0, 1), (-1, 0))
-    pl.align("J5", (0.0, 8.12), (0.4, yd))
+    pl.align("J5", (0.0, 8.12), (1.0, yd))
     pl.commit("J5")
-    pl.set("BZ1", 29.0, 71.0, 0, "B"); pl.commit("BZ1")
+    pl.set("BZ1", 29.0, 70.0, 0, "B"); pl.commit("BZ1")
     pl.near("SW18", 34.0, 6.0); pl.near("SW19", 34.0, 14.5)
 
     # ---- key diodes, under each key next to switch pin 1
@@ -578,6 +594,38 @@ def preroute(b):
                         break
                 if done:
                     break
+            if not done:
+                # fallback: straight 0.25 mm track to the nearest same-net pad on the same layer
+                # (QFN ground pins to their exposed pad, TSSOP ground pins to the decoupling cap)
+                lay = pad_layer(p)
+                best = None
+                for r in rects:
+                    q = r[0]
+                    if q is p or q.GetNetname() != nn or not q.IsOnLayer(lay):
+                        continue
+                    qx, qy = pcbnew.ToMM(q.GetPosition().x), pcbnew.ToMM(q.GetPosition().y)
+                    dd = math.hypot(qx - px, qy - py)
+                    if dd > 4.0 or (best and dd >= best[0]):
+                        continue
+                    clear = True
+                    for r2 in rects:
+                        q2 = r2[0]
+                        if q2.GetNetname() == nn or not q2.IsOnLayer(lay):
+                            continue
+                        for i in range(0, 21):
+                            sx = px + (qx - px) * i / 20; sy = py + (qy - py) * i / 20
+                            if dist_rect(sx, sy, r2) < 0.125 + 0.2 + 0.01:
+                                clear = False; break
+                        if not clear:
+                            break
+                    if clear:
+                        best = (dd, q, qx, qy)
+                if best:
+                    t = pcbnew.PCB_TRACK(b)
+                    t.SetStart(p.GetPosition()); t.SetEnd(best[1].GetPosition())
+                    t.SetWidth(mm(0.25)); t.SetLayer(lay); t.SetNet(nets[nn]); t.SetLocked(True); b.Add(t)
+                    stubs.append((px, py, best[2], best[3], nn, lay))
+                    done = True
             if not done:
                 print("WARN no fan-out via for", f.GetReference(), p.GetNumber(), nn)
     print("fan-out vias:", added)

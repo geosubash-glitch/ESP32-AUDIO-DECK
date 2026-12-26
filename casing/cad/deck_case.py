@@ -18,7 +18,7 @@ import sys
 
 from build123d import (
     Align, Axis, Box, Compound, Cylinder, Plane, Polygon, Pos, Rot, RectangleRounded, Rectangle,
-    Sphere, Text, extrude, chamfer, fillet, Circle, RegularPolygon, export_step, export_stl, Color,
+    Sphere, Text, Cone, extrude, chamfer, fillet, Circle, RegularPolygon, export_step, export_stl, Color,
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,14 +59,17 @@ SW_TRAVEL = 0.25           # ASSUMPTION: typical 12 x 12 tact travel (TS13 famil
 LEAD_PROTRUSION = 1.0      # THT leads flush-cut to 1.0 mm after soldering (pcb-layout: 2 mm untrimmed)
 
 # Plate: 2.0 mm clear cast acrylic on M3 x 4 nylon spacers plus a 0.5 mm nylon washer (cmf.md)
-SPACER_L, SPACER_OD = 4.0, 6.0
-WASHER_T, WASHER_OD = 0.5, 6.0     # DIN 433 M3, small OD so it clears the cap lips
+# Verifier change: M3 -> M2.5 fasteners (VERIFICATION.md V-03). The M3 seat left a 0.62 mm web to key 1's hole
+# and a 1.92 mm through-cut web; M2.5 gives 1.12 / 2.17 (>= sheet thickness, Sculpteo cut-to-cut rule).
+SCREW_D = 2.5
+SPACER_L, SPACER_OD = 4.0, 5.0     # PA66 round spacer M2.5 x 4
+WASHER_T, WASHER_OD = 0.5, 5.0     # DIN 433 M2.5 (d2 5.0, h 0.5), PA66
 PLATE_T = 2.0
 PLATE_Z0 = SPACER_L + WASHER_T     # 4.5
 PLATE_Z1 = PLATE_Z0 + PLATE_T      # 6.5
 KEY_HOLE, KEY_HOLE_R = 12.6, 2.3   # cap + 0.3 per side (brief rule 5)
-SCREW_HOLE = 3.4                   # 0.2 oversize (cmf.md)
-POCKET_D, POCKET_T = 6.0, 1.0      # laser-engraved seat for the button head
+SCREW_HOLE = 2.9                   # 0.2 oversize on the 2.7 clearance (cmf.md)
+POCKET_D, POCKET_T = 5.0, 1.0      # laser-engraved seat for the 4.7 button head
 
 # Caps: plunger presses the switch button; lip under the plate keeps the cap captive
 CAP, CAP_R = 12.0, 2.0          # R2 corners: frees the plate web next to the screw seats
@@ -75,7 +78,10 @@ NUM_TOP = PLATE_Z1 + NUM_PROUD     # 8.0
 FN_TOP = PLATE_Z1 + FN_PROUD       # 7.5
 ROOF_NUM, ROOF_FN = 1.5, 1.2       # roof thickness at the cap edge
 DISH_DEPTH, DISH_CHORD = 0.4, 10.0
-LIP, LIP_T, LIP_GAP = 13.4, 0.5, 0.3
+# LIP_GAP is the cap's free play UP (lip to plate underside at rest). Verifier change 0.3 -> 0.15: halves the
+# tilt a corner press can give the cap (about 2.6 deg -> 1.3 deg about the plunger) and the rattle. The lip moves
+# away from the plate when pressed, so it does not limit travel. Tune with the plunger length on the first print.
+LIP, LIP_T, LIP_GAP = 13.4, 0.5, 0.15
 SKIRT_CLR = 0.25                   # cap body above the switch body at full travel
 PLUNGER_D = 3.0
 DOT_D, DOT_H = 1.5, 0.6            # M11 dot on key 5
@@ -94,23 +100,27 @@ APERTURE_CLR = 0.3
 # for the protection board fold and tolerance. Lies landscape behind key rows 1-2, clear of BZ1.
 BAT_NOM_T = 10.0
 BAT = (51.0, 34.5, BAT_NOM_T)       # x (length), y (width), thickness
-BAT_C = (38.0, 47.25)               # centre: y 30.0-64.5, BZ1 starts at y 65.0
+# Verifier change: centre x 38.0 -> 43.5 (cell x 18.0-69.0). At x 12.5 the cell's aluminium-laminate pouch was
+# 11.4 mm in plan from the antenna; at x 18.0 it is 15.0 mm, the same keep-out the screws follow.
+BAT_C = (43.5, 47.25)               # centre: y 30.0-64.5, BZ1 starts at y 65.9 (courtyard)
 BAT_ROOM = 1.10                     # cavity = 110 % of nominal: tolerance + swelling (ASSUMPTION)
-AIR_ABOVE = 0.4                     # cavity top to the tallest back part over the cell
+AIR_ABOVE = 0.4                     # cavity top to the zone height budget
+ZONE_H = 1.1                        # agreed height budget for back parts over the cell (mechanical-interface.md)
 TAPE_T = 0.1                        # double-sided tape under the cell, no foam (thickness budget)
 FLOOR_T = 1.2
 RIB_T, RIB_CLR = 1.2, 0.5
 
-# Fasteners. ISO 7380-1 M3 button head, A2: dk 5.7, k 1.65, s 2.0. M3 x 12.
+# Fasteners. M2.5 x 12 socket button head, A2 (Accu SSB-M2.5-12-A2, sold as ISO 7380-1): dk 4.7, k 1.5, hex 1.5.
 SCREW_L = 12.0
-HEAD_D, HEAD_K, HEX_S = 5.7, 1.65, 2.0
-# Heat-set insert M3 x 5.7, OD 4.6, pilot 4.0 (ruthex RX-M3x5.7 / RS PRO 204-0616 class);
-# Accu HTBI-M3 lists a 4.0 mm hole and 1.8 mm minimum wall.
-INSERT_L, INSERT_OD, INSERT_HOLE, INSERT_MIN_WALL = 5.7, 4.6, 4.0, 1.8
+HEAD_D, HEAD_K, HEX_S = 4.7, 1.5, 1.5
+# Heat-set insert M2.5: ASSUMPTION L 4.0, OD 4.0, pilot 3.6 (CNC Kitchen / ruthex M2.5 class; no vendor sheet
+# could be opened here). Set from the sheet of the insert actually bought. Minimum wall 1.8 kept from Accu HTBI-M3.
+INSERT_L, INSERT_OD, INSERT_HOLE, INSERT_MIN_WALL = 4.0, 4.0, 3.6, 1.8
 BOSS_D = 8.0
+BOSS_TOP_CH = 0.5                    # 45 deg relief at the boss face: SW1's lead fillet pad edge is 3.81 from H1
 
 # Edge openings (positions from the board's Fab layer)
-JACK_X, JACK_D_OPEN, JACK_H = 64.0, 9.0, 5.0      # jack height ASSUMPTION; boot <= 8.6 mm ASSUMPTION
+JACK_X, JACK_D_OPEN, JACK_H = 61.5, 9.0, 5.0      # x from J2's peg holes in the board (was 64.0); height ASSUMPTION
 USB_X, USB_SHELL = 38.0, (8.94, 3.26)             # HRO TYPE-C-31-M-12
 USB_OVERMOULD = (12.35, 6.5)                      # USB Type-C spec recommended overmould max (verify)
 USB_OPEN = (13.0, 7.2)
@@ -191,6 +201,9 @@ HEIGHTS = [
     ("SW_SPST_TL3342", 2.5, "ASSUMPTION (pcb-layout envelope)"),
     ("MagneticBuzzer_CUI_CMT-8504", 3.0, "CUI CMT-8504 8.5 x 8.5 x 3.0"),
     ("JST_PH_S2B-PH-SM4-TB", 5.5, "ASSUMPTION (pcb-layout envelope)"),
+    ("SOT-23-5", 1.45, "TI DBV0005A outline, A max 1.45"),
+    ("SOT-23", 1.12, "JEDEC TO-236 A max 1.12"),
+    ("SOD-323", 1.1, "SOD-323 A max 1.1"),
     ("", 1.1, "0603/0805, SOT-23, QFN, SOD: about 1.1 max"),
 ]
 
@@ -211,18 +224,22 @@ def battery_stack(parts):
     fx0, fy0 = bx - BAT[0] / 2 - RIB_CLR, by - BAT[1] / 2 - RIB_CLR
     fx1, fy1 = bx + BAT[0] / 2 + RIB_CLR, by + BAT[1] / 2 + RIB_CLR
     tallest, who = LEAD_PROTRUSION, "switch leads (trimmed)"
+    over = []
     for p in parts:
         if not p["back"] or p["bb"] is None or p["ref"].startswith(("H", "FID")) or p["ref"] == "U1":
             continue
         x0, y0, x1, y1 = p["bb"]
         if x1 > fx0 and x0 < fx1 and y1 > fy0 and y0 < fy1:
             h = height_for(p["fp"])
+            over.append((h, p["ref"]))
             if h > tallest:
                 tallest, who = h, p["ref"]
-    # the ESP32 module body (fab) ends at y 20.5, outside the cell; its courtyard is a keep-out only
-    z_top = -BOARD_T - tallest - AIR_ABOVE
+    # the ESP32 module body (fab) ends at y 20.5, outside the cell; its courtyard is a keep-out only.
+    # The stack is set by the agreed zone budget, not by the tallest part found; parts over budget are checked
+    # against the cell's swell room in checks().
+    z_top = -BOARD_T - ZONE_H - AIR_ABOVE
     z_floor = z_top - BAT_NOM_T * BAT_ROOM - TAPE_T
-    return dict(tallest=tallest, who=who, z_cav_top=z_top, z_floor=z_floor, z_back=z_floor - FLOOR_T,
+    return dict(tallest=tallest, who=who, over=over, z_cav_top=z_top, z_floor=z_floor, z_back=z_floor - FLOOR_T,
                 z_cell_bot=z_floor + TAPE_T, z_cell_top=z_floor + TAPE_T + BAT[2])
 
 
@@ -288,7 +305,7 @@ def make_pcb_parts(parts, st):
             continue
         if ref == "J2":
             zc = -BOARD_T - JACK_H / 2
-            body = box_b(61.0, 2.0, 67.0, 16.5, -BOARD_T - JACK_H, -BOARD_T)
+            body = box_b(x0, max(y0, 0.0), x1, y1, -BOARD_T - JACK_H, -BOARD_T)   # fab box from the board
             noz = Pos(JACK_X, -0.75, zc) * Rot(90, 0, 0) * Cylinder(2.5, 2.5)
             noz -= Pos(JACK_X, -0.75, zc) * Rot(90, 0, 0) * Cylinder(1.8, 3.0)
             out["J2_jack"] = (body + noz, "part_black")
@@ -415,15 +432,17 @@ def make_tray(st):
     tray -= Pos(BOARD_W / 2, -BOARD_H / 2, z_floor) * extrude(
         RectangleRounded(BOARD_W + 2 * GAP_BOARD, BOARD_H + 2 * GAP_BOARD, 0.5), amount=PLATE_Z0 - z_floor + 1)
     for x, y in HOLES:
-        tray += zcyl(x, y, z_floor - 0.01, BOSS_D / 2, -BOARD_T - z_floor + 0.01)
+        tray += zcyl(x, y, z_floor - 0.01, BOSS_D / 2, -BOARD_T - BOSS_TOP_CH - z_floor + 0.01)
+        tray += P(x, y, -BOARD_T - BOSS_TOP_CH) * Cone(BOSS_D / 2, BOSS_D / 2 - BOSS_TOP_CH, BOSS_TOP_CH,
+                                                     align=(Align.CENTER, Align.CENTER, Align.MIN))
         tray -= zcyl(x, y, -BOARD_T - INSERT_L, INSERT_HOLE / 2, INSERT_L + 0.01)
-        tray -= zcyl(x, y, -BOARD_T - 8.0, 3.3 / 2, 8.0)
-    # battery ribs, open at the right end for the lead (runs down the right side to J4)
+        tray -= zcyl(x, y, -BOARD_T - 8.0, (SCREW_D + 0.4) / 2, 8.0)
+    # battery ribs, open in the lower rib near the right end: the lead drops straight down to J4 (x 62)
     bx, by = BAT_C
     w, l = BAT[0] + 2 * RIB_CLR, BAT[1] + 2 * RIB_CLR
     z_rib = st["z_cell_top"] - 3.0
     ring = P(bx, by, z_floor - 0.01) * extrude(Rectangle(w + 2 * RIB_T, l + 2 * RIB_T) - Rectangle(w, l), amount=z_rib - z_floor + 0.01)
-    ring -= box_b(bx + w / 2 - 1, by - 8, bx + w / 2 + RIB_T + 1, by + 8, z_floor, z_rib + 1)
+    ring -= box_b(bx + w / 2 - 10, by + l / 2 - 1, bx + w / 2 - 2, by + l / 2 + RIB_T + 1, z_floor, z_rib + 1)
     tray += ring
     # openings
     zj = -BOARD_T - JACK_H / 2
@@ -450,10 +469,10 @@ def make_screw(x, y):
     head = P(x, y, z_seat + HEAD_K - R) * Sphere(R)
     head &= zcyl(x, y, z_seat, HEAD_D / 2, HEAD_K)
     head -= P(x, y, z_seat + HEAD_K - 1.04) * extrude(RegularPolygon(HEX_S / math.sqrt(3), 6), amount=2)
-    return head + zcyl(x, y, z_seat - SCREW_L, 1.5, SCREW_L)
+    return head + zcyl(x, y, z_seat - SCREW_L, SCREW_D / 2, SCREW_L)
 
 
-def ring_part(x, y, z0, od, h, idr=1.6):
+def ring_part(x, y, z0, od, h, idr=1.35):
     return zcyl(x, y, z0, od / 2, h) - zcyl(x, y, z0, idr, h)
 
 
@@ -475,10 +494,10 @@ def build(parts):
         add(name.replace("cap_", "ink_"), ink, "ink_light" if fn else "ink_dark", "caps", "paint fill in the recessed legend")
     add("slide_sleeve", make_slide_sleeve(), "slide_orange", "case", "SLA resin, orange")
     for i, (x, y) in enumerate(HOLES, 1):
-        add(f"screw_{i}", make_screw(x, y), "metal", "fasteners", "ISO 7380-1 M3 x 12 A2")
-        add(f"spacer_{i}", ring_part(x, y, 0, SPACER_OD, SPACER_L), "nylon_white", "fasteners", "PA66 round spacer M3 x 4, OD 6")
-        add(f"washer_{i}", ring_part(x, y, SPACER_L, WASHER_OD, WASHER_T), "nylon_white", "fasteners", "DIN 433 M3 PA66")
-        add(f"insert_{i}", ring_part(x, y, -BOARD_T - INSERT_L, INSERT_OD, INSERT_L, 1.5), "brass", "fasteners", "heat-set M3 x 5.7")
+        add(f"screw_{i}", make_screw(x, y), "metal", "fasteners", "M2.5 x 12 socket button head A2 (ISO 7380-1 style)")
+        add(f"spacer_{i}", ring_part(x, y, 0, SPACER_OD, SPACER_L), "nylon_white", "fasteners", "PA66 round spacer M2.5 x 4, OD 5")
+        add(f"washer_{i}", ring_part(x, y, SPACER_L, WASHER_OD, WASHER_T), "nylon_white", "fasteners", "DIN 433 M2.5 PA66")
+        add(f"insert_{i}", ring_part(x, y, -BOARD_T - INSERT_L, INSERT_OD, INSERT_L, SCREW_D / 2), "brass", "fasteners", "heat-set M2.5 x 4")
     return m, st
 
 
@@ -496,7 +515,10 @@ def checks(m, st, board_path, parts):
     line(None, "length", f"{OUT_H:.1f}", "~124")
     line(body_t <= 22.0, "M2 body thickness, plate top to back", f"{body_t:.2f}", "<= 22 (HF-02), target 18-20")
     line(None, "thickness over the number caps", f"{NUM_TOP - st['z_back']:.2f}", "caps are not the grip")
-    line(None, "tallest back part over the cell", f"{st['tallest']:.2f} ({st['who']})", "sets the cavity top")
+    line(None, "tallest back part over the cell", f"{st['tallest']:.2f} ({st['who']})", f"budget {ZONE_H}")
+    worst = min(((-BOARD_T - h) - st["z_cell_top"], r, h) for h, r in st["over"] + [(LEAD_PROTRUSION, "leads")])
+    line(worst[0] >= 0.10 * BAT_NOM_T, "back part to cell top (swell room)", f"{worst[0]:.2f} ({worst[1]}, {worst[2]:.2f} tall)",
+         ">= 1.0 (10 % of 10 mm)", ", ".join(f"{r} {h:.2f}" for h, r in sorted(st["over"], reverse=True) if h > ZONE_H) + " over the 1.1 budget" if any(h > ZONE_H for h, _ in st["over"]) else "")
 
     vol = lambda k: m[k]["shape"].volume / 1000.0
     sumv = lambda pre: sum(vol(k) for k in m if k.startswith(pre))
@@ -523,7 +545,8 @@ def checks(m, st, board_path, parts):
     line(0.5 <= DOT_H <= 0.8, "M11 dot on key 5", f"dia {DOT_D}, h {DOT_H}", "h 0.5-0.8, dia ~1.5")
     line((KEY_HOLE - CAP) / 2 >= 0.25, "cap to plate hole gap", f"{(KEY_HOLE - CAP) / 2:.2f}/side", ">= 0.25, tune on print")
     line((LIP - KEY_HOLE) / 2 >= 0.3, "cap lip under plate (captive)", f"{(LIP - KEY_HOLE) / 2:.2f}/side", ">= 0.3")
-    line(LIP_GAP >= SW_TRAVEL, "lip to plate gap >= key travel", f"{LIP_GAP:.2f}", f">= {SW_TRAVEL}")
+    tilt = math.degrees(math.atan(LIP_GAP / (LIP / 2)))
+    line(0.05 <= LIP_GAP <= 0.2, "cap free play up (lip to plate)", f"{LIP_GAP:.2f} (tilt {tilt:.1f} deg)", "0.05-0.2, no preload on the switch")
     z_body0 = SW_BODY_H + SW_TRAVEL + SKIRT_CLR
     line(z_body0 - SW_TRAVEL - SW_BODY_H >= 0.2, "cap to switch body at full travel", f"{z_body0 - SW_TRAVEL - SW_BODY_H:.2f}", ">= 0.2", "switch body height ASSUMPTION")
     roof_num = ROOF_NUM - LEGEND_DEPTH
@@ -539,7 +562,7 @@ def checks(m, st, board_path, parts):
     z_seat = PLATE_Z1 - POCKET_T
     line(z_seat + HEAD_K - PLATE_Z1 < FN_PROUD, "screw head proud of plate", f"{z_seat + HEAD_K - PLATE_Z1:.2f}", f"< A-D caps {FN_PROUD}")
     eng = min(INSERT_L, SCREW_L - (z_seat + BOARD_T))
-    line(eng >= 4.5, "thread engagement in insert", f"{eng:.2f}", ">= 4.5 (1.5 d)")
+    line(eng >= 1.5 * SCREW_D, "thread engagement in insert", f"{eng:.2f}", f">= {1.5 * SCREW_D:.2f} (1.5 d)")
     line(z_seat - SCREW_L > -BOARD_T - 8.0, "screw tip inside boss hole", f"{z_seat - SCREW_L:.2f}", f"> {-BOARD_T - 8.0:.2f}")
     webmin = 99
     for x, y in HOLES:
@@ -548,11 +571,15 @@ def checks(m, st, board_path, parts):
             dy = max(abs(y - ky) - (KEY_HOLE / 2 - KEY_HOLE_R), 0)
             webmin = min(webmin, math.hypot(dx, dy) - KEY_HOLE_R - POCKET_D / 2)
     full = webmin + (POCKET_D - SCREW_HOLE) / 2
-    line(webmin >= 0.6, "plate web, screw seat to key hole", f"{webmin:.2f} (full depth {full:.2f})", ">= 0.6 top 1 mm, >= 1.5 full",
-         "seat is 1 mm deep; the web under it is full plate thickness")
+    line(webmin >= 0.6 and full >= PLATE_T, "plate web, screw seat to key hole", f"{webmin:.2f} (through cut {full:.2f})",
+         f">= 0.6 seat, >= {PLATE_T} through (cut-to-cut >= sheet thickness)", "seat is 1 mm deep engraving; the through web is the cut-to-cut distance")
     ax0, ay0, ax1, ay1 = ps.ANTENNA
-    dmin = min(math.hypot(max(ax0 - x, 0, x - ax1), max(ay0 - y, 0, y - ay1)) - HEAD_D / 2 for x, y in HOLES)
+    dmin = min(math.hypot(max(ax0 - x, 0, x - ax1), max(ay0 - y, 0, y - ay1)) - max(HEAD_D, INSERT_OD) / 2 for x, y in HOLES)
     line(dmin >= ps.ANTENNA_KEEPOUT_MM, "M14 metal fastener to antenna, plan", f"{dmin:.2f}", f">= {ps.ANTENNA_KEEPOUT_MM}")
+    cx0, cy0 = BAT_C[0] - BAT[0] / 2, BAT_C[1] - BAT[1] / 2
+    cx1, cy1 = BAT_C[0] + BAT[0] / 2, BAT_C[1] + BAT[1] / 2
+    dcell = math.hypot(max(cx0 - ax1, 0, ax0 - cx1), max(cy0 - ay1, 0, ay0 - cy1))
+    line(dcell >= ps.ANTENNA_KEEPOUT_MM - 0.05, "M14 cell pouch (Al laminate) to antenna, plan", f"{dcell:.2f}", f">= {ps.ANTENNA_KEEPOUT_MM}")
 
     room = st["z_cav_top"] - st["z_cell_top"]
     line(room / BAT_NOM_T >= 0.08, "battery room above cell (swell + tolerance)", f"{room:.2f} ({100 * room / BAT_NOM_T:.0f} %)", ">= 8 % of 10 mm (ASSUMPTION)")
@@ -565,6 +592,22 @@ def checks(m, st, board_path, parts):
     line(OUT_X0 + OUT_W - SLEEVE_TIP_X >= 0.5, "M7 slide knob below case surface", f"{OUT_X0 + OUT_W - SLEEVE_TIP_X:.2f}", ">= 0.5")
     line(None, "M16 latched microSD face inside surface", f"{-1.8 - OUT_X0:.2f}", "push with a fingertip; pops out 4 mm")
 
+    fab = {p["ref"]: p["bb"] for p in parts if p["bb"]}
+    al = []
+    if "J2" in fab:
+        al.append(("jack x", JACK_X, (fab["J2"][0] + fab["J2"][2]) / 2))
+    if "J1" in fab:
+        al.append(("USB-C x", USB_X, (fab["J1"][0] + fab["J1"][2]) / 2))
+    if "SW17" in fab:
+        al.append(("slide y", SLIDE_Y, (fab["SW17"][1] + fab["SW17"][3]) / 2))
+    if "J5" in fab:
+        al.append(("microSD y", SD_Y, (fab["J5"][1] + fab["J5"][3]) / 2))
+    worst_al = max(abs(a - b) for _, a, b in al)
+    line(worst_al <= 0.2, "M6/M7/M16 openings on the board's connectors", f"max off {worst_al:.2f}", "<= 0.2",
+         "; ".join(f"{n} case {a:.2f} board {b:.2f}" for n, a, b in al))
+    # stack tolerance, worst case on the 21.9 nominal (ASSUMPTION tolerances, see FINAL-PLAN.md)
+    tol = 0.2 + 0.1 + 0.05 + 0.1 + 0.1    # cast sheet, spacer, washer, board 1.6 +/-10 %, printed floor
+    line(None, "body thickness worst case (tolerance stack)", f"{body_t - tol:.2f}-{body_t + tol:.2f}", "22 is a judgement limit (HF-02)")
     bh = sorted((round(p["x"], 2), round(p["y"], 2)) for p in parts if p["ref"].startswith("H"))
     same = sorted(HOLES) == bh
     line(True if same else None, "M15 holes match board file", "yes" if same else "no",

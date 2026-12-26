@@ -55,41 +55,6 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "SW7_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW7_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW7_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D18": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW3_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW3_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW3_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
   "SW1_body": {
    "material": "part_black",
    "group": "pcb_assembly",
@@ -101,96 +66,6 @@
    "process": ""
   },
   "SW1_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW6_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW6_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW6_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW8_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW8_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW8_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW11_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW11_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW11_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW14_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW14_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW14_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW12_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW12_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW12_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW5_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW5_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW5_leads": {
    "material": "metal",
    "group": "pcb_assembly",
    "process": ""
@@ -210,6 +85,36 @@
    "group": "pcb_assembly",
    "process": ""
   },
+  "SW8_body": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW8_button": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW8_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW7_body": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW7_button": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW7_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
   "SW10_body": {
    "material": "part_black",
    "group": "pcb_assembly",
@@ -225,47 +130,17 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "SW9_body": {
+  "SW12_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "SW9_button": {
+  "SW12_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "SW9_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW16_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW16_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW16_leads": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW15_body": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW15_button": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW15_leads": {
+  "SW12_leads": {
    "material": "metal",
    "group": "pcb_assembly",
    "process": ""
@@ -285,6 +160,51 @@
    "group": "pcb_assembly",
    "process": ""
   },
+  "SW15_body": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW15_button": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW15_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW9_body": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW9_button": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW9_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW5_body": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW5_button": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW5_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
   "SW4_body": {
    "material": "part_black",
    "group": "pcb_assembly",
@@ -300,347 +220,82 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "R34": {
+  "SW16_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "D20": {
+  "SW16_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "C39": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C5": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R26": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C10": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R17": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C8": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "J5_microsd": {
+  "SW16_leads": {
    "material": "metal",
    "group": "pcb_assembly",
    "process": ""
   },
-  "sd_card": {
+  "SW11_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "R27": {
+  "SW11_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "C7": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C34": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C19": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R29": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R38": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D5": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C3": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C37": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C24": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D3": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R39": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U3": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R32": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D10": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C20": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D12": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW19": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C38": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R2": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C28": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D17": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D14": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D6": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R28": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R14": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C16": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C31": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U7": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C35": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D16": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C29": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C33": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "J4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "J2_jack": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW18": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C13": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "SW17_body": {
+  "SW11_leads": {
    "material": "metal",
    "group": "pcb_assembly",
    "process": ""
   },
-  "SW17_knob": {
+  "SW6_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "Q1": {
+  "SW6_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "R3": {
+  "SW6_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW3_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "R5": {
+  "SW3_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "Q3": {
+  "SW3_leads": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW14_body": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "C12": {
+  "SW14_button": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "D9": {
-   "material": "part_black",
+  "SW14_leads": {
+   "material": "metal",
    "group": "pcb_assembly",
    "process": ""
   },
-  "C22": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D7": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R18": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C30": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R25": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R10": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R41": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C14": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "Q2": {
+  "D18": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -650,42 +305,7 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "Q4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R19": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U8": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R13": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U4": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C11": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R31": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C36": {
+  "D4": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -695,122 +315,7 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "C6": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D11": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D8": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C25": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R36": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R23": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D15": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "J1_usbc": {
-   "material": "metal",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D19": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R12": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C18": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C2": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "F1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R42": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C32": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R40": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U6": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R16": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C26": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R11": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R7": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R6": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C23": {
+  "U8": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -820,17 +325,37 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "D21": {
+  "R14": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "C21": {
+  "R25": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "R24": {
+  "D12": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C33": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C35": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C36": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R23": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -845,37 +370,7 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "R22": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R33": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R8": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R15": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "TH1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C9": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "C15": {
+  "C23": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -885,47 +380,12 @@
    "group": "pcb_assembly",
    "process": ""
   },
-  "R9": {
+  "R5": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
   },
-  "D13": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R21": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "BZ1": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R30": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "U9": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "R20": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "D2": {
-   "material": "part_black",
-   "group": "pcb_assembly",
-   "process": ""
-  },
-  "FB1": {
+  "U6": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -935,7 +395,547 @@
    "group": "pcb_assembly",
    "process": ""
   },
+  "D17": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R42": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R39": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "J1_usbc": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D7": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C20": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D6": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C37": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "BZ1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D10": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C24": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C34": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R17": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C4": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "J5_microsd": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "sd_card": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "Q4": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C30": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "U9": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
   "R35": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R36": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R10": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW17_body": {
+   "material": "metal",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW17_knob": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R40": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R22": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D9": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R3": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R9": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R29": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C11": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C29": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R34": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C3": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D20": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "FB1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "Q3": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C22": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "J2_jack": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R41": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R33": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R27": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C28": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R28": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C12": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R21": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R30": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C26": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C21": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C16": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "F1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D14": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R6": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R18": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "Q1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D8": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R24": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R20": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C14": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D3": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R16": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C18": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R19": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R4": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C7": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C2": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C8": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "U7": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C25": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D11": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D5": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D21": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "TH1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C31": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C9": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R38": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C6": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C39": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C13": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R2": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C38": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C5": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "U3": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW19": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R7": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C19": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R1": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D16": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R32": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D13": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D19": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R12": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "U4": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C15": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R26": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R31": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R15": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "J4": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C32": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R8": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R11": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "Q2": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "R13": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D2": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "D15": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "C10": {
+   "material": "part_black",
+   "group": "pcb_assembly",
+   "process": ""
+  },
+  "SW18": {
    "material": "part_black",
    "group": "pcb_assembly",
    "process": ""
@@ -1138,122 +1138,122 @@
   "screw_1": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_1": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_1": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_1": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   },
   "screw_2": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_2": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_2": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_2": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   },
   "screw_3": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_3": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_3": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_3": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   },
   "screw_4": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_4": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_4": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_4": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   },
   "screw_5": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_5": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_5": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_5": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   },
   "screw_6": {
    "material": "metal",
    "group": "fasteners",
-   "process": "ISO 7380-1 M3 x 12 A2"
+   "process": "M2.5 x 12 socket button head A2 (ISO 7380-1 style)"
   },
   "spacer_6": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "PA66 round spacer M3 x 4, OD 6"
+   "process": "PA66 round spacer M2.5 x 4, OD 5"
   },
   "washer_6": {
    "material": "nylon_white",
    "group": "fasteners",
-   "process": "DIN 433 M3 PA66"
+   "process": "DIN 433 M2.5 PA66"
   },
   "insert_6": {
    "material": "brass",
    "group": "fasteners",
-   "process": "heat-set M3 x 5.7"
+   "process": "heat-set M2.5 x 4"
   }
  }
 }

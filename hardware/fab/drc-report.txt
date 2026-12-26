@@ -1,149 +1,77 @@
 ** Drc report for /home/user/esp32-audio-deck/hardware/kicad/fr4-deck.kicad_pcb **
-** Created on 2026-12-26 11:25:13 **
+** Created on 2026-12-26 11:39:00 **
 
-** Found 16 DRC violations **
-[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; Severity: error
-    @(72.7500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
-    @(75.5000 mm, 124.5000 mm): Pad 3 [<no net>] of BZ1 on B.Cu
-[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; Severity: error
-    @(85.2500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
-    @(82.5000 mm, 124.5000 mm): Pad 2 [/BZ_N] of BZ1 on B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1950 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(51.5950 mm, 165.8250 mm): Pad 11 [/GND] of J5 on B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1950 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(51.1450 mm, 152.3250 mm): Pad 11 [/GND] of J5 on B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3200 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(126.0000 mm, 50.0000 mm): Line on Edge.Cuts
-    @(125.2800 mm, 153.3500 mm): Pad [<no net>] of SW17 on B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3200 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(126.0000 mm, 50.0000 mm): Line on Edge.Cuts
-    @(125.2800 mm, 160.6500 mm): Pad [<no net>] of SW17 on B.Cu
+** Found 7 DRC violations **
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-    @(65.2500 mm, 72.5000 mm): Footprint C4
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-    @(76.9900 mm, 52.2500 mm): Footprint R29
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
     @(63.5000 mm, 72.5000 mm): Footprint C12
+    @(65.7900 mm, 61.5000 mm): Footprint U1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-    @(76.9700 mm, 55.5000 mm): Footprint R30
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-    @(75.8000 mm, 72.5000 mm): Footprint R16
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
     @(74.0500 mm, 72.5000 mm): Footprint R15
+    @(65.7900 mm, 61.5000 mm): Footprint U1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(111.5000 mm, 58.0000 mm): Footprint J2
-    @(105.5000 mm, 59.0000 mm): Footprint U7
-[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Default'; Severity: error
-    @(72.7500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
-    @(75.5000 mm, 124.5000 mm): Pad 3 [<no net>] of BZ1 on B.Cu
-[clearance]: Clearance violation (netclass 'Rail' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Rail'; Severity: error
-    @(85.2500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
-    @(82.5000 mm, 124.5000 mm): Pad 2 [/BZ_N] of BZ1 on B.Cu
-[clearance]: Clearance violation (netclass 'Audio' clearance 0.2000 mm; actual 0.0250 mm)
-    Rule: netclass 'Audio'; Severity: error
-    @(107.8000 mm, 56.4000 mm): Pad R [/HP_R] of J2 on B.Cu
-    @(106.2500 mm, 57.5625 mm): Pad 16 [/HP_L] of U7 on B.Cu
+    @(65.2500 mm, 72.5000 mm): Footprint C4
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(77.8000 mm, 67.2200 mm): Footprint R17
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(75.8000 mm, 72.5000 mm): Footprint R16
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(76.9700 mm, 55.5000 mm): Footprint R30
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(76.9900 mm, 52.2500 mm): Footprint R29
+    @(65.7900 mm, 61.5000 mm): Footprint U1
 
-** Found 19 unconnected pads **
+** Found 10 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(103.2166 mm, 54.0391 mm): Pad 1 [/+3V3_HP] of C35 on B.Cu
-    @(105.2500 mm, 57.5625 mm): Pad 14 [/+3V3_HP] of U7 on B.Cu
+    @(63.8900 mm, 70.2500 mm): Pad 33 [/I2C_SCL] of U1 on B.Cu
+    @(91.2322 mm, 60.8250 mm): Track [/I2C_SCL] on B.Cu, length 0.2122 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(105.2500 mm, 57.5625 mm): Pad 14 [/+3V3_HP] of U7 on B.Cu
-    @(112.6375 mm, 72.2750 mm): Track [/+3V3_HP] on B.Cu, length 1.7250 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(57.0000 mm, 50.5000 mm): Zone [/GND] on B.Cu
-    @(100.2500 mm, 163.4375 mm): Pad 6 [/GND] of U2 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(106.2500 mm, 57.5625 mm): Pad 16 [/HP_L] of U7 on B.Cu
-    @(115.2000 mm, 63.8000 mm): Pad T [/HP_L] of J2 on B.Cu
+    @(62.8300 mm, 74.9250 mm): Pad 2 [/I2S_DIN] of R31 on B.Cu
+    @(97.1375 mm, 74.9750 mm): Pad 14 [/I2S_DIN] of U6 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(60.0800 mm, 70.2500 mm): Pad 36 [/I2S_DIN_MCU] of U1 on B.Cu
     @(62.8300 mm, 76.5750 mm): Pad 1 [/I2S_DIN_MCU] of R31 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(100.7500 mm, 160.5625 mm): Pad 16 [/ISET] of U2 on B.Cu
-    @(102.5750 mm, 158.8125 mm): Pad 1 [/ISET] of R3 on B.Cu
+    @(68.9700 mm, 52.7500 mm): Pad 10 [/I2S_LRCK_MCU] of U1 on B.Cu
+    @(76.9700 mm, 56.3250 mm): Pad 1 [/I2S_LRCK_MCU] of R30 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(66.2450 mm, 160.6250 mm): Pad 5 [/SD_SCK] of J5 on B.Cu
-    @(66.8750 mm, 72.7500 mm): Pad 2 [/SD_SCK] of R28 on B.Cu
+    @(99.7500 mm, 160.5625 mm): Pad 14 [/TMR] of U2 on B.Cu
+    @(102.8250 mm, 157.0625 mm): Pad 1 [/TMR] of R5 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(103.2416 mm, 55.9174 mm): Pad 1 [/TPA_HPVDD] of C38 on B.Cu
-    @(104.0625 mm, 58.2500 mm): Pad 12 [/TPA_HPVDD] of U7 on B.Cu
+    @(103.4125 mm, 55.7500 mm): Pad 2 [/TPA_INLN] of C32 on B.Cu
+    @(104.4375 mm, 58.2500 mm): Pad 1 [/TPA_INLN] of U7 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(100.4375 mm, 57.7250 mm): Pad 2 [/TPA_INLP] of C31 on B.Cu
-    @(106.9375 mm, 58.7500 mm): Pad 2 [/TPA_INLP] of U7 on B.Cu
+    @(61.3500 mm, 70.2500 mm): Pad 35 [/UART_TX] of U1 on B.Cu
+    @(79.4050 mm, 158.9750 mm): Pad 3 [/UART_TX] of U8 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(103.4125 mm, 65.7500 mm): Pad 2 [/TPA_INRP] of C33 on B.Cu
-    @(106.9375 mm, 59.2500 mm): Pad 3 [/TPA_INRP] of U7 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(87.7500 mm, 162.9050 mm): Pad A7 [/USB_DM] of J1 on B.Cu
-    @(88.7500 mm, 162.9050 mm): Pad B7 [/USB_DM] of J1 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(88.7500 mm, 162.9050 mm): Pad B7 [/USB_DM] of J1 on B.Cu
-    @(86.8625 mm, 160.4500 mm): Track [/USB_DM] on B.Cu, length 2.2750 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(75.5950 mm, 158.9750 mm): Pad 6 [/USB_DM] of U8 on B.Cu
-    @(86.8625 mm, 160.4500 mm): Track [/USB_DM] on B.Cu, length 2.2750 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(87.2500 mm, 162.9050 mm): Pad B6 [/USB_DP] of J1 on B.Cu
-    @(88.2500 mm, 162.9050 mm): Pad A6 [/USB_DP] of J1 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(86.8625 mm, 158.5500 mm): Track [/USB_DP] on B.Cu, length 2.2076 mm
-    @(87.2500 mm, 162.9050 mm): Pad B6 [/USB_DP] of J1 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(68.2500 mm, 76.0750 mm): Pad 1 [/VBAT] of R11 on B.Cu
     @(101.4375 mm, 161.7500 mm): Pad 2 [/VBAT] of U2 on B.Cu
+    @(68.2500 mm, 76.0750 mm): Pad 1 [/VBAT] of R11 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(91.5500 mm, 156.5050 mm): Pad 2 [/VBUS] of F1 on B.Cu
     @(86.8625 mm, 159.5000 mm): Pad 5 [/VBUS] of U9 on B.Cu
+    @(93.5328 mm, 154.5222 mm): Track [/VBUS] on B.Cu, length 2.8041 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(90.4500 mm, 162.9050 mm): Pad A4 [/VBUS_C] of J1 on B.Cu
-    @(91.5500 mm, 159.3050 mm): Pad 1 [/VBUS_C] of F1 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(85.5500 mm, 162.9050 mm): Pad A9 [/VBUS_C] of J1 on B.Cu
-    @(90.4500 mm, 162.9050 mm): Pad A4 [/VBUS_C] of J1 on B.Cu
+    @(90.3615 mm, 160.4935 mm): Track [/VBUS_C] on B.Cu, length 2.3230 mm
+    @(85.5500 mm, 162.9050 mm): Pad B4 [/VBUS_C] of J1 on B.Cu
 
 ** Found 0 Footprint errors **
 

@@ -119,7 +119,7 @@ def frame(sh, sheet_no, title, scale_note, dc):
     sh.text(x0 + 2, y0 + 6, title, 3.5, weight="bold")
     sh.text(x0 + 2, y0 + 14, "FR4 Deck v2, casing", 2.5)
     sh.text(x0 + 82, y0 + 14, "Owner: Geo Subash", 2.5)
-    sh.text(x0 + 2, y0 + 22.5, f"Drawing FR4-C-001  sheet {sheet_no}/2  rev A", 2.5)
+    sh.text(x0 + 2, y0 + 22.5, f"Drawing FR4-C-001  sheet {sheet_no}/2  rev B", 2.5)
     sh.text(x0 + 82, y0 + 22.5, scale_note, 2.5)
     sh.text(x0 + 122, y0 + 22.5, "Units mm", 2.5)
     sh.text(x0 + 2, y0 + 31.5, "Date 2026-12-26   Third angle", 2.5)
@@ -217,7 +217,7 @@ def sheet1(m, st, dc):
     # OLED aperture
     gx, gy = dc.OLED_GLASS_C
     aw, ah = dc.OLED_GLASS[0] + 2 * dc.APERTURE_CLR, dc.OLED_GLASS[1] + 2 * dc.APERTURE_CLR
-    sh.dim_h(fox + gx - aw / 2, fox + gx + aw / 2, foy + gy - ah / 2, foy + gy - ah / 2 - 4, f"{aw:.1f}", 2.2)
+    sh.dim_h(fox + gx - aw / 2, fox + gx + aw / 2, foy + gy + ah / 2, foy + gy + ah / 2 + 3.0, f"{aw:.1f}", 2.2)
     sh.dim_v(foy + gy - ah / 2, foy + gy + ah / 2, fox + gx + aw / 2, fox + gx + aw / 2 + 5, f"{ah:.1f}", 2.2)
     sh.text(R + 1.5, T + 3, "R4", 2.2)
     # section line A-A at row 2
@@ -240,31 +240,38 @@ def sheet1(m, st, dc):
     t_plate = toy + dc.PLATE_Z1 * -1
     sh.dim_v(toy - (-dc.PLATE_Z1), t_back, R, R + 6, f"{dc.PLATE_Z1 - zbot:.1f}", 2.2)
     sh.dim_v(t_front, t_back, R, R + 13, f"{ztop - zbot:.1f}", 2.2)
-    sh.dim_h(L, tox + dc.JACK_X, t_back, t_back + 3.5, f"{dc.JACK_X - X0:.0f}", 2.2)
-    sh.text(tox + dc.JACK_X, toy + 3, f"jack opening dia {dc.JACK_D_OPEN:.0f}", 2.0, "middle")
+    sh.dim_h(L, tox + dc.JACK_X, t_back, t_back + 3.5, f"{dc.JACK_X - X0:.1f}", 2.2)
+    zj = -dc.BOARD_T - dc.JACK_H / 2
+    sh.text(tox + dc.JACK_X - dc.JACK_D_OPEN / 2 - 1.5, toy + zj + 0.7, f"jack opening dia {dc.JACK_D_OPEN:.0f}", 2.0, "end")
 
     # RIGHT
     rox, roy = 156.0, foy
     sh.polys(project(opaque + plate, (500, 0, 0), (0, 1, 0)), rox, roy, 1)
     sh.text(rox + 4, foy + H + 9.5, "RIGHT", 3, "middle", "bold")
     sy = roy + dc.SLIDE_Y
-    sh.text(rox + 13, sy + 1, "power slide,", 2.0)
-    sh.text(rox + 13, sy + 3.6, "knob 0.6 below", 2.0)
-    sh.text(rox + 13, sy + 6.2, "surface", 2.0)
+    rx_out = rox - zbot + 1.0                 # right view: u = -Z, so the back face is the right edge
+    sh.line(rox + dc.BOARD_T + 1.5, sy, rx_out + 2.5, sy + 4, lw=LW_DIM)
+    sh.text(rx_out + 3, sy + 4.7, "power slide,", 2.0)
+    sh.text(rx_out + 3, sy + 7.3, "knob 0.6 below", 2.0)
+    sh.text(rx_out + 3, sy + 9.9, "surface", 2.0)
     sh.dim_v(roy - Y1, sy, rox - (-dc.PLATE_Z1), rox - 12, f"{dc.SLIDE_Y - (-Y1) * -1 + 0:.0f}" if False else f"{dc.SLIDE_Y + Y1:.0f}", 2.2)
 
     # LEFT
     lox, loy = 34.0, foy
     sh.polys(project(opaque + plate, (-500, 0, 0), (0, 1, 0)), lox, loy, 1)
     sh.text(lox - 4, foy + H + 9.5, "LEFT", 3, "middle", "bold")
-    sh.text(lox - 19, loy + dc.SD_Y - 9, "microSD", 2.0)
+    sh.text(lox - 17.0, loy + dc.SD_Y, "microSD", 2.0, "middle", rot=-90)
 
     # BOTTOM
     box_, boy = fox, 200.0
     sh.polys(project(opaque + plate, (0, -500, 0), (0, 0, 1)), box_, boy, 1)
     sh.text(box_ + X0 + W / 2, boy - zbot + 8, "BOTTOM", 3, "middle", "bold")
     uw, uh = dc.USB_OPEN
-    sh.dim_h(box_ + dc.USB_X - uw / 2, box_ + dc.USB_X + uw / 2, boy - zbot, boy - zbot + 4, f"USB-C {uw:.1f} x {uh:.1f}", 2.0)
+    sh.dim_h(box_ + dc.USB_X - uw / 2, box_ + dc.USB_X + uw / 2, boy - zbot, boy - zbot + 4, f"{uw:.1f}", 2.0)
+    yu = boy + dc.BOARD_T + dc.USB_SHELL[1] / 2
+    xr_b = box_ + X0 + W
+    sh.line(box_ + dc.USB_X + uw / 2 - 0.5, yu, xr_b + 2.5, yu, lw=LW_DIM)
+    sh.text(xr_b + 3, yu + 0.7, f"USB-C opening {uw:.1f} x {uh:.1f}", 2.0)
 
     # SECTION A-A, 2:1
     y_cut = -dc.ps.KEY_ROW_Y[1]
@@ -297,8 +304,6 @@ def sheet1(m, st, dc):
     lasty = -99
     below = [lab for z, lab in levels if z < z0d]
     levels = [(z, lab) for z, lab in levels if z >= z0d]
-    for i, lab in enumerate(below):
-        sh.text(dox + x0d * s5, doy - z0d * s5 + 14 + i * 3.4, "below detail: " + lab, 2.2)
     for z, lab in levels:
         yy = doy - z * s5
         ty = max(yy, lasty + 3.2)
@@ -306,22 +311,26 @@ def sheet1(m, st, dc):
         sh.line(xr + 6, yy, xr + 9, ty, lw=LW_DIM)
         sh.text(xr + 10, ty + 0.9, lab, 2.2)
         lasty = ty
-    sh.text(xr + 10, lasty + 6, "(Z from board front face)", 2.2)
+    for lab in below:                            # levels below the detail frame, same column, no leader
+        lasty += 3.4
+        sh.text(xr + 10, lasty + 0.9, lab + " (below frame)", 2.2)
+    sh.text(xr + 10, lasty + 5.5, "(Z from board front face)", 2.2)
+    col_bottom = lasty + 5.5
 
-    # notes
-    nx, ny = 290.0, 200.0
+    # notes: under the detail title, clear of the Z column and the title block
+    nx, ny = dox + x0d * s5, max(doy - z0d * s5 + 17, col_bottom + 8)
     notes = ["NOTES",
              "1. Plate: clear cast acrylic 2.0, laser cut (out/plate-laser.dxf).",
              "   Screw seats engraved 1.0 deep. Front edge 1 x 45 deg by hand.",
              "2. Tray: PETG FDM for fit, MJF PA12 for use. Wall 1.7, floor 1.2.",
-             "   Heat-set inserts M3 x 5.7 in dia 4.0 pilots, bosses dia 8.",
+             "   Heat-set inserts M2.5 in dia 3.6 pilots (check insert sheet), bosses dia 8.",
              "3. Caps: SLA. Legends IBM Plex Mono, 4.7 cap height, 0.3 deep,",
              "   paint filled. Dot on 5: dia 1.5 x 0.6. A-D flat, 0.5 lower.",
              "4. Switch heights from the LCSC listing (no datasheet): check",
              "   a sample before printing caps.",
              "5. OLED glass and module sizes ASSUMPTION until bought.",
-             "6. Fasteners: 6x M3 x 12 ISO 7380-1 A2 in the engraved seats,",
-             "   M3 x 4 PA66 spacers, DIN 433 PA66 washers."]
+             "6. Fasteners: 6x M2.5 x 12 button head A2 in the engraved seats,",
+             "   M2.5 x 4 PA66 spacers, DIN 433 PA66 washers. Torque 0.2 N m max."]
     for i, t in enumerate(notes):
         sh.text(nx, ny + i * 3.6, t, 2.2, weight="bold" if i == 0 else "normal")
     return sh
@@ -356,15 +365,15 @@ def sheet2(m, st, dc):
 
     # parts list
     rows = [("1", "Tray", "1", "PETG FDM / MJF PA12, RAL 7044", "out/stl/tray.stl"),
-            ("2", "Heat-set insert M3 x 5.7", "6", "brass", "ruthex RX-M3x5.7 or equal"),
+            ("2", "Heat-set insert M2.5 x 4", "6", "brass", "CNC Kitchen / ruthex M2.5"),
             ("3", "Li-Po cell 103450, protected, JST-PH", "1", "~1800 mAh, 10 x 34 x 50", "on tape 0.1, no foam"),
             ("4", "PCB assembly FR4 Deck v2", "1", "FR4 1.6, black mask", "hardware/kicad"),
-            ("5", "Spacer M3 x 4, OD 6", "6", "PA66", "round, unthreaded"),
-            ("6", "Washer M3, OD 6 x 0.5", "6", "PA66", "DIN 433"),
+            ("5", "Spacer M2.5 x 4, OD 5", "6", "PA66", "round, unthreaded"),
+            ("6", "Washer M2.5, OD 5 x 0.5", "6", "PA66", "DIN 433"),
             ("7", "Key cap 1-9, *, 0, #", "12", "SLA resin, RAL 9002", "out/stl/caps_number_x12"),
             ("8", "Key cap A-D", "4", "SLA resin, RAL 7024", "out/stl/caps_AD_x4"),
             ("9", "Front plate", "1", "cast acrylic 2.0 clear", "out/plate-laser.dxf"),
-            ("10", "Screw M3 x 12 button head, hex 2", "6", "A2 stainless", "ISO 7380-1"),
+            ("10", "Screw M2.5 x 12 button head, hex 1.5", "6", "A2 stainless", "Accu SSB-M2.5-12-A2"),
             ("11", "Slide knob sleeve", "1", "SLA resin, RAL 2004 orange", "out/stl/slide_sleeve.stl"),
             ("12", "Back label", "1", "vinyl, owner's label.png", "docs/00-brief/label.png")]
     tx, ty = 250.0, 30.0
@@ -386,15 +395,15 @@ def sheet2(m, st, dc):
     seq = ["ASSEMBLY ORDER",
            "1. Press the 6 inserts into the tray bosses with a soldering iron",
            "   at ~230 C (PETG); flush with the boss top.",
-           "2. Tape the cell into its rib pocket, lead to the right; route",
-           "   the lead down the right side to J4. No metal touches the cell.",
+           "2. Tape the cell into its rib pocket, lead out of the gap in the",
+           "   lower rib, straight down to J4. No metal touches the cell.",
            "3. Plug the battery, slide the board into the tray onto the bosses.",
            "4. Spacers and washers over the 6 holes.",
            "5. Press the 16 caps onto the switches (lip down).",
-           "6. Lower the plate over the caps; fit the 6 screws, hand tight",
+           "6. Lower the plate over the caps; fit the 6 screws, 0.2 N m max",
            "   (acrylic: stop when the head seats).",
            "7. Orange sleeve onto the slide knob through the side slot.",
-           "Open: 6 screws, one 2 mm hex key."]
+           "Open: 6 screws, one 1.5 mm hex key."]
     for i, t in enumerate(seq):
         sh.text(250, 120 + i * 3.8, t, 2.2, weight="bold" if i == 0 else "normal")
     return sh

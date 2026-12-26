@@ -8,11 +8,12 @@ PASS  M1 width                                       80.0                     ne
 INFO  length                                         124.0                    need ~124
 PASS  M2 body thickness, plate top to back           21.90                    need <= 22 (HF-02), target 18-20
 INFO  thickness over the number caps                 23.40                    need caps are not the grip
-INFO  tallest back part over the cell                1.10 (R34)               need sets the cavity top
-PASS  M3 mass                                        141 g                    need <= 200 g   [tray 28.8 g MJF / 36.2 g PETG solid, plate 15.1 g, caps 5.8 g, PCB and cell assumed]
+INFO  tallest back part over the cell                1.45 (U4)                need budget 1.1
+PASS  back part to cell top (swell room)             1.05 (U4, 1.45 tall)     need >= 1.0 (10 % of 10 mm)   [U4 1.45 over the 1.1 budget]
+PASS  M3 mass                                        138 g                    need <= 200 g   [tray 29.0 g MJF / 36.5 g PETG solid, plate 15.2 g, caps 5.9 g, PCB and cell assumed]
 PASS  tray side wall                                 1.70                     need >= 1.2 (FDM min 0.8)
 PASS  tray floor                                     1.20                     need >= 1.2
-PASS  boss wall around insert                        2.00                     need >= 1.8
+PASS  boss wall around insert                        2.20                     need >= 1.8
 PASS  tray rim above jack opening                    4.10                     need >= 1.0
 PASS  wall below microSD slot                        11.80                    need >= 1.2
 PASS  wall below USB-C opening                       8.57                     need >= 1.2
@@ -23,17 +24,18 @@ PASS  M11 A-D lower, flat, 1 mm bevel                0.50 lower               ne
 PASS  M11 dot on key 5                               dia 1.5, h 0.6           need h 0.5-0.8, dia ~1.5
 PASS  cap to plate hole gap                          0.30/side                need >= 0.25, tune on print
 PASS  cap lip under plate (captive)                  0.40/side                need >= 0.3
-PASS  lip to plate gap >= key travel                 0.30                     need >= 0.25
+PASS  cap free play up (lip to plate)                0.15 (tilt 1.3 deg)      need 0.05-0.2, no preload on the switch
 PASS  cap to switch body at full travel              0.25                     need >= 0.2   [switch body height ASSUMPTION]
 PASS  cap roof under the legend                      num 1.20, A-D 0.90       need >= 0.8 (SLA)
 PASS  plate web between keys                         3.40 / 5.40              need >= 2.0
 PASS  M13 OLED glass below plate top                 0.60                     need 0-1.0   [module stack ASSUMPTION]
 PASS  OLED module PCB to plate underside             0.40                     need >= 0.3
-PASS  screw head proud of plate                      0.65                     need < A-D caps 1.0
-PASS  thread engagement in insert                    4.90                     need >= 4.5 (1.5 d)
+PASS  screw head proud of plate                      0.50                     need < A-D caps 1.0
+PASS  thread engagement in insert                    4.00                     need >= 3.75 (1.5 d)
 PASS  screw tip inside boss hole                     -6.50                    need > -9.60
-PASS  plate web, screw seat to key hole              0.62 (full depth 1.92)   need >= 0.6 top 1 mm, >= 1.5 full   [seat is 1 mm deep; the web under it is full plate thickness]
-PASS  M14 metal fastener to antenna, plan            15.65                    need >= 15.0
+PASS  plate web, screw seat to key hole              1.12 (through cut 2.17)  need >= 0.6 seat, >= 2.0 through (cut-to-cut >= sheet thickness)   [seat is 1 mm deep engraving; the through web is the cut-to-cut distance]
+PASS  M14 metal fastener to antenna, plan            16.15                    need >= 15.0
+PASS  M14 cell pouch (Al laminate) to antenna, plan  15.15                    need >= 15.0
 PASS  battery room above cell (swell + tolerance)    1.00 (10 %)              need >= 8 % of 10 mm (ASSUMPTION)
 INFO  battery cell to tallest back part              1.40                     need before swelling
 PASS  M6 USB-C opening vs overmould 12.35 x 6.5      0.33 / 0.35              need >= 0.3 per side
@@ -41,7 +43,9 @@ INFO  M6 USB-C receptacle face inside outer surface  1.40                     ne
 INFO  M6 jack opening dia / face inside surface      9.0 / 1.50               need boot <= 8.6 (ASSUMPTION)
 PASS  M7 slide knob below case surface               0.60                     need >= 0.5
 INFO  M16 latched microSD face inside surface        0.20                     need push with a fingertip; pops out 4 mm
+PASS  M6/M7/M16 openings on the board's connectors   max off 0.00             need <= 0.2   [jack x case 61.50 board 61.50; USB-C x case 38.00 board 38.00; slide y case 107.00 board 107.00; microSD y case 109.00 board 109.00]
+INFO  body thickness worst case (tolerance stack)    21.35-22.45              need 22 is a judgement limit (HF-02)
 PASS  M15 holes match board file                     yes                      
 PASS  interference, case parts vs all                0 pairs                  need 0
 
-0 FAIL, 32 PASS, 7 INFO
+0 FAIL, 35 PASS, 8 INFO

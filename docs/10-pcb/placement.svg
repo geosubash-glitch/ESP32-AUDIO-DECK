@@ -1,88 +1,120 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1036" height="970" viewBox="0 0 1036 970">
-<rect width="1036" height="970" fill="#f2f0ea"/>
-<polygon points="149.0,110.0 566.0,110.0 566.0,830.0 110.0,830.0 110.0,230.0 149.0,230.0" fill="#2f5d3a" stroke="#111" stroke-width="1.5"/>
-<rect x="110.0" y="110.0" width="180.0" height="216.0" fill="none" stroke="#9ad0ff" stroke-dasharray="2,3" stroke-width="1"/>
-<text x="116.0" y="318.8" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#cfe8ff">back: digital (ESP32, CH340, SD)</text>
-<rect x="374.0" y="146.0" width="192.0" height="180.0" fill="none" stroke="#9ad0ff" stroke-dasharray="2,3" stroke-width="1"/>
-<text x="380.0" y="318.8" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#cfe8ff">back: audio (DAC + jack)</text>
-<rect x="230.0" y="716.0" width="336.0" height="114.0" fill="none" stroke="#9ad0ff" stroke-dasharray="2,3" stroke-width="1"/>
-<text x="236.0" y="822.8" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#cfe8ff">back: power (USB-C, charger, regulator, battery)</text>
-<rect x="110.0" y="716.0" width="108.0" height="114.0" fill="none" stroke="#9ad0ff" stroke-dasharray="2,3" stroke-width="1"/>
-<text x="116.0" y="822.8" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#cfe8ff">back: storage (SD)</text>
-<rect x="110.0" y="116.0" width="153.6" height="108.0" fill="#555" stroke="#ccc" stroke-width="1" fill-opacity="0.7"/>
-<rect x="110.0" y="116.0" width="37.2" height="108.0" fill="#b88" stroke="#d33" stroke-width="1"/>
-<text x="204.8" y="176.0" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#fff">ESP32 (back)</text>
-<text transform="translate(131.6,170.0) rotate(-90)" font-family="Helvetica" font-size="9" text-anchor="middle" fill="#fff">antenna</text>
-<rect x="20.0" y="26.0" width="217.2" height="288.0" fill="none" stroke="#d33" stroke-dasharray="5,3" stroke-width="1.2"/>
-<text x="234.2" y="306.8" font-family="Helvetica,Arial" font-size="8" text-anchor="end" fill="#ffb3b3">15 mm RF clearance</text>
-<rect x="231.8" y="128.0" width="212.4" height="201.0" fill="#1a1a1a" stroke="#000" fill-opacity="0.9"/>
-<rect x="249.7" y="185.9" width="176.5" height="88.2" fill="#3b6fb0"/>
-<text x="338.0" y="149.0" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#ddd">1.3" OLED module (front)</text>
-<rect x="152.0" y="350.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="188.0" y="394.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">1</text>
-<rect x="248.0" y="350.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="284.0" y="394.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">2</text>
-<rect x="344.0" y="350.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="380.0" y="394.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">3</text>
-<rect x="452.0" y="350.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="488.0" y="394.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">A</text>
-<rect x="152.0" y="446.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="188.0" y="490.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">4</text>
-<rect x="248.0" y="446.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="284.0" y="490.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">5</text>
-<rect x="344.0" y="446.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="380.0" y="490.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">6</text>
-<rect x="452.0" y="446.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="488.0" y="490.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">B</text>
-<rect x="152.0" y="542.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="188.0" y="586.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">7</text>
-<rect x="248.0" y="542.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="284.0" y="586.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">8</text>
-<rect x="344.0" y="542.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="380.0" y="586.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">9</text>
-<rect x="452.0" y="542.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="488.0" y="586.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">C</text>
-<rect x="152.0" y="638.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="188.0" y="682.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">*</text>
-<rect x="248.0" y="638.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="284.0" y="682.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">0</text>
-<rect x="344.0" y="638.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="380.0" y="682.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">#</text>
-<rect x="452.0" y="638.0" width="72.0" height="72.0" fill="#e8e4da" stroke="#111" stroke-width="1"/>
-<text x="488.0" y="682.4" font-family="Helvetica,Arial" font-size="14" text-anchor="middle" fill="#222">D</text>
-<circle cx="131.0" cy="338.0" r="18.0" fill="#c8a24a"/>
-<circle cx="131.0" cy="338.0" r="9.6" fill="#f2f0ea"/>
-<circle cx="545.0" cy="131.0" r="18.0" fill="#c8a24a"/>
-<circle cx="545.0" cy="131.0" r="9.6" fill="#f2f0ea"/>
-<circle cx="131.0" cy="530.0" r="18.0" fill="#c8a24a"/>
-<circle cx="131.0" cy="530.0" r="9.6" fill="#f2f0ea"/>
-<circle cx="545.0" cy="530.0" r="18.0" fill="#c8a24a"/>
-<circle cx="545.0" cy="530.0" r="9.6" fill="#f2f0ea"/>
-<circle cx="242.0" cy="809.0" r="18.0" fill="#c8a24a"/>
-<circle cx="242.0" cy="809.0" r="9.6" fill="#f2f0ea"/>
-<circle cx="545.0" cy="809.0" r="18.0" fill="#c8a24a"/>
-<circle cx="545.0" cy="809.0" r="9.6" fill="#f2f0ea"/>
-<rect x="470.0" y="101.0" width="36.0" height="81.0" fill="#888" stroke="#000"/>
-<text x="488.0" y="92.0" font-family="Helvetica,Arial" font-size="10" text-anchor="middle" fill="#222">3.5 mm jack</text>
-<rect x="311.0" y="785.0" width="54.0" height="48.6" fill="#888" stroke="#000"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,2 L5,5 L0,8" fill="none" stroke="#000"/></marker></defs>
+<rect width="1036" height="970" fill="#ffffff"/>
+<polygon points="149.0,110.0 566.0,110.0 566.0,830.0 110.0,830.0 110.0,239.0 149.0,239.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="110.0" y="110.0" width="180.0" height="216.0" fill="none" stroke="#777" stroke-dasharray="2,3" stroke-width="0.6"/>
+<text x="116.0" y="318.8" font-family="Helvetica,Arial" font-size="7" text-anchor="start" fill="#555">back: digital (ESP32, CH340, SD)</text>
+<rect x="374.0" y="146.0" width="192.0" height="180.0" fill="none" stroke="#777" stroke-dasharray="2,3" stroke-width="0.6"/>
+<text x="380.0" y="318.8" font-family="Helvetica,Arial" font-size="7" text-anchor="start" fill="#555">back: audio (DAC + jack)</text>
+<rect x="230.0" y="716.0" width="336.0" height="114.0" fill="none" stroke="#777" stroke-dasharray="2,3" stroke-width="0.6"/>
+<text x="236.0" y="822.8" font-family="Helvetica,Arial" font-size="7" text-anchor="start" fill="#555">back: power (USB-C, charger, regulator, battery)</text>
+<rect x="110.0" y="716.0" width="108.0" height="114.0" fill="none" stroke="#777" stroke-dasharray="2,3" stroke-width="0.6"/>
+<text x="116.0" y="822.8" font-family="Helvetica,Arial" font-size="7" text-anchor="start" fill="#555">back: storage (SD)</text>
+<rect x="110.0" y="125.0" width="153.6" height="108.0" fill="none" stroke="#555" stroke-width="0.6" stroke-dasharray="4,2"/>
+<rect x="110.0" y="125.0" width="37.2" height="108.0" fill="none" stroke="#b00" stroke-width="0.8"/>
+<text x="204.8" y="185.0" font-family="Helvetica,Arial" font-size="8" text-anchor="middle" fill="#333">U1 ESP32 (back)</text>
+<text transform="translate(131.6,179.0) rotate(-90)" font-family="Helvetica" font-size="8" text-anchor="middle" fill="#b00">antenna</text>
+<rect x="20.0" y="35.0" width="217.2" height="288.0" fill="none" stroke="#b00" stroke-dasharray="5,3" stroke-width="0.6"/>
+<text x="234.2" y="315.8" font-family="Helvetica,Arial" font-size="7" text-anchor="end" fill="#b00">15 mm RF clearance</text>
+<rect x="231.8" y="128.0" width="212.4" height="201.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<rect x="249.7" y="185.9" width="176.5" height="88.2" fill="#ddd" stroke="#000" stroke-width="0.4"/>
+<text x="338.0" y="149.0" font-family="Helvetica,Arial" font-size="8" text-anchor="middle" fill="#000">OLED module 35.4 x 33.5 (front)</text>
+<rect x="152.0" y="350.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="188.0" y="393.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">1</text>
+<rect x="248.0" y="350.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="284.0" y="393.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">2</text>
+<rect x="344.0" y="350.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="380.0" y="393.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">3</text>
+<rect x="452.0" y="350.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="488.0" y="393.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">A</text>
+<rect x="152.0" y="446.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="188.0" y="489.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">4</text>
+<rect x="248.0" y="446.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="284.0" y="489.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">5</text>
+<rect x="344.0" y="446.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="380.0" y="489.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">6</text>
+<rect x="452.0" y="446.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="488.0" y="489.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">B</text>
+<rect x="152.0" y="542.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="188.0" y="585.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">7</text>
+<rect x="248.0" y="542.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="284.0" y="585.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">8</text>
+<rect x="344.0" y="542.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="380.0" y="585.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">9</text>
+<rect x="452.0" y="542.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="488.0" y="585.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">C</text>
+<rect x="152.0" y="638.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="188.0" y="681.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">*</text>
+<rect x="248.0" y="638.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="284.0" y="681.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">0</text>
+<rect x="344.0" y="638.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="380.0" y="681.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">#</text>
+<rect x="452.0" y="638.0" width="72.0" height="72.0" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="488.0" y="681.2" font-family="Helvetica,Arial" font-size="11" text-anchor="middle" fill="#222">D</text>
+<circle cx="133.4" cy="344.0" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="133.4" cy="344.0" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="121.4" y1="344.0" x2="145.4" y2="344.0" stroke="#000" stroke-width="0.3"/><line x1="133.4" y1="332.0" x2="133.4" y2="356.0" stroke="#000" stroke-width="0.3"/>
+<circle cx="542.6" cy="133.4" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="542.6" cy="133.4" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="530.5999999999999" y1="133.4" x2="554.5999999999999" y2="133.4" stroke="#000" stroke-width="0.3"/><line x1="542.5999999999999" y1="121.4" x2="542.5999999999999" y2="145.4" stroke="#000" stroke-width="0.3"/>
+<circle cx="133.4" cy="530.0" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="133.4" cy="530.0" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="121.4" y1="530.0" x2="145.4" y2="530.0" stroke="#000" stroke-width="0.3"/><line x1="133.4" y1="518.0" x2="133.4" y2="542.0" stroke="#000" stroke-width="0.3"/>
+<circle cx="542.6" cy="530.0" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="542.6" cy="530.0" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="530.5999999999999" y1="530.0" x2="554.5999999999999" y2="530.0" stroke="#000" stroke-width="0.3"/><line x1="542.5999999999999" y1="518.0" x2="542.5999999999999" y2="542.0" stroke="#000" stroke-width="0.3"/>
+<circle cx="242.0" cy="806.6" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="242.0" cy="806.6" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="230.0" y1="806.5999999999999" x2="254.0" y2="806.5999999999999" stroke="#000" stroke-width="0.3"/><line x1="242.0" y1="794.5999999999999" x2="242.0" y2="818.5999999999999" stroke="#000" stroke-width="0.3"/>
+<circle cx="542.6" cy="806.6" r="18.0" fill="none" stroke="#000" stroke-width="0.5"/>
+<circle cx="542.6" cy="806.6" r="9.6" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="530.5999999999999" y1="806.5999999999999" x2="554.5999999999999" y2="806.5999999999999" stroke="#000" stroke-width="0.3"/><line x1="542.5999999999999" y1="794.5999999999999" x2="542.5999999999999" y2="818.5999999999999" stroke="#000" stroke-width="0.3"/>
+<rect x="461.0" y="101.0" width="36.0" height="81.0" fill="#eee" stroke="#000" stroke-width="0.6"/>
+<text x="479.0" y="92.0" font-family="Helvetica,Arial" font-size="10" text-anchor="middle" fill="#222">3.5 mm jack</text>
+<rect x="311.0" y="785.0" width="54.0" height="48.6" fill="#eee" stroke="#000" stroke-width="0.6"/>
 <text x="338.0" y="857.0" font-family="Helvetica,Arial" font-size="10" text-anchor="middle" fill="#222">USB-C</text>
-<rect x="536.0" y="725.0" width="39.0" height="54.0" fill="#888" stroke="#000"/>
+<rect x="536.0" y="725.0" width="39.0" height="54.0" fill="#eee" stroke="#000" stroke-width="0.6"/>
 <text x="584.0" y="758.0" font-family="Helvetica,Arial" font-size="10" text-anchor="start" fill="#222">power slide</text>
-<rect x="104.0" y="722.0" width="96.0" height="84.0" fill="#888" stroke="#000"/>
+<rect x="104.0" y="722.0" width="96.0" height="84.0" fill="#eee" stroke="#000" stroke-width="0.6"/>
 <text x="101.0" y="770.0" font-family="Helvetica,Arial" font-size="10" text-anchor="end" fill="#222">microSD</text>
-<circle cx="338.0" cy="791.0" r="7.2" fill="#f5a623"/>
-<text x="353.0" y="797.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#fff">charge LED (front)</text>
-<text x="338.0" y="890.0" font-family="Helvetica,Arial" font-size="12" text-anchor="middle" fill="#222">76 mm</text>
-<text x="620.0" y="398.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">120 mm</text>
-<text x="636.0" y="120.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">FR4 Deck v2: PCB placement, front view</text>
-<text x="636.0" y="138.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222"></text>
-<text x="636.0" y="156.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Front: 16 x 12x12 tact keys, 1.3in OLED, LED</text>
-<text x="636.0" y="174.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Back: all other parts (blue zones)</text>
-<text x="636.0" y="192.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Board 76 x 120 x 1.6 mm, 4 layers</text>
-<text x="636.0" y="210.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Keys: 16.0 mm pitch, A-D column +18.0 mm</text>
-<text x="636.0" y="228.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Holes: 6 x M3, 3.2 mm drill</text>
-<text x="636.0" y="246.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Antenna out of left edge over notch</text>
-<text x="636.0" y="264.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Red dashed: Espressif 15 mm clearance</text>
-<text x="636.0" y="282.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222"></text>
-<text x="636.0" y="300.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">Generated by hardware/scripts/placement_drawing.py</text>
+<circle cx="338.0" cy="791.0" r="4.8" fill="none" stroke="#000" stroke-width="0.6"/>
+<text x="350.0" y="795.8" font-family="Helvetica,Arial" font-size="7" text-anchor="start" fill="#000">D18 charge LED (front)</text>
+<line x1="110.0" y1="884.0" x2="566.0" y2="884.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="338.0" y="879.2" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#222">76.0</text>
+<line x1="626.0" y1="110.0" x2="626.0" y2="830.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text transform="translate(622.0,470.0) rotate(-90)" font-family="Helvetica" font-size="9" text-anchor="middle">120.0</text>
+<line x1="188.0" y1="719.0" x2="284.0" y2="719.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="236.0" y="714.2" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#222">16.0</text>
+<line x1="380.0" y1="719.0" x2="488.0" y2="719.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="434.0" y="714.2" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#222">18.0</text>
+<line x1="545.0" y1="578.0" x2="545.0" y2="674.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text transform="translate(541.0,626.0) rotate(-90)" font-family="Helvetica" font-size="9" text-anchor="middle">16.0</text>
+<line x1="110.0" y1="86.0" x2="149.0" y2="86.0" stroke="#000" stroke-width="0.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="129.5" y="81.2" font-family="Helvetica,Arial" font-size="9" text-anchor="middle" fill="#222">6.5</text>
+<rect x="656.0" y="680.0" width="250" height="150" fill="none" stroke="#000" stroke-width="0.8"/>
+<line x1="656.0" y1="698.0" x2="906.0" y2="698.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="694.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">TITLE</text>
+<text x="716.0" y="694.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">FR4 Deck v2 PCB placement</text>
+<line x1="656.0" y1="716.0" x2="906.0" y2="716.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="712.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">VIEW</text>
+<text x="716.0" y="712.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">front (key side); back parts dashed</text>
+<line x1="656.0" y1="734.0" x2="906.0" y2="734.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="730.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">UNITS</text>
+<text x="716.0" y="730.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">mm, origin board top-left</text>
+<line x1="656.0" y1="752.0" x2="906.0" y2="752.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="748.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">BOARD</text>
+<text x="716.0" y="748.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">76 x 120 x 1.6, 4 layers</text>
+<line x1="656.0" y1="770.0" x2="906.0" y2="770.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="766.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">KEYS</text>
+<text x="716.0" y="766.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">12 x 12 tact, 16.0 / 18.0 pitch</text>
+<line x1="656.0" y1="788.0" x2="906.0" y2="788.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="784.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">HOLES</text>
+<text x="716.0" y="784.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">6 x M3, 3.2 drill, 6.4 pad</text>
+<line x1="656.0" y1="806.0" x2="906.0" y2="806.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="802.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">SOURCE</text>
+<text x="716.0" y="802.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">hardware/scripts/placement_spec.py</text>
+<line x1="656.0" y1="824.0" x2="906.0" y2="824.0" stroke="#000" stroke-width="0.3"/>
+<text x="661.0" y="820.0" font-family="Helvetica,Arial" font-size="8" text-anchor="start" fill="#555">DATE</text>
+<text x="716.0" y="820.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#000">2026-12-26</text>
+<line x1="711.0" y1="680.0" x2="711.0" y2="830.0" stroke="#000" stroke-width="0.3"/>
 </svg>

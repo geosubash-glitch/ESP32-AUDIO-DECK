@@ -116,20 +116,20 @@ if TURN:
     scene.timeline_markers.clear()
     for c in cams:
         bpy.data.objects.remove(c)
-    cam = D.camera(studio_coll, "turntable", (0.0, -0.40, 0.22), (0, 0, 0.012), lens=100, fstop=16)
+    cam = D.camera(studio_coll, "turntable", (0.0, -0.46, 0.25), (0, 0, 0.010), lens=100, fstop=16)
     scene.camera = cam
-    cam["res"] = (1920, 1080)
-    scene.frame_start, scene.frame_end = 1, 192
+    cam["res"] = (1080, 1080)
+    scene.frame_start, scene.frame_end = 1, 144
     scene.render.fps = 24
     rig.rotation_euler = (0, 0, 0)
     rig.keyframe_insert("rotation_euler", index=2, frame=1)
     rig.rotation_euler = (0, 0, 2 * math.pi)
-    rig.keyframe_insert("rotation_euler", index=2, frame=193)
+    rig.keyframe_insert("rotation_euler", index=2, frame=145)
     for fc in rig.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
             kp.interpolation = "LINEAR"
-    scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
-    scene.cycles.samples = 256
+    scene.render.resolution_x, scene.render.resolution_y = 1080, 1080
+    scene.cycles.samples = 128
 
 if SAVE:
     name = {"front": "pcb_front_stills", "back": "pcb_back_stills"}[ORIENT]

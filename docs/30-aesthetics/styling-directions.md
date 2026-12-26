@@ -94,7 +94,7 @@ requirement and pocket use at the same time. C is the later "premium edition" pa
 - Aperture in the plate, sized to the OLED glass outline (not the active area), corners R0.5. Glass sits up to
   1.0 mm below the plate surface (HF-15: flush or recessed <= 1 mm, no tint). No extra cover layer (avoids
   extra reflections; HF-15 no contrast-reducing tint).
-- A white silkscreen hairline box 1 mm outside the aperture on the PCB ties the display to the grid.
+- (Dropped: a silk frame around the display would sit under the OLED module body.)
 - Display centre on the key-grid centre line (already so: x = 38 on both, placement.md).
 
 ### Graphics (silkscreen on the board, read through the plate)

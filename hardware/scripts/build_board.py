@@ -205,6 +205,8 @@ def main():
             add_zone(b, netinfo[net], layer, poly, prio, net + "_pour", thermal=False)
 
     pcbnew.SaveBoard(OUT, b)
+    place_table.patch_fonts(OUT)
+    place_table.check_silk_file(OUT)
     # net classes are stored in the .kicad_pro; write patterns there
     place_table.write_project(OUT, list(nets))
     print("saved", OUT, "footprints:", len(fps), "nets:", len(nets))

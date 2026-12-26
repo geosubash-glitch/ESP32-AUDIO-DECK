@@ -21,7 +21,7 @@ before rendering a single still.
 Render settings are saved at final quality: Cycles, 256 samples for stills and 128 for animations,
 adaptive sampling (noise threshold 0.01), OpenImageDenoise on, AgX view with the Medium High
 Contrast look (device files at exposure -0.4). With a GPU, set Render Properties > Device to GPU
-Compute. 128 samples is plenty for stills with the denoiser; we rendered the videos at 24.
+Compute. 128 samples is plenty for stills with the denoiser; 24 to 32 is enough for the animations.
 
 Exploded timing (device_exploded): 1-24 hold, 25-84 apart, 85-108 hold, 109-156 back together,
 157-168 hold. Each layer is an empty named "layer ..." animated in Z; move its keys to change

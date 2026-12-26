@@ -75,7 +75,7 @@ def M():
         ceramic=principled("ceramic MLCC", (0.36, 0.27, 0.19), rough=0.5),
         res_body=principled("resistor body", (0.02, 0.02, 0.02), rough=0.6),
         nylon_nat=principled("PA natural", (0.70, 0.64, 0.50), rough=0.55, sss=0.4),
-        polyimide=principled("polyimide FPC", (0.10, 0.035, 0.004), rough=0.25, sss=0.2)  # Kapton reads dark amber over a black board,
+        polyimide=principled("polyimide FPC", (0.10, 0.035, 0.004), rough=0.25, sss=0.2),  # Kapton reads dark amber over a black board
         glass=principled("glass edge", (0.9, 0.95, 0.93), rough=0.02, trans=1.0, ior=1.52),
         polariser=principled("OLED polariser", (0.004, 0.004, 0.005), rough=0.06, spec=0.5),
         led_lens=principled("LED lens", (0.9, 0.9, 0.85), rough=0.15, trans=0.7, ior=1.5),

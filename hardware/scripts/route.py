@@ -95,6 +95,7 @@ def main():
     import_ses(b, ses)
     # extra passes: re-export the routed board and let Freerouting rip up and finish what is left
     for k in range(int(os.environ.get("FR_EXTRA", "2"))):
+        fill(b)  # plane connections only count once L2/L3 are filled
         b.BuildConnectivity()
         left = b.GetConnectivity().GetUnconnectedCount(True)
         print("unrouted connections after pass %d: %d" % (k + 1, left))
@@ -110,11 +111,13 @@ def main():
             if not t.IsLocked():
                 b.Remove(t)
         import_ses(b, ses)
+    fill(b)
     b.BuildConnectivity()
     print("unrouted connections final: %d" % b.GetConnectivity().GetUnconnectedCount(True))
     place_table.postroute(b)
     fill(b)
     pcbnew.SaveBoard(DST, b)
+    place_table.patch_fonts(DST)
     place_table.write_project(DST, [n for n in b.GetNetsByName().keys()])
     print("saved", DST)
 

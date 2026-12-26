@@ -7,7 +7,7 @@
 - cmf.md: prototype and small-batch materials, colours, finishes, India feasibility and cost signals.
 - casing-design-brief.md: must-haves M1-M18, styling rules, CMF, 4 references.
 - moodboard.html / moodboard.png: own drawing of direction B from placement.md numbers.
-- PCB: pcb-layout agreed black mask + white silk, ENIG-or-HASL at quote, tented vias, clean front, reserved silk box x 3-73 y 101-112. Silk text and positions sent; final words confirmed by ixd (PREV PLAY NEXT VOL+ VOL- VIEW SOURCE MUTE MENU, HOLD LOCK) and resent.
+- PCB: pcb-layout agreed black mask + white silk, ENIG-or-HASL at quote, tented vias, clean front, reserved silk box x 3-73 y 101-112. Silk text and positions sent; final words confirmed by ixd (PREV PLAY NEXT VOL+ VOL- VIEW SOURCE MUTE MENU, HOLD LOCK) and resent. As placed by pcb-layout (hardware/scripts/place_table.py SILK_TEXT): KiCad stroke font (Plex not installed), product block 1.2 mm lines at 0.8 width, baselines 108.8 / 111.6, MENU/MUTE/SOURCE y 101.8, HOLD LOCK 103.7, CHG x 41.0; display frame dropped (under OLED module body). Accepted.
 
 ## Open
 - pcb-electrical: switch actuator height and battery size (drive thickness, HF-02).

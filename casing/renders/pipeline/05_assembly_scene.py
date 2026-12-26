@@ -70,7 +70,7 @@ def mjf_tray():
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*D.lin("#948f86"), 1)
+    b.inputs["Base Color"].default_value = (*D.lin("#7f7b73"), 1)
     b.inputs["Roughness"].default_value = 0.78
     tc = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
@@ -276,7 +276,7 @@ elif MODE == "exploded":
 
 scene.render.fps = 24
 D.cycles_settings(scene, samples=256, res=tuple(cams[0]["res"]))
-scene.view_settings.exposure = -0.4  # the light tray and off-white caps sit near white otherwise
+scene.view_settings.exposure = -0.7  # paper reads light grey, the tray mid warm grey, caps off-white
 if MODE != "stills":
     scene.cycles.samples = 128
 path = os.path.join(D.ROOT, "casing", "renders", "blend", name + ".blend")

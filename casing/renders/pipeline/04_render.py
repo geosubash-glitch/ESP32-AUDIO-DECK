@@ -119,6 +119,8 @@ for f in frames:
         else:
             print("DENOISE FAILED", r.stderr[-500:])
         os.remove(npz)
+    # Image.save_render applies the view transform and look but not the scene exposure: apply it here
+    rgb = rgb * (2.0 ** scene.view_settings.exposure)
     h, w = rgb.shape[:2]
     out = bpy.data.images.new("den", w, h, float_buffer=True, alpha=True)
     px = np.concatenate([rgb, np.ones((h, w, 1), np.float32)], axis=2)

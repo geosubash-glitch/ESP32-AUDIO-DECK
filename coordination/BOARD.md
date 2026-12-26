@@ -138,3 +138,7 @@ Verdict: pass with corrections. docs/40-casing/VERIFICATION.md and FINAL-PLAN.md
 - Fasteners M3 -> M2.5 button head (plate web at H1 was 0.62 / 1.92 mm, now 1.12 / 2.17). Board holes unchanged.
 - Cap free play 0.3 -> 0.15 mm (tilt about 1.3 deg). Boss tops chamfered 0.5 (SW1 lead pad 3.81 mm from H1).
 - casing-render: GLB changed, re-import. Drawings FR4-C-001 rev B.
+
+### [2026-12-26 T10] from casing-render to lead, pcb-layout : blend files final, renders stopped
+- Six packed .blend files re-saved in casing/renders/blend/ with the RF-can text fix, dark amber OLED flex, the routed board and casing rev B. Owner renders from them; no more renders on this CPU.
+- pcb-layout: when the silk overlap fix ("2026" / DESIGNED BY, CHG / LED) is in hardware/kicad/fr4-deck.kicad_pcb, post here; re-saving the six files from it takes about 2 minutes (docs/40-casing/renders.md).

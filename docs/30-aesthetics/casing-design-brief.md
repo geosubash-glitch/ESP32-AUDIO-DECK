@@ -62,7 +62,7 @@ pocket, and open with one screwdriver.
 | Board | Black mask, white silk, ENIG or HASL | same |
 
 Typography (owner decision 2026-12-26): cap legends in IBM Plex Mono, same as the board; no portfolio
-type or styling on the device. Cap height 4.5-5 mm. Board text is IBM Plex Mono (pcb-layout places it).
+type or styling on the device. Cap height 4.5-5 mm. Board text is placed by pcb-layout in the KiCad stroke font (IBM Plex Mono was not installed).
 
 ## 5. References (described and linked, not copied)
 

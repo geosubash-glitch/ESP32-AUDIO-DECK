@@ -11,8 +11,15 @@ is hand-placed in a scene. Packed .blend files for rendering elsewhere are in `c
 |---|---|
 | casing/renders/pcb/ | top_ortho, hero_34, macro_keys, macro_oled, bottom_ortho, macro_esp32, bottom_34 (PNG, 16 bit) |
 | casing/renders/device/ | front, hero_34, back |
-| casing/renders/video/ | device_exploded.mp4, device_turntable.mp4, pcb_turntable.mp4 (H.264, 1080 x 1080, 24 fps) and a poster PNG for each |
-| casing/renders/blend/ | the six scenes |
+| casing/renders/video/ | empty: the owner renders the animations from the .blend files (see below) |
+| casing/renders/blend/ | the six scenes, packed, final settings |
+
+The owner renders the final images and videos himself from the .blend files, on a faster machine.
+On this shared 4-core CPU a 2400 px still took 7 to 20 minutes and a 1080 px video frame 20 to 30 s,
+so the video renders here were stopped after the exploded view was two-thirds done. The stills in
+pcb/ and device/ are our own renders and are kept as references. The PCB stills in pcb/ predate
+two fixes that are in the .blend files (RF-can text was mirrored, the OLED flex was a bright peach);
+device/back.png predates the case rev B and the exposure fix.
 
 ## Pipeline
 
@@ -33,7 +40,7 @@ cd casing/renders/pipeline
 /usr/bin/python3 02_textures.py
 for o in front back "front --turntable"; do blender -b --python 03_pcb_scene.py -- $o; done
 for m in stills turntable exploded; do blender -b --python 05_assembly_scene.py -- $m; done
-./run_all.sh                                 # all stills and the three videos
+./run_all.sh                                 # all stills and the three videos (hours on this CPU)
 ```
 
 Steps 1 to 5 take about 2 minutes together. Rendering is the slow part (times below).
@@ -110,7 +117,8 @@ Not in the installed KiCad 3D library, so modelled in deck_lib.py from datasheet
 | Part | Model |
 |---|---|
 | 16 keys, XUNPU TS-1010DGD-BR04326 12 x 12 x 4.3 | 12 x 12 x 3.2 black PA body, 0.3 mm stainless cover with side tabs and four dimples, 4 x 4 mm button 0.85 mm proud (no datasheet: button shape follows the casing CAD), four leads trimmed 1 mm below the board, solder fillets on the back |
-| OLED module 1.3 in SH1106 | 35.4 x 33.5 x 1.6 black module PCB with gold M2 rings and pin names, black tape, 0.7 mm lower glass (34.5 x 23), 0.55 mm upper glass (34.5 x 19.6) whose top carries the 128 x 64 pixel matrix (0.21 mm lit squares on 0.23 mm pitch, active 29.42 x 14.70), polyimide FPC round the lower edge; glass top at 5.9 mm, the casing CAD's value |
+| OLED module 1.3 in SH1106 | 35.4 x 33.5 x 1.6 black module PCB with gold M2 rings and pin names, black tape, 0.7 mm lower glass (34.5 x 23), 0.55 mm upper glass (34.5 x 19.6) whose top carries the 128 x 64 pixel matrix (0.21 mm lit squares on 0.23 mm pitch, active 29.42 x 14.70), dark amber polyimide FPC round the lower edge (first renders had it a bright peach that read as a
+sticker; Kapton over a black board reads dark amber); glass top at 5.9 mm, the casing CAD's value |
 | 1x4 header | 2.5 mm plastic, gold pins through the module with fillets both ends |
 | CUI CMT-8504 buzzer | 8.5 x 8.5 x 3 epoxy body with sound port |
 | CUI SJ-3524-SMT jack | 6 x 14 x 5 body, barrel at the top edge, tin tabs on the SMD pads |
@@ -120,7 +128,8 @@ Not in the installed KiCad 3D library, so modelled in deck_lib.py from datasheet
 
 Substitutes: ESP32-WROOM-32D uses the KiCad ESP32-WROOM-32 model (same 18 x 25.5 x 3.1 body); the
 BQ24074 VQFN uses the WQFN-16 3 x 3 model. The RF can carries plain etched text
-"ESP32-WROOM-32E / ESP32-D0WD-V3 / N4 4MB"; no Espressif logo or FCC marks are drawn.
+"ESP32-WROOM-32E / ESP32-D0WD-V3 / N4 4MB"; no Espressif logo or FCC marks are drawn. (The first
+final set had this text mirrored; the label is now rotated 180 deg about Z instead of mirrored.)
 
 The OLED shows docs/20-interaction/screens/04-sd-paused.png (from the firmware screen renderer),
 sampled down to its 128 x 64 pixels. Pixel colour 0.85, 0.92, 1.0 (white OLED, a little cool),
@@ -135,7 +144,7 @@ place. The GLB's materials are replaced by name:
 | GLB material | Shader |
 |---|---|
 | clear_plate | clear cast acrylic: transmission 1, IOR 1.49, roughness 0, untinted |
-| tray_warmgrey | MJF PA12 dyed warm grey sRGB #948f86, roughness 0.78, 0.1 mm grain bump (noise in object space) |
+| tray_warmgrey | MJF PA12 dyed warm grey sRGB #7f7b73, roughness 0.78, 0.1 mm grain bump (noise in object space) |
 | cap_offwhite | SLA resin sRGB #dcd9cf, roughness 0.55, slight subsurface |
 | cap_graphite | SLA resin sRGB #3a3936, roughness 0.5 |
 | slide_orange | sRGB #d9541a, roughness 0.45 |
@@ -145,6 +154,9 @@ place. The GLB's materials are replaced by name:
 
 The owner's label (docs/00-brief/label.png, 50 x 44 mm) is applied as an off-white vinyl sticker on
 the flat back of the tray, as the casing brief and cmf.md propose.
+
+The GLB was re-imported after casing changes (M2.5 button screws, battery +5.5 mm in x, jack
+opening moved to x 61.5); node and material names did not change, so no script change was needed.
 
 Exploded order along the build axis (mm above the resting position): tray, inserts and slide sleeve
 0, battery 16, PCB 34, spacers 48, caps 60, washers 70, plate 80, screws 102. The tray stays on the
@@ -170,8 +182,11 @@ without it the glossy mask mirrored the lit back wall and read as mid grey.
 Cameras: 100 mm lens on a 36 mm sensor for everything except the top-down board views (orthographic,
 138 mm frame). f/16 for whole-object views, f/8 and f/7.1 for the macros, 7 aperture blades.
 
-Colour: AgX, Medium High Contrast look; exposure 0 for the board scenes, -0.4 for the device (the
-light tray and off-white caps otherwise sit near white).
+Colour: AgX, Medium High Contrast look; exposure 0 for the board scenes, -0.7 for the device (the
+light tray and off-white caps otherwise sit near white). `Image.save_render`, used after the outside
+denoise, applies the view transform and look but not the exposure, so 04_render.py multiplies the
+pixels by 2^exposure itself. The first device stills were rendered before I noticed this and came
+out about half a stop too bright; the current ones are corrected.
 
 ## Render settings and times
 
@@ -191,7 +206,8 @@ so times vary by about 2x:
 | Building a scene (step 3 or 5) | 5-15 s |
 | Preview, 720 x 960 at 48 spp | 45-130 s |
 | Video frame, 1080 x 1080 at 24 spp | ~23 s |
-| Final still, 2400 x 1600 at 128 spp | see render-STATUS.md (filled in when the queue finishes) |
+| Final still, 2400 x 1600 or 1800 x 2400 at 128 spp | 6-8 min (first full set: 10 stills in 66 min) |
+| Exploded video frame, 1080 x 1080 at 24 spp | ~27 s (97 frames in 44 min) |
 
 The exploded video holds for 37 of its 168 frames; those are rendered once and copied
 (06_video.sh), so 111 frames are rendered.

@@ -431,7 +431,7 @@ SILK_TEXT = [  # text, x, y, height, justify ("c" centred on x/y, "l" left at x,
     ("PREV", 13, 70, 1.2, "c"), ("PLAY", 29, 70, 1.2, "c"), ("NEXT", 45, 70, 1.2, "c"),
     ("VOL+", 63, 54, 1.2, "c"), ("VOL-", 63, 70, 1.2, "c"), ("VIEW", 63, 86, 1.2, "c"),
     ("MENU", 13, 101.8, 1.2, "c"), ("MUTE", 29, 101.8, 1.2, "c"), ("SOURCE", 63, 101.8, 1.2, "c"),
-    ("HOLD LOCK", 13, 103.7, 1.0, "c"),
+    ("HOLD LOCK", 13, 103.95, 1.0, "c"),
     ("FR4 DECK", 7, 108.8, 2.5, "l"), ("16-KEY TACTILE AUDIO TERMINAL", 69, 108.8, 1.2, "r"),
     ("DAP-ESP32-M16  REV 2.0  2026", 7, 111.6, 1.2, "l"), ("DESIGNED BY GEO / NID AMARAVATI", 69, 111.6, 1.2, "r"),
     ("CHG", 41.0, 113.5, 1.2, "lc"),
@@ -439,6 +439,28 @@ SILK_TEXT = [  # text, x, y, height, justify ("c" centred on x/y, "l" left at x,
 
 
 SILK_ITEMS = []
+SILK_FONT = "IBM Plex Mono"   # OFL, installed system-wide; KiCad 7 renders TrueType silk headless
+
+
+def patch_fonts(path):
+    """KiCad 7's Python API has no KIFONT binding, so the face is written into the saved file:
+    every board-level F.SilkS text gets (face "IBM Plex Mono") and full-width glyphs (Plex is already narrow)."""
+    s = open(path).read()
+    def fix(m):
+        head = m.group(1); h = max(float(m.group(2)), float(m.group(3)))
+        if 'face "' in head:
+            return m.group(0)
+        return head + '(face "%s") (size %g %g)' % (SILK_FONT, h, h)
+    s = re.sub(r'(\(gr_text "[^"]*" \(at [^)]*\) \(layer "F\.SilkS"\)[^\n]*\n\s*\(effects \(font )\(size ([\d.]+) ([\d.]+)\)', fix, s)
+    open(path, "w").write(s)
+
+
+def check_silk_file(path):
+    """overlap check on the saved board (TrueType boxes differ from stroke-font boxes)."""
+    b = pcbnew.LoadBoard(path)
+    SILK_ITEMS.clear()
+    SILK_ITEMS.extend(d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS)
+    return check_silk(b)
 
 
 def silk_boxes(pad=0.3):

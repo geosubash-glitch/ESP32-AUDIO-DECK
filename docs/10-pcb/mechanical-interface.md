@@ -23,10 +23,10 @@ x to the right, y downwards. Z = 0 is the front copper face, the back face is Z 
 | Outline | 76.0 x 120.0 mm, square corners |
 | Notch (antenna) | x 0 to 6.5, y 0 to 21.5. No FR4 under the ESP32 antenna |
 | Thickness | 1.6 mm FR4, 4 layers, black mask, white silk (finish chosen at order) |
-| Mounting holes | 6 x M3, 3.2 mm plated, 6.4 mm pad on both sides, tied to GND |
+| Mounting holes | 6 x 3.2 mm plated, 6.4 mm pad on both sides, tied to GND (case uses M2.5 screws) |
 | Hole centres | (3.9, 39.0) (72.1, 3.9) (3.9, 70.0) (72.1, 70.0) (22.0, 116.1) (72.1, 116.1) |
 | Boss keep-clear, back | dia 8.0 mm around each hole: no parts (agreed with casing) |
-| Battery zone, back | x 12 to 64, y 29.5 to 65: only parts up to 1.1 mm (passives, SOD-323, SOT-23); key leads cut to 1.0 mm or less |
+| Battery zone, back | x 17.5 to 69.5, y 29.5 to 65.0 (cell x 18.0 to 69.0, y 30.0 to 64.5): only parts up to 1.1 mm (passives, SOD-323, SOT-23); key leads cut to 1.0 mm or less |
 
 ## Front side (Z > 0)
 
@@ -48,7 +48,7 @@ x to the right, y downwards. Z = 0 is the front copper face, the back face is Z 
 | Power slide SW17 (C&K PCM12) | right edge, y = 107.0 | 1.5 mm body | knob tip 1.0 mm past the right edge, slides along y. The case recesses and guards it |
 | microSD J5 (Hirose DM3AT) | left edge, card centre y = 109.0 | 2.0 mm | card enters from the left; slot face 0.4 mm inside the edge; push-push |
 | Battery connector J4 (JST PH side entry) | centre (62.0, 114.5), opening facing up | 5.5 mm (ASSUMPTION) | lead comes down from the cell behind the keys |
-| Buzzer BZ1 (CMT-8504) | centre (29.0, 71.0), 8.5 x 8.5 mm | 3.0 mm | sound hole in the middle; a vent in the tray behind it helps |
+| Buzzer BZ1 (CMT-8504) | centre (29.0, 70.0), 8.5 x 8.5 mm, body top edge y 65.75 (outside the battery zone) | 3.0 mm | sound hole in the middle; a vent in the tray behind it helps |
 | BOOT / RESET SW18, SW19 | near (34, 6) and (34, 14.5) | 2.5 mm | service only |
 | Key switch leads | each key: centre x +/- 6.25, centre y +/- 2.5 | cut to 1.0 mm or less | insulating sheet between leads and the cell |
 | All other parts | resistors, caps, QFN, SOT, SOIC | 1.75 mm or less | |

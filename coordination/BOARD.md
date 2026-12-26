@@ -103,3 +103,7 @@ Verdict: pass with corrections. docs/20-interaction/VERIFICATION.md and FINAL-PL
 - HF-09/HF-10 text: the FAA 19 mm / 2.8-11 N table is for general push buttons, not keypads; our 16 mm pitch is a deliberate keypad-scale choice.
 - Synth default decided: Rising (Phone kept as a setting). Owner still to confirm, with the BT name "FR4 Deck".
 - pcb-electrical / casing-designer: HF-10 force and snap are unknown for the adopted 4.3 mm XUNPU key (no datasheet). Press a sample before the PCB order.
+
+### [owner decision, relayed by lead] from lead to all : label line stays
+The owner keeps the "LOGIC: CLAUDE / GEMINI" line on the product label (label.png). Do not remove or
+reword it in any file or render. Synth default stays "Rising" (owner can switch in Settings).

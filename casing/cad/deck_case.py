@@ -135,6 +135,8 @@ MAT = {
     "oled_glass": (0.03, 0.03, 0.035, 1.0),
     "battery_foil": (0.80, 0.80, 0.78, 1.0),
     "nylon_white": (0.92, 0.91, 0.86, 1.0),
+    "ink_dark": (0.10, 0.10, 0.10, 1.0),          # legend fill on the RAL 9002 caps
+    "ink_light": (0.906, 0.902, 0.855, 1.0),      # legend fill on the RAL 7024 caps
 }
 
 
@@ -393,7 +395,9 @@ def make_cap(label, x, y, fn):
         cap -= P(x, y, top + R - DISH_DEPTH) * Sphere(R)
     ly = y - 0.4 if label != "5" else y - 1.0
     txt = Text(label, LEGEND_CAP_H / 0.70, font_path=FONT, align=(Align.CENTER, Align.CENTER))
-    cap -= P(x, ly, top - (0 if fn else DISH_DEPTH) - LEGEND_DEPTH) * extrude(txt, amount=2.0)
+    floor = top - (0 if fn else DISH_DEPTH) - LEGEND_DEPTH
+    cap -= P(x, ly, floor) * extrude(txt, amount=2.0)
+    ink = P(x, ly, floor) * extrude(txt, amount=LEGEND_DEPTH - 0.05)      # paint fill, stays below the surface
     if label == "5":
         dy = 4.0
         zs = top - dish_z(dy)
@@ -401,7 +405,7 @@ def make_cap(label, x, y, fn):
         dot = P(x, y + dy, zs + DOT_H - rs) * Sphere(rs)
         dot &= zcyl(x, y + dy, zs - 0.3, DOT_D / 2 + 0.01, DOT_H + 0.3)
         cap += dot
-    return cap
+    return cap, ink
 
 
 def make_tray(st):
@@ -436,7 +440,7 @@ def make_tray(st):
 
 
 def make_slide_sleeve():
-    s = box_b(75.5, 105.25, SLEEVE_TIP_X, 107.25, -BOARD_T - 1.5, -BOARD_T + 0.1)
+    s = box_b(75.5, 105.25, SLEEVE_TIP_X, 107.25, -BOARD_T - 1.5, -BOARD_T - 0.05)
     return s - box_b(75.4, 105.6, 77.0, 106.9, -BOARD_T - 1.2, -BOARD_T - 0.2)
 
 
@@ -466,7 +470,9 @@ def build(parts):
     add("plate", make_plate(), "clear_plate", "case", "laser-cut cast acrylic 2.0, engraved seats, edge chamfer")
     for label, x, y, fn in key_centres():
         name = "cap_" + {"*": "star", "#": "hash"}.get(label, label)
-        add(name, make_cap(label, x, y, fn), "cap_graphite" if fn else "cap_offwhite", "caps", "SLA resin")
+        cap, ink = make_cap(label, x, y, fn)
+        add(name, cap, "cap_graphite" if fn else "cap_offwhite", "caps", "SLA resin")
+        add(name.replace("cap_", "ink_"), ink, "ink_light" if fn else "ink_dark", "caps", "paint fill in the recessed legend")
     add("slide_sleeve", make_slide_sleeve(), "slide_orange", "case", "SLA resin, orange")
     for i, (x, y) in enumerate(HOLES, 1):
         add(f"screw_{i}", make_screw(x, y), "metal", "fasteners", "ISO 7380-1 M3 x 12 A2")
@@ -566,6 +572,9 @@ def checks(m, st, board_path, parts):
 
     names = list(m)
     allowed = set()
+    for k in names:
+        if k.startswith("ink_"):
+            allowed.add(frozenset((k, k.replace("ink_", "cap_"))))
     for i in range(1, 7):
         allowed |= {frozenset((f"insert_{i}", "tray")), frozenset((f"screw_{i}", f"insert_{i}"))}
     case_like = [k for k in names if m[k]["group"] in ("case", "caps", "fasteners", "battery")]
@@ -691,7 +700,7 @@ def export_all(m):
     for sub in ("step", "stl"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
     for name, d in m.items():
-        if d["group"] in ("case", "caps"):
+        if d["group"] in ("case", "caps") and not name.startswith("ink_"):
             export_step(d["shape"], os.path.join(OUT, "step", f"{name}.step"))
     export_step(Compound([m[k]["shape"] for k in m if m[k]["group"] in ("pcb_assembly", "battery")]),
                 os.path.join(OUT, "step", "pcb_assembly_simplified.step"))

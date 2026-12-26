@@ -35,7 +35,7 @@ MOUNT_PAD = 6.0
 
 # edge-access parts (front-view position of the opening centre, edge, side of PCB)
 EDGE_PARTS = {
-    "J_AUDIO": dict(edge="top", x=63.0, side="back", what="3.5 mm TRS jack"),
+    "J_AUDIO": dict(edge="top", x=61.5, side="back", what="3.5 mm TRS jack"),
     "J_USB": dict(edge="bottom", x=38.0, side="back", what="USB-C receptacle (charge + data)"),
     "SW_POWER": dict(edge="right", y=107.0, side="back", what="SPDT slide power switch, recessed"),
     "J_SD": dict(edge="left", y=109.0, side="back", what="microSD push-push slot"),

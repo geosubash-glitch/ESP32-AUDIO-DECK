@@ -66,7 +66,7 @@ def M():
         gold=principled("ENIG gold", (0.94, 0.73, 0.40), rough=0.25, metal=1.0),
         copper=principled("copper", (0.93, 0.60, 0.47), rough=0.3, metal=1.0),
         steel=principled("stainless", (0.62, 0.61, 0.59), rough=0.3, metal=1.0),
-        nickel=principled("nickel shield", (0.70, 0.69, 0.66), rough=0.30, metal=1.0),
+        nickel=principled("nickel shield", (0.64, 0.63, 0.60), rough=0.40, metal=1.0),
         alu=principled("aluminium", (0.91, 0.91, 0.92), rough=0.35, metal=1.0),
         brass=principled("brass", (0.89, 0.72, 0.42), rough=0.3, metal=1.0),
         epoxy=principled("black epoxy", (0.018, 0.018, 0.019), rough=0.55),
@@ -75,7 +75,7 @@ def M():
         ceramic=principled("ceramic MLCC", (0.36, 0.27, 0.19), rough=0.5),
         res_body=principled("resistor body", (0.02, 0.02, 0.02), rough=0.6),
         nylon_nat=principled("PA natural", (0.70, 0.64, 0.50), rough=0.55, sss=0.4),
-        polyimide=principled("polyimide FPC", (0.55, 0.22, 0.02), rough=0.25, trans=0.0),
+        polyimide=principled("polyimide FPC", (0.30, 0.11, 0.012), rough=0.22, sss=0.3),
         glass=principled("glass edge", (0.9, 0.95, 0.93), rough=0.02, trans=1.0, ior=1.52),
         polariser=principled("OLED polariser", (0.004, 0.004, 0.005), rough=0.06, spec=0.5),
         led_lens=principled("LED lens", (0.9, 0.9, 0.85), rough=0.15, trans=0.7, ior=1.5),
@@ -92,7 +92,7 @@ def remap_kicad_material(name, diffuse):
     if n.startswith("PIN") or n in ("MET-SILVER", "MET-BRONZE"):
         return mm["tin"]
     if n == "MET-COPPER":
-        return mm["copper"]
+        return mm["solder"]  # KiCad draws castellations/pads as copper; on a built board they carry solder
     if n.startswith("MET-ALUMINUM") or n.startswith("MET-"):
         return mm["nickel"]
     if n.startswith("IC-BODY-EPOXY") or n.startswith("PLASTIC-BLACK"):
@@ -477,29 +477,32 @@ def cone_fillet_mesh():
 
 
 def tact_switch_mesh():
-    """12 x 12 x 7.3 mm THT tact switch (generic TS-1212 family; LCSC C318938 is 'unverified' in the BOM).
-    Body 12 x 12 x 3.4 black PA, 0.3 mm stainless cover with side tabs, round actuator dia 6.8 mm."""
+    """12 x 12 x 4.3 mm THT tact key (XUNPU TS-1010DGD-BR04326, LCSC C720424, adopted on BOARD.md; no
+    datasheet, so the button shape follows the casing CAD: 4 x 4 mm square, 0.8 mm above the cover).
+    Body 12 x 12 x 3.2 black PA, 0.3 mm stainless cover with side tabs and four dimples."""
     mm_ = M()
     parts = []
-    body = box_mesh("sw body", 12 * MM, 12 * MM, 3.4 * MM, bevel=0.25 * MM)
+    body = box_mesh("sw body", 12 * MM, 12 * MM, 3.2 * MM, bevel=0.25 * MM)
     parts.append((body, mm_["plastic_blk"], Matrix()))
     cover = box_mesh("sw cover", 12.1 * MM, 12.1 * MM, 0.3 * MM, bevel=0.12 * MM)
-    parts.append((cover, mm_["steel"], Matrix.Translation((0, 0, 3.4 * MM))))
+    parts.append((cover, mm_["steel"], Matrix.Translation((0, 0, 3.2 * MM))))
     for sx in (-1, 1):
-        tab = box_mesh("sw tab", 0.3 * MM, 3.0 * MM, 2.6 * MM, bevel=0.05 * MM)
-        parts.append((tab, mm_["steel"], Matrix.Translation((sx * 6.15 * MM, 0, 1.1 * MM))))
-    ring = cyl_mesh("sw ring", 3.9 * MM, 0.35 * MM, bevel=0.1 * MM)
-    parts.append((ring, mm_["plastic_blk"], Matrix.Translation((0, 0, 3.7 * MM))))
-    act = cyl_mesh("sw actuator", 3.4 * MM, 3.25 * MM, bevel=0.35 * MM)
-    parts.append((act, mm_["pom"], Matrix.Translation((0, 0, 4.05 * MM))))
+        tab = box_mesh("sw tab", 0.3 * MM, 3.0 * MM, 2.4 * MM, bevel=0.05 * MM)
+        parts.append((tab, mm_["steel"], Matrix.Translation((sx * 6.15 * MM, 0, 1.0 * MM))))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            dim = cyl_mesh("sw dimple", 0.6 * MM, 0.06 * MM, segs=24, r_top=0.35 * MM)
+            parts.append((dim, mm_["steel"], Matrix.Translation((sx * 4.2 * MM, sy * 4.2 * MM, 3.5 * MM))))
+    act = box_mesh("sw button", 4.0 * MM, 4.0 * MM, 0.85 * MM, bevel=0.25 * MM)
+    parts.append((act, mm_["pom"], Matrix.Translation((0, 0, 3.45 * MM))))
     # four J-legs: flat 0.7 x 0.3 strips coming out of the body sides and down through the board
     for sx in (-1, 1):
         for sy in (-1, 1):
-            leg = box_mesh("sw leg", 0.7 * MM, 0.3 * MM, (T + 2.4 + 1.0) * MM)
-            parts.append((leg, mm_["tin"], Matrix.Translation((sx * 6.25 * MM, sy * 2.5 * MM, -(T + 2.4) * MM))))
+            leg = box_mesh("sw leg", 0.7 * MM, 0.3 * MM, (T + 1.0 + 1.0) * MM)  # leads trimmed to ~1 mm
+            parts.append((leg, mm_["tin"], Matrix.Translation((sx * 6.25 * MM, sy * 2.5 * MM, -(T + 1.0) * MM))))
             foot = box_mesh("sw foot", 0.7 * MM, 0.8 * MM, 0.3 * MM)
             parts.append((foot, mm_["tin"], Matrix.Translation((sx * 6.1 * MM, sy * 2.5 * MM, 0.5 * MM))))
-    return join_parts("tact 12x12x7.3", parts)
+    return join_parts("tact 12x12x4.3", parts)
 
 
 def join_parts(name, parts):
@@ -616,7 +619,7 @@ def oled_module(coll, cx, cy, z0, screen_png="04-sd-paused.png", lit=True):
     mm_ = M()
     objs = []
     W_, H_ = 35.4, 33.5
-    t_pcb = 1.2
+    t_pcb = 1.6
     pcb = box_mesh("oled pcb", W_ * MM, H_ * MM, t_pcb * MM, bevel=0.05 * MM)
     o = new_obj("OLED module PCB", pcb, coll, module_board_material(W_, H_))
     uv_planar(pcb, W_, H_)
@@ -626,14 +629,17 @@ def oled_module(coll, cx, cy, z0, screen_png="04-sd-paused.png", lit=True):
     # panel stack, centred 1.0 mm below module centre
     py = cy + 1.0
     lower = box_mesh("oled glass lower", 34.5 * MM, 23.0 * MM, 0.7 * MM, bevel=0.04 * MM)
-    o = new_obj("OLED glass lower", lower, coll, mm_["glass"]); place(o, P(cx, py, z0 + t_pcb + 0.25)); objs.append(o)
+    o = new_obj("OLED glass lower", lower, coll, mm_["glass"]); place(o, P(cx, py, z0 + t_pcb + 0.3)); objs.append(o)
     # black adhesive tape under the glass so the board does not show through
-    tape = box_mesh("oled tape", 34.0 * MM, 22.5 * MM, 0.25 * MM)
+    tape = box_mesh("oled tape", 34.0 * MM, 22.5 * MM, 0.3 * MM)
     o = new_obj("OLED tape", tape, coll, mm_["epoxy"]); place(o, P(cx, py, z0 + t_pcb)); objs.append(o)
     upper = box_mesh("oled glass upper", 34.5 * MM, 19.6 * MM, 0.55 * MM, bevel=0.03 * MM)
     uv_planar(upper, 34.5, 19.6)
     o = new_obj("OLED panel", upper, coll, oled_panel_material(screen_png, lit, 34.5, 19.6, 0.4))
-    place(o, P(cx, py - 1.6, z0 + t_pcb + 0.96)); objs.append(o)
+    upper.materials.append(mm_["glass"])
+    for p_ in upper.polygons:  # only the top face carries the pixel image; edges and bevels are plain glass
+        p_.material_index = 0 if p_.normal.z > 0.99 else 1
+    place(o, P(cx, py - 1.6, z0 + t_pcb + 1.25)); objs.append(o)  # glass top at z0 + 3.4 (CAD: 5.9)
     # FPC: from the panel's lower edge, over the module edge, to the back
     fpc_w = 12.0
     yb = py + 23.0 / 2  # lower edge of glass (KiCad y grows down)
@@ -765,7 +771,7 @@ def esp32_label(coll, fp):
         o = new_obj("U1 label", me, coll)
         # module body: can top is ~3.1 mm below the board's back face. Text reads correctly when the
         # back of the board is viewed with the antenna at the left.
-        local = Matrix.Translation((0, (-1.0 - 2.0 * i) * MM, 0))
+        local = Matrix.Translation((0, (-1.0 - 2.0 * i) * MM, 0)) @ Matrix.Diagonal((-1, 1, 1, 1))
         objs.append((o, local))
     return objs
 
@@ -868,7 +874,7 @@ def populate(coll, with_oled=True, screen_png="04-sd-paused.png", lit=True):
 # --------------------------------------------------------------------------------------------
 # studio
 
-def studio(coll, center=Vector((0, 0, 0)), floor_z=0.0, bg=0.55, key_power=40.0, scale=1.0):
+def studio(coll, center=Vector((0, 0, 0)), floor_z=0.0, bg=0.55, key_power=40.0, scale=1.0, flag=True):
     """light-grey paper sweep, a big soft key from front-left above, an overhead scrim for the broad
     reflection across the black board, a weak fill, and a thin rim strip behind. No HDRI."""
     s = scale
@@ -911,13 +917,20 @@ def studio(coll, center=Vector((0, 0, 0)), floor_z=0.0, bg=0.55, key_power=40.0,
         ob.location = center + Vector(loc)
         d = (center - ob.location)
         ob.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+        ob.visible_camera = False
         lights.append(ob)
         return ob
 
     area("Key softbox", 0.6 * s, 0.45 * s, (-0.55 * s, -0.35 * s, 0.45 * s), key_power, (1.0, 0.97, 0.93), spread=60)
-    area("Top scrim", 0.5 * s, 0.35 * s, (0.30 * s, 0.45 * s, 0.60 * s), key_power * 0.35, (1.0, 1.0, 1.0))
+    area("Top scrim", 0.5 * s, 0.35 * s, (0.30 * s, 0.10 * s, 0.60 * s), key_power * 0.3, (1.0, 1.0, 1.0))
     area("Fill", 0.8 * s, 0.8 * s, (0.65 * s, -0.35 * s, 0.20 * s), key_power * 0.15, (0.95, 0.97, 1.0))
-    area("Rim strip", 0.7 * s, 0.07 * s, (0.10 * s, 0.60 * s, 0.18 * s), key_power * 0.3)
+    area("Rim strip", 0.7 * s, 0.07 * s, (0.10 * s, 0.26 * s, 0.07 * s), key_power * 0.12)
+    if flag:
+        fm = bpy.data.meshes.new("flag")
+        fm.from_pydata([(-0.5 * s, 0, 0), (0.5 * s, 0, 0), (0.5 * s, 0, 0.45 * s), (-0.5 * s, 0, 0.45 * s)], [], [(0, 1, 2, 3)])
+        fo = new_obj("Black flag", fm, coll, principled("black flag", (0.01, 0.01, 0.01), rough=0.95))
+        fo.location = center + Vector((0, 0.30 * s, 0.16 * s))
+        fo.visible_camera = False
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
     w.use_nodes = True

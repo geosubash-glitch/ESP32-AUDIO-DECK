@@ -41,7 +41,7 @@ pocket, and open with one screwdriver.
 1. Outline follows the board, ~80 x 124 mm, R4 corners on plate and tray, aligned.
 2. Flat faces, small consistent edges (1 mm chamfer preferred). No pebble radii, no grip bulges, no texture
    patterns, no decorative vents.
-3. PCB edge visible as a dark line all round, set 0.5 mm inside the plate and tray outline.
+3. PCB edge visible as a dark line through the clear plate, inset inside a grey tray rim (superseded in CAD: the tray wall rises to the plate to close the key space; see FINAL-PLAN.md).
 4. Front screws: flush (countersunk into the plate, ISO 10642, or low button heads below cap height). Treat
    them as a visible, ordered detail; same head type everywhere.
 5. Plate: one piece, no extra parts on top, no printing on it (all graphics are silkscreen on the board).

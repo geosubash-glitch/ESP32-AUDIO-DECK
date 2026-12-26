@@ -15,8 +15,8 @@ NETCLASSES = [  # name, width, clearance, via dia, via drill
     ("Power", 0.5, 0.2, 0.8, 0.4),
     ("Rail", 0.3, 0.2, 0.6, 0.3),
     ("Audio", 0.3, 0.2, 0.6, 0.3),
-    ("USB", 0.3, 0.15, 0.6, 0.3),
-    ("Plane", 0.3, 0.15, 0.6, 0.3),
+    ("USB", 0.3, 0.2, 0.6, 0.3),
+    ("Plane", 0.3, 0.2, 0.6, 0.3),
 ]
 CLASS_OF = {
     "Power": ["/VBUS", "/VBUS_C", "/VSYS", "/VBAT", "/VBAT_CONN"],
@@ -42,7 +42,7 @@ def write_project(pcb_path, nets):
     pro = pcb_path[:-10] + ".kicad_pro"
     d = json.load(open(pro)) if os.path.exists(pro) else {}
     d["meta"] = {"filename": os.path.basename(pro), "version": 1}
-    base = {"name": "Default", "clearance": 0.15, "track_width": 0.2, "via_diameter": 0.6, "via_drill": 0.3,
+    base = {"name": "Default", "clearance": 0.2, "track_width": 0.2, "via_diameter": 0.6, "via_drill": 0.3,
             "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.2, "diff_pair_gap": 0.25,
             "diff_pair_via_gap": 0.25, "wire_width": 6, "bus_width": 12, "line_style": 0,
             "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}
@@ -79,6 +79,10 @@ def pad_xy(fp, num):
             return xy(p.GetPosition())
     raise KeyError((fp.GetReference(), num))
 
+
+BOSS_DIA = 8.0   # case boss keep-clear around each M3 hole on the back (casing)
+# battery zone on the back (casing): only parts <= 1.1 mm (passives, SOD, SOT) here
+BATTERY_ZONE = (12.0, 29.5, 64.0, 65.0)
 
 # areas on the back that auto-placement must leave free (x0,y0,x1,y1)
 KEEP_FREE = [
@@ -188,7 +192,7 @@ class Placer:
                 return False
         for (hx, hy) in MOUNT_HOLES:
             nx, ny = min(max(hx, x0), x1), min(max(hy, y0), y1)
-            if (nx - hx) ** 2 + (ny - hy) ** 2 < (MOUNT_PAD / 2 + 0.4) ** 2:
+            if (nx - hx) ** 2 + (ny - hy) ** 2 < (BOSS_DIA / 2 + 0.1) ** 2:
                 return False
         return True
 
@@ -208,11 +212,43 @@ class Placer:
         return False
 
 
+def fix_switch_courtyard(fp):
+    """KiCad's SW_PUSH-12mm courtyard (16.07 mm wide) is wider than the 16 mm key pitch. Replace it with
+    body (12 x 12) + pads + 0.25 mm: x -1.3..13.8, y -3.75..8.75 around pad 1 (15.1 mm wide)."""
+    for g in list(fp.GraphicalItems()):
+        if g.GetLayer() == pcbnew.F_CrtYd:
+            fp.Remove(g)
+    pos = fp.GetPosition()
+    pts = [(-1.3, -3.75), (13.8, -3.75), (13.8, 8.75), (-1.3, 8.75)]
+    for i in range(4):
+        s = pcbnew.FP_SHAPE(fp)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.F_CrtYd); s.SetWidth(mm(0.05))
+        a, c = pts[i], pts[(i + 1) % 4]
+        s.SetStart0(pcbnew.VECTOR2I(mm(a[0]), mm(a[1]))); s.SetEnd0(pcbnew.VECTOR2I(mm(c[0]), mm(c[1])))
+        s.SetDrawCoord()
+        fp.Add(s)
+
+
+def edge_keepouts():
+    """0.7 mm strip inside every board edge: no tracks or vias (Freerouting ignores KiCad's edge clearance)."""
+    w = 0.7
+    W, H, nw, nh = BOARD_W, BOARD_H, NOTCH_W, NOTCH_H
+    return [
+        [(nw, 0), (W, 0), (W, w), (nw, w)],
+        [(W - w, 0), (W, 0), (W, H), (W - w, H)],
+        [(0, H - w), (W, H - w), (W, H), (0, H)],
+        [(0, nh), (w, nh), (w, H), (0, H)],
+        [(0, nh), (nw + w, nh), (nw + w, nh + w), (0, nh + w)],
+        [(nw, 0), (nw + w, 0), (nw + w, nh + w), (nw, nh + w)],
+    ]
+
+
 def place(b, fps, comps, nets, pinnet, Pfun):
     pl = Placer(b, fps)
     # ---- front: keys, OLED header, LED
     for n in range(1, 17):
         r, c = (n - 1) // 4, (n - 1) % 4
+        fix_switch_courtyard(fps["SW%d" % n])
         pl.set("SW%d" % n, KEY_COL_X[c] - 6.25, KEY_ROW_Y[r] - 2.5, 0, "F")
         pl.commit("SW%d" % n)
     # OLED header: horizontal row on the module's top edge, centred on x = 38.
@@ -232,7 +268,7 @@ def place(b, fps, comps, nets, pinnet, Pfun):
 
     # audio corner (top right, back)
     pl.orient("J2", "B", (0, -1), (0, -1))                  # plug opening at the top edge
-    pl.align("J2", (0.0, -8.5), (64.0, -0.5))
+    pl.align("J2", (0.0, -8.5), (EDGE_PARTS["J_AUDIO"]["x"], -0.5))
     pl.commit("J2")
     pl.set("U7", 55.5, 9.0, 0, "B"); pl.commit("U7")
     pl.set("U6", 50.0, 24.0, 0, "B"); pl.commit("U6")
@@ -251,14 +287,14 @@ def place(b, fps, comps, nets, pinnet, Pfun):
     pl.align("SW17", (0.0, 3.15), (BOARD_W + 1.0, ys))       # knob 1 mm past the right edge
     pl.commit("SW17")
     pl.orient("J4", "B", (0, 1), (0, -1))                   # wire entry faces up (battery behind the keys)
-    pl.align("J4", (0.0, 0.0), (64.0, 114.5))
+    pl.align("J4", (0.0, 0.0), (62.0, 114.5))
     pl.commit("J4")
     pl.set("U8", 27.5, 106.5, 90, "B"); pl.commit("U8")
     yd = EDGE_PARTS["J_SD"]["y"]
     pl.orient("J5", "B", (0, 1), (-1, 0))
-    pl.align("J5", (0.0, 8.12), (-0.2, yd))
+    pl.align("J5", (0.0, 8.12), (0.4, yd))
     pl.commit("J5")
-    pl.set("BZ1", 29.0, 70.0, 0, "B"); pl.commit("BZ1")
+    pl.set("BZ1", 29.0, 71.0, 0, "B"); pl.commit("BZ1")
     pl.near("SW18", 34.0, 6.0); pl.near("SW19", 34.0, 14.5)
 
     # ---- key diodes, under each key next to switch pin 1
@@ -279,7 +315,25 @@ def place(b, fps, comps, nets, pinnet, Pfun):
         t.SetMirrored(fp.IsFlipped())
         fp.Value().SetVisible(False)
     add_front_silk(b)
+    check_case_zones(pl)
     return pl
+
+
+TALL_OK = ("R", "C", "D", "Q", "FB", "TH", "F", "U4", "U5", "U3", "U9")  # <= 1.1 mm (SOT-23-5 1.1 typ)
+
+
+def check_case_zones(pl):
+    for ref, fp in pl.fps.items():
+        if not fp.IsFlipped():
+            continue
+        x0, y0, x1, y1 = pl.rect(ref)
+        for hx, hy in MOUNT_HOLES:
+            nx, ny = min(max(hx, x0), x1), min(max(hy, y0), y1)
+            if math.hypot(nx - hx, ny - hy) < BOSS_DIA / 2:
+                print("CASE: %s inside boss circle at (%.1f, %.1f)" % (ref, hx, hy))
+        bx0, by0, bx1, by1 = BATTERY_ZONE
+        if x0 < bx1 and x1 > bx0 and y0 < by1 and y1 > by0 and not ref.startswith(TALL_OK):
+            print("CASE: %s (tall) in battery zone" % ref)
 
 
 def _prio(c):
@@ -421,6 +475,10 @@ def power_zones():
     return [("/+3V3", pcbnew.In2_Cu, full, 0)]
 
 
+def pad_layer(p):
+    return pcbnew.B_Cu if (p.IsOnLayer(pcbnew.B_Cu) and not p.IsOnLayer(pcbnew.F_Cu)) else pcbnew.F_Cu
+
+
 def preroute(b):
     """Fan-out: every SMD pad on a plane net (/GND -> L2, /+3V3 -> L3) gets a short stub and a
     tented via next to it. Freerouting does not connect pads to planes, so this is done here."""
@@ -433,6 +491,7 @@ def preroute(b):
              for p in pads if p.GetDrillSize().x > 0]
     holes += [(OX + x, OY + y, MOUNT_PAD / 2) for x, y in MOUNT_HOLES]
     vias = []
+    stubs = []  # (x0, y0, x1, y1, net, layer)
     keep = [(OX + a, OY + bb, OX + c, OY + d) for a, bb, c, d in KEEP_FREE]
     keep += [(OX + fx - 1.7, OY + fy - 1.7, OX + fx + 1.7, OY + fy + 1.7) for _, (fx, fy) in FIDUCIALS]
     R, VCLR, TW = 0.3, 0.2, 0.3
@@ -458,6 +517,19 @@ def preroute(b):
             if math.hypot(vx - ux, vy - uy) < 2 * R + VCLR + 0.05:
                 return False
         n = 12
+        lay = pad_layer(pad)
+        for (sx0, sy0, sx1, sy1, snet, slay) in stubs:
+            if snet == netname:
+                continue
+            for i in range(0, n + 1):
+                qx = sx0 + (sx1 - sx0) * i / n; qy = sy0 + (sy1 - sy0) * i / n
+                if math.hypot(vx - qx, vy - qy) < R + TW / 2 + VCLR + 0.05:
+                    return False
+                if slay == lay:
+                    for k in range(0, n + 1):
+                        ux = px + (vx - px) * k / n; uy = py + (vy - py) * k / n
+                        if math.hypot(ux - qx, uy - qy) < TW + VCLR + 0.05:
+                            return False
         for r in rects:
             q = r[0]
             if q is pad:
@@ -465,7 +537,7 @@ def preroute(b):
             same = q.GetNetname() == netname
             if dist_rect(vx, vy, r) < R + (0.1 if same else VCLR + 0.05):
                 return False
-            if not same and q.IsOnLayer(pad.GetLayer()):
+            if not same and q.IsOnLayer(lay):
                 for i in range(1, n + 1):
                     sx = px + (vx - px) * i / n; sy = py + (vy - py) * i / n
                     if dist_rect(sx, sy, r) < TW / 2 + VCLR + 0.05:
@@ -496,12 +568,13 @@ def preroute(b):
                     if ok(px, py, vx, vy, p, nn):
                         t = pcbnew.PCB_TRACK(b)
                         t.SetStart(p.GetPosition()); t.SetEnd(pcbnew.VECTOR2I(mm(vx), mm(vy)))
-                        t.SetWidth(mm(TW)); t.SetLayer(p.GetLayer() if p.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu) else pcbnew.B_Cu)
+                        t.SetWidth(mm(TW)); t.SetLayer(pad_layer(p))
                         t.SetNet(nets[nn]); t.SetLocked(True); b.Add(t)
                         v = pcbnew.PCB_VIA(b)
                         v.SetPosition(pcbnew.VECTOR2I(mm(vx), mm(vy))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
                         v.SetNet(nets[nn]); v.SetLocked(True); b.Add(v)
-                        vias.append((vx, vy)); added += 1; done = True
+                        vias.append((vx, vy)); stubs.append((px, py, vx, vy, nn, pad_layer(p)))
+                        added += 1; done = True
                         break
                 if done:
                     break

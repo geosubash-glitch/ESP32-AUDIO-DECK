@@ -15,7 +15,7 @@ import io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-PCB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "hardware", "kicad", "fr4-deck-placed.kicad_pcb")
+PCB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "hardware", "kicad", "fr4-deck.kicad_pcb")
 WORK = os.path.join(ROOT, "casing", "renders", "work")
 PX_PER_MM = float(os.environ.get("PX_PER_MM", "40"))
 os.makedirs(WORK, exist_ok=True)

@@ -76,7 +76,7 @@ few hundred rupees in material and are not in the 1-unit column.
 | Black PCB front seen through one flat 2.0 mm clear plate; warm grey tray behind | Keeps the exposed-FR4 identity from the owner's label; the plate protects the board and is the key web (HF-11) |
 | Plan outline follows the board, about 80 x 124 mm, R4 corners on plate and tray | HF-01 width; HF-04 asks R >= 3; same radius so the layers line up |
 | Flat faces, 1 mm chamfer on hand edges, no pebble radii, no bulges, no texture, no vents | HF-04; chamfers print cleaner on FDM and MJF; nothing on the case that has no job |
-| Side view reads plate / board line / tray; board edge 0.5 mm inside the outline | Shows how it is built (the v1 sandwich made clean) without the bare FR4 edge touching the hand |
+| Side view reads clear plate over grey tray; the board edge shows through the plate as a black line inset 2 mm inside a grey rim | Changed in casing CAD: the 4.5 mm space above the board holds the keys and must be closed, so the tray wall rises to the plate. The build still reads from the front and side |
 | Screws shown on the face, same head everywhere, flush or below cap height | Opens with one driver; real fasteners, nothing proud in the grip zone (HF-05) |
 | Caps 12 x 12 mm, 1.0-1.5 mm proud, dished number keys, flat lower A-D keys, dot on 5 | HF-09, HF-11, HF-12 |
 | All graphics are white silkscreen on the board: function words under keys, product block, CHG, rulers | Labels say what a thing is; one process prints all of it; the plate stays unprinted |
@@ -98,15 +98,10 @@ few hundred rupees in material and are not in the 1-unit column.
 
 ## 8. Open points
 
-1. **Thickness risk (HF-02, <= 22 mm).** Rough stack, ASSUMPTION until casing CAD confirms: tray wall
-   1.5 + 10 mm cell + 3.5 mm switch pins behind the key area + 1.6 PCB + 7.3 mm switch + ~1.5 mm cap top
-   gives about 25-26 mm. Ways back under 22: trim switch leads flush (saves ~2 mm), a 12 x 12 mm tact
-   with a shorter actuator (4.3-5 mm versions exist; pcb-electrical to pick an orderable part), or an
-   8 mm cell (~1,200-1,500 mAh, shorter battery life). Casing designer and pcb-electrical to settle.
-   Update 2026-12-26 from pcb-electrical: low-profile option XUNPU TS-1010DGD-BR04326 (LCSC C720424),
-   12 x 12 mm THT, 4.3 mm, 2.55 N, electrical drop-in. Unverified: no datasheet found, height and force
-   from the listing only, 350 in stock; pin spacing to be checked by pcb-layout; caps then need a plunger
-   that presses on the body. Battery confirmed: 103450, ~1800 mAh, protected, JST-PH, ~9 h play.
+1. **Thickness (HF-02): settled.** Lead chose the 4.3 mm key (XUNPU TS-1010DGD-BR04326, C720424) with
+   trimmed leads and kept the 103450 cell. Casing CAD: 21.9 mm plate top to back (limit 22), 23.4 mm over
+   the number caps; cell landscape behind key rows 1-2 in an 11.0 mm cavity. Still open: the key's
+   datasheet (listing data only), pin spacing check by pcb-layout, and a first print to confirm.
 2. JLCPCB live quote: black mask with ENIG on 4 layers at 1.6 mm, and the real board price.
 3. Grey MJF or a painted tray: quote needed; fallback is a dyed black tray.
 4. Exact OLED module outline and glass size from the module actually bought, before the plate is cut.

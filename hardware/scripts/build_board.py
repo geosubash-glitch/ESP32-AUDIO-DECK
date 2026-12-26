@@ -43,7 +43,7 @@ def setup_board():
     ds.m_MinSilkTextThickness = mm(0.15)
     ns = ds.m_NetSettings
     d = ns.m_DefaultNetClass
-    d.SetTrackWidth(mm(0.2)); d.SetClearance(mm(0.15)); d.SetViaDiameter(mm(0.6)); d.SetViaDrill(mm(0.3))
+    d.SetTrackWidth(mm(0.2)); d.SetClearance(mm(0.2)); d.SetViaDiameter(mm(0.6)); d.SetViaDrill(mm(0.3))
     for name, w, c, vd, vh in place_table.NETCLASSES:
         nc = pcbnew.NETCLASS(name)
         nc.SetTrackWidth(mm(w)); nc.SetClearance(mm(c)); nc.SetViaDiameter(mm(vd)); nc.SetViaDrill(mm(vh))
@@ -100,11 +100,11 @@ def add_fiducials(b):
             fp.Flip(fp.GetPosition(), False)
 
 
-def rule_area(b, poly, layers, name):
+def rule_area(b, poly, layers, name, pads=True, pours=True):
     z = pcbnew.ZONE(b)
     z.SetIsRuleArea(True)
-    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(True)
-    z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowFootprints(False)
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(pads)
+    z.SetDoNotAllowCopperPour(pours); z.SetDoNotAllowFootprints(False)
     ls = pcbnew.LSET()
     for l in layers:
         ls.AddLayer(l)
@@ -183,7 +183,9 @@ def main():
     import math
     for side, (fx, fy) in place_table.FIDUCIALS:  # 3 mm clear copper ring around each fiducial (JLC guidance)
         poly = [(fx + 1.6 * math.cos(a * math.pi / 8), fy + 1.6 * math.sin(a * math.pi / 8)) for a in range(16)]
-        rule_area(b, poly, [pcbnew.F_Cu if side == "F" else pcbnew.B_Cu], "FID_CLEAR")
+        rule_area(b, poly, [pcbnew.F_Cu if side == "F" else pcbnew.B_Cu], "FID_CLEAR", pads=False)
+    for poly in place_table.edge_keepouts():
+        rule_area(b, poly, allcu, "EDGE_CLEAR", pads=False, pours=False)
 
     add_zone(b, gnd, pcbnew.In1_Cu, board_poly(0.5), 0, "GND_L2", thermal=False)
     # F.Cu / B.Cu GND pours are added after routing (route.py -> place_table.postroute) so the

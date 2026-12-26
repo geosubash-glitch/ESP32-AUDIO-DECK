@@ -188,7 +188,7 @@
     "classes": [
       {
         "name": "Default",
-        "clearance": 0.15,
+        "clearance": 0.2,
         "track_width": 0.2,
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -256,7 +256,7 @@
       },
       {
         "name": "USB",
-        "clearance": 0.15,
+        "clearance": 0.2,
         "track_width": 0.3,
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -273,7 +273,7 @@
       },
       {
         "name": "Plane",
-        "clearance": 0.15,
+        "clearance": 0.2,
         "track_width": 0.3,
         "via_diameter": 0.6,
         "via_drill": 0.3,

@@ -42,6 +42,6 @@ INFO  M6 jack opening dia / face inside surface      9.0 / 1.50               ne
 PASS  M7 slide knob below case surface               0.60                     need >= 0.5
 INFO  M16 latched microSD face inside surface        0.20                     need push with a fingertip; pops out 4 mm
 PASS  M15 holes match board file                     yes                      
-FAIL  interference, case parts vs all                1 pairs                  need 0   [slide_sleeve/pcb_board 0.100 mm3]
+PASS  interference, case parts vs all                0 pairs                  need 0
 
-1 FAIL, 31 PASS, 7 INFO
+0 FAIL, 32 PASS, 7 INFO

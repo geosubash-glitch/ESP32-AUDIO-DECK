@@ -975,80 +975,160 @@
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_1": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_2": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_2": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_3": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_3": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_A": {
    "material": "cap_graphite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_A": {
+   "material": "ink_light",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_4": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_4": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_5": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_5": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_6": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_6": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_B": {
    "material": "cap_graphite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_B": {
+   "material": "ink_light",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_7": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_7": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_8": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_8": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_9": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_9": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_C": {
    "material": "cap_graphite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_C": {
+   "material": "ink_light",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_star": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_star": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_0": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_0": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "cap_hash": {
    "material": "cap_offwhite",
    "group": "caps",
    "process": "SLA resin"
   },
+  "ink_hash": {
+   "material": "ink_dark",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
+  },
   "cap_D": {
    "material": "cap_graphite",
    "group": "caps",
    "process": "SLA resin"
+  },
+  "ink_D": {
+   "material": "ink_light",
+   "group": "caps",
+   "process": "paint fill in the recessed legend"
   },
   "slide_sleeve": {
    "material": "slide_orange",

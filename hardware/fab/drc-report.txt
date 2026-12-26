@@ -1,55 +1,23 @@
 ** Drc report for /home/user/esp32-audio-deck/hardware/kicad/fr4-deck.kicad_pcb **
-** Created on 2026-12-26 11:05:15 **
+** Created on 2026-12-26 11:25:13 **
 
-** Found 72 DRC violations **
-[hole_near_hole]: Drilled holes too close together (board setup constraints min 0.4995 mm; actual 0.4829 mm)
-    Rule: board setup constraints; Severity: error
-    @(66.8710 mm, 162.1575 mm): Via [/GND] on F.Cu - B.Cu
-    @(66.7063 mm, 162.9228 mm): Via [/SD_MISO] on F.Cu - B.Cu
-[hole_near_hole]: Drilled holes too close together (board setup constraints min 0.4995 mm; actual 0.4691 mm)
-    Rule: board setup constraints; Severity: error
-    @(76.9750 mm, 66.2950 mm): Via [/GND] on F.Cu - B.Cu
-    @(76.9585 mm, 65.5261 mm): Via [/JACK_DET] on F.Cu - B.Cu
-[hole_near_hole]: Drilled holes too close together (board setup constraints min 0.4995 mm; actual 0.4759 mm)
-    Rule: board setup constraints; Severity: error
-    @(63.6753 mm, 69.0334 mm): Via [/I2C_SCL] on F.Cu - B.Cu
-    @(64.4511 mm, 69.0458 mm): Via [/SD_MISO] on F.Cu - B.Cu
-[hole_near_hole]: Drilled holes too close together (board setup constraints min 0.4995 mm; actual 0.4842 mm)
-    Rule: board setup constraints; Severity: error
-    @(85.7037 mm, 56.2955 mm): Via [/I2S_BCK] on F.Cu - B.Cu
-    @(85.8121 mm, 55.5188 mm): Via [/KEY_COL2] on F.Cu - B.Cu
-[hole_near_hole]: Drilled holes too close together (board setup constraints min 0.4995 mm; actual 0.4753 mm)
-    Rule: board setup constraints; Severity: error
-    @(75.7275 mm, 51.8125 mm): Via [/I2S_BCK_MCU] on F.Cu - B.Cu
-    @(74.9569 mm, 51.8973 mm): Via [/KEY_COL1] on F.Cu - B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3950 mm)
+** Found 16 DRC violations **
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; Severity: error
+    @(72.7500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
+    @(75.5000 mm, 124.5000 mm): Pad 3 [<no net>] of BZ1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; Severity: error
+    @(85.2500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
+    @(82.5000 mm, 124.5000 mm): Pad 2 [/BZ_N] of BZ1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1950 mm)
     Rule: board setup constraints edge; Severity: error
     @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(50.5450 mm, 152.3250 mm): Track [/GND] on F.Cu, length 1.4000 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3950 mm)
+    @(51.5950 mm, 165.8250 mm): Pad 11 [/GND] of J5 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1950 mm)
     Rule: board setup constraints edge; Severity: error
     @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(50.5450 mm, 152.3250 mm): Track [/GND] on B.Cu, length 1.2519 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2670 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(56.5000 mm, 50.0000 mm): Line on Edge.Cuts
-    @(66.4300 mm, 51.7481 mm): Track [/KEY_COL3] on B.Cu, length 1.9532 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2670 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(56.5000 mm, 50.0000 mm): Line on Edge.Cuts
-    @(89.2655 mm, 50.3670 mm): Track [/KEY_COL3] on B.Cu, length 10.1065 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2670 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(56.5000 mm, 50.0000 mm): Line on Edge.Cuts
-    @(67.8111 mm, 50.3670 mm): Track [/KEY_COL3] on B.Cu, length 21.4544 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(50.9950 mm, 165.8250 mm): Pad 11 [/GND] of J5 on B.Cu
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; Severity: error
-    @(50.0000 mm, 170.0000 mm): Line on Edge.Cuts
-    @(50.5450 mm, 152.3250 mm): Pad 11 [/GND] of J5 on B.Cu
+    @(51.1450 mm, 152.3250 mm): Pad 11 [/GND] of J5 on B.Cu
 [copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3200 mm)
     Rule: board setup constraints edge; Severity: error
     @(126.0000 mm, 50.0000 mm): Line on Edge.Cuts
@@ -60,238 +28,122 @@
     @(125.2800 mm, 160.6500 mm): Pad [<no net>] of SW17 on B.Cu
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(88.7500 mm, 109.5000 mm): Footprint SW7
-    @(72.7500 mm, 109.5000 mm): Footprint SW6
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(88.7500 mm, 93.5000 mm): Footprint SW3
-    @(72.7500 mm, 93.5000 mm): Footprint SW2
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(56.7500 mm, 93.5000 mm): Footprint SW1
-    @(72.7500 mm, 93.5000 mm): Footprint SW2
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(72.7500 mm, 109.5000 mm): Footprint SW6
-    @(56.7500 mm, 109.5000 mm): Footprint SW5
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(88.7500 mm, 125.5000 mm): Footprint SW11
-    @(72.7500 mm, 125.5000 mm): Footprint SW10
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(72.7500 mm, 141.5000 mm): Footprint SW14
-    @(56.7500 mm, 141.5000 mm): Footprint SW13
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(72.7500 mm, 141.5000 mm): Footprint SW14
-    @(88.7500 mm, 141.5000 mm): Footprint SW15
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(72.7500 mm, 125.5000 mm): Footprint SW10
-    @(56.7500 mm, 125.5000 mm): Footprint SW9
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(76.9900 mm, 52.2500 mm): Footprint R29
     @(65.7900 mm, 61.5000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
     @(65.2500 mm, 72.5000 mm): Footprint C4
-    @(65.7900 mm, 61.5000 mm): Footprint U1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+    @(76.9900 mm, 52.2500 mm): Footprint R29
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(65.7900 mm, 61.5000 mm): Footprint U1
     @(63.5000 mm, 72.5000 mm): Footprint C12
-    @(65.7900 mm, 61.5000 mm): Footprint U1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(75.8000 mm, 72.5000 mm): Footprint R16
     @(65.7900 mm, 61.5000 mm): Footprint U1
+    @(76.9700 mm, 55.5000 mm): Footprint R30
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(65.7900 mm, 61.5000 mm): Footprint U1
+    @(75.8000 mm, 72.5000 mm): Footprint R16
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
     @(65.7900 mm, 61.5000 mm): Footprint U1
     @(74.0500 mm, 72.5000 mm): Footprint R15
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
-    @(65.7900 mm, 61.5000 mm): Footprint U1
-    @(76.9700 mm, 55.5000 mm): Footprint R30
-[clearance]: Clearance violation (netclass 'Plane' clearance 0.1500 mm; actual 0.1334 mm)
-    Rule: netclass 'Plane'; Severity: error
-    @(74.0500 mm, 71.6750 mm): Track [/+3V3] on F.Cu, length 2.6750 mm
-    @(75.8000 mm, 70.7500 mm): Via [/GND] on F.Cu - B.Cu
-[clearance]: Clearance violation (netclass 'Plane' clearance 0.1500 mm; actual 0.1419 mm)
-    Rule: netclass 'Plane'; Severity: error
-    @(89.2300 mm, 58.2750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-    @(89.2300 mm, 56.7250 mm): Track [/GND] on F.Cu, length 2.6750 mm
-[clearance]: Clearance violation (netclass 'Plane' clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: netclass 'Plane'; Severity: error
-    @(88.3050 mm, 58.2750 mm): Via [/+3V3] on F.Cu - B.Cu
-    @(89.2300 mm, 56.7250 mm): Track [/GND] on F.Cu, length 2.6750 mm
-[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1419 mm)
-    Rule: board setup constraints hole; Severity: error
-    @(89.2300 mm, 56.7250 mm): Track [/GND] on F.Cu, length 2.6750 mm
-    @(88.3050 mm, 58.2750 mm): Via [/+3V3] on F.Cu - B.Cu
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(106.8625 mm, 153.5500 mm): Track [/+3V3] on F.Cu, length 1.1125 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(91.0200 mm, 59.1750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(77.5500 mm, 71.6750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(74.0500 mm, 71.6750 mm): Track [/+3V3] on F.Cu, length 2.6750 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(66.4500 mm, 75.2500 mm): Track [/+3V3] on F.Cu, length 1.1750 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(73.4500 mm, 74.9250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(71.6600 mm, 74.1750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(68.1450 mm, 162.2500 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(67.8200 mm, 157.0750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(58.8100 mm, 52.7500 mm): Track [/+3V3] on F.Cu, length 1.2000 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(107.6375 mm, 151.0500 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(65.6450 mm, 159.5250 mm): Track [/+3V3] on F.Cu, length 1.0500 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(90.9850 mm, 57.5000 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(70.6850 mm, 72.5000 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(69.4200 mm, 158.7750 mm): Track [/+3V3] on F.Cu, length 2.6750 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(89.2300 mm, 61.5250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(66.3200 mm, 167.9250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(82.5000 mm, 114.0750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(66.1750 mm, 79.5000 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(67.8200 mm, 155.2250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(109.2500 mm, 70.4750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(69.4200 mm, 160.5250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(81.9450 mm, 154.0250 mm): Track [/+3V3] on F.Cu, length 1.4250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(67.8150 mm, 77.7500 mm): Track [/+3V3] on F.Cu, length 1.1750 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(77.3100 mm, 162.9750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(97.9250 mm, 67.3250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(82.7200 mm, 151.7750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(71.1450 mm, 157.6000 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(63.5000 mm, 73.2750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(70.0000 mm, 74.4250 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[track_dangling]: Track has unconnected end
-    Local override; Severity: warning
-    @(89.2300 mm, 58.2750 mm): Track [/+3V3] on F.Cu, length 0.9250 mm
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(115.0000 mm, 167.3500 mm): Track [/GND] on F.Cu, length 2.2000 mm
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(61.3450 mm, 165.8250 mm): Track [/GND] on F.Cu, length 1.3000 mm
-[items_not_allowed]: Items not allowed (keepout area)
-    Rule: keepout area; Severity: error
-    @(62.5789 mm, 166.2343 mm): Via [/GND] on F.Cu - B.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(60.0000 mm, 166.5000 mm): Pad [<no net>] of FID1 on F.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(118.0000 mm, 64.0000 mm): Pad [<no net>] of FID3 on F.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(116.0000 mm, 166.0000 mm): Pad [<no net>] of FID2 on F.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(54.0000 mm, 149.0000 mm): Pad [<no net>] of FID4 on B.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(122.0000 mm, 149.0000 mm): Pad [<no net>] of FID5 on B.Cu
-[items_not_allowed]: Items not allowed (keepout area 'FID_CLEAR')
-    Rule: keepout area 'FID_CLEAR'; Severity: error
-    @(97.0000 mm, 53.5000 mm): Pad [<no net>] of FID6 on B.Cu
+    @(111.5000 mm, 58.0000 mm): Footprint J2
+    @(105.5000 mm, 59.0000 mm): Footprint U7
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Default'; Severity: error
+    @(72.7500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
+    @(75.5000 mm, 124.5000 mm): Pad 3 [<no net>] of BZ1 on B.Cu
+[clearance]: Clearance violation (netclass 'Rail' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Rail'; Severity: error
+    @(85.2500 mm, 125.5000 mm): PTH pad 1 [/KEY_10] of SW10
+    @(82.5000 mm, 124.5000 mm): Pad 2 [/BZ_N] of BZ1 on B.Cu
+[clearance]: Clearance violation (netclass 'Audio' clearance 0.2000 mm; actual 0.0250 mm)
+    Rule: netclass 'Audio'; Severity: error
+    @(107.8000 mm, 56.4000 mm): Pad R [/HP_R] of J2 on B.Cu
+    @(106.2500 mm, 57.5625 mm): Pad 16 [/HP_L] of U7 on B.Cu
 
-** Found 10 unconnected pads **
+** Found 19 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(100.2500 mm, 163.4375 mm): Track [/GND] on F.Cu, length 1.6375 mm
+    @(103.2166 mm, 54.0391 mm): Pad 1 [/+3V3_HP] of C35 on B.Cu
+    @(105.2500 mm, 57.5625 mm): Pad 14 [/+3V3_HP] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(105.2500 mm, 57.5625 mm): Pad 14 [/+3V3_HP] of U7 on B.Cu
+    @(112.6375 mm, 72.2750 mm): Track [/+3V3_HP] on B.Cu, length 1.7250 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(57.0000 mm, 50.5000 mm): Zone [/GND] on B.Cu
     @(100.2500 mm, 163.4375 mm): Pad 6 [/GND] of U2 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(105.7500 mm, 57.5625 mm): Track [/GND] on F.Cu, length 1.3875 mm
-    @(105.7500 mm, 57.5625 mm): Pad 15 [/GND] of U7 on B.Cu
+    @(106.2500 mm, 57.5625 mm): Pad 16 [/HP_L] of U7 on B.Cu
+    @(115.2000 mm, 63.8000 mm): Pad T [/HP_L] of J2 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(100.2500 mm, 160.5625 mm): Pad 15 [/ITERM] of U2 on B.Cu
-    @(101.0750 mm, 165.0625 mm): Pad 1 [/ITERM] of R6 on B.Cu
+    @(60.0800 mm, 70.2500 mm): Pad 36 [/I2S_DIN_MCU] of U1 on B.Cu
+    @(62.8300 mm, 76.5750 mm): Pad 1 [/I2S_DIN_MCU] of R31 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(102.2891 mm, 57.6666 mm): Pad 2 [/TPA_CPN] of C37 on B.Cu
-    @(104.0625 mm, 59.7500 mm): Pad 9 [/TPA_CPN] of U7 on B.Cu
+    @(100.7500 mm, 160.5625 mm): Pad 16 [/ISET] of U2 on B.Cu
+    @(102.5750 mm, 158.8125 mm): Pad 1 [/ISET] of R3 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(102.2891 mm, 59.2166 mm): Pad 1 [/TPA_CPP] of C37 on B.Cu
-    @(104.0625 mm, 58.7500 mm): Pad 11 [/TPA_CPP] of U7 on B.Cu
+    @(66.2450 mm, 160.6250 mm): Pad 5 [/SD_SCK] of J5 on B.Cu
+    @(66.8750 mm, 72.7500 mm): Pad 2 [/SD_SCK] of R28 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(105.9125 mm, 65.7500 mm): Pad 2 [/TPA_INRP] of C33 on B.Cu
+    @(103.2416 mm, 55.9174 mm): Pad 1 [/TPA_HPVDD] of C38 on B.Cu
+    @(104.0625 mm, 58.2500 mm): Pad 12 [/TPA_HPVDD] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(100.4375 mm, 57.7250 mm): Pad 2 [/TPA_INLP] of C31 on B.Cu
+    @(106.9375 mm, 58.7500 mm): Pad 2 [/TPA_INLP] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(103.4125 mm, 65.7500 mm): Pad 2 [/TPA_INRP] of C33 on B.Cu
     @(106.9375 mm, 59.2500 mm): Pad 3 [/TPA_INRP] of U7 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(68.2500 mm, 76.0750 mm): Pad 1 [/VBAT] of R11 on B.Cu
-    @(101.4375 mm, 162.1083 mm): Track [/VBAT] on B.Cu, length 0.3583 mm
+    @(87.7500 mm, 162.9050 mm): Pad A7 [/USB_DM] of J1 on B.Cu
+    @(88.7500 mm, 162.9050 mm): Pad B7 [/USB_DM] of J1 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(91.5500 mm, 156.5050 mm): Track [/VBUS] on B.Cu, length 4.5484 mm
+    @(88.7500 mm, 162.9050 mm): Pad B7 [/USB_DM] of J1 on B.Cu
+    @(86.8625 mm, 160.4500 mm): Track [/USB_DM] on B.Cu, length 2.2750 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.5950 mm, 158.9750 mm): Pad 6 [/USB_DM] of U8 on B.Cu
+    @(86.8625 mm, 160.4500 mm): Track [/USB_DM] on B.Cu, length 2.2750 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(87.2500 mm, 162.9050 mm): Pad B6 [/USB_DP] of J1 on B.Cu
+    @(88.2500 mm, 162.9050 mm): Pad A6 [/USB_DP] of J1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(86.8625 mm, 158.5500 mm): Track [/USB_DP] on B.Cu, length 2.2076 mm
+    @(87.2500 mm, 162.9050 mm): Pad B6 [/USB_DP] of J1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(68.2500 mm, 76.0750 mm): Pad 1 [/VBAT] of R11 on B.Cu
+    @(101.4375 mm, 161.7500 mm): Pad 2 [/VBAT] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(91.5500 mm, 156.5050 mm): Pad 2 [/VBUS] of F1 on B.Cu
     @(86.8625 mm, 159.5000 mm): Pad 5 [/VBUS] of U9 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(90.4500 mm, 162.9050 mm): Pad B9 [/VBUS_C] of J1 on B.Cu
+    @(90.4500 mm, 162.9050 mm): Pad A4 [/VBUS_C] of J1 on B.Cu
     @(91.5500 mm, 159.3050 mm): Pad 1 [/VBUS_C] of F1 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(85.5500 mm, 162.9050 mm): Pad B4 [/VBUS_C] of J1 on B.Cu
-    @(90.4500 mm, 162.9050 mm): Pad B9 [/VBUS_C] of J1 on B.Cu
+    @(85.5500 mm, 162.9050 mm): Pad A9 [/VBUS_C] of J1 on B.Cu
+    @(90.4500 mm, 162.9050 mm): Pad A4 [/VBUS_C] of J1 on B.Cu
 
 ** Found 0 Footprint errors **
 

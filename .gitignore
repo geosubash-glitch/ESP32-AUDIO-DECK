@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 casing/renders/work/
+casing/cad/__pycache__/
+*.blend1

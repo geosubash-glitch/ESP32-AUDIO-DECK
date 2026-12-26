@@ -1,6 +1,6 @@
 # Styling directions
 
-Owner: aesthetics-market. Owner's stated intent (BRIEF.md): "cassette-futurism" look; the label
+Owner's stated intent (BRIEF.md): "cassette-futurism" look; the label
 (`docs/00-brief/label.png`) is industrial, monospace, with ESD and WEEE marks and the line "WARNING: EXPOSED
 FR4 CHASSIS. DO NOT SHORT PINS." Positioning (`positioning.md`): open pocket music deck, board as the face.
 Directions and rules are `JUDGEMENT` unless cited. No other brand's assets are copied here; references are
@@ -12,7 +12,7 @@ described and linked.
 |---|---|---|---|
 | Cassette futurism | Retro-futurism that imagines the future through 1970s-80s hardware: chunky tech, monochrome screens, physical buttons, "celebrates the visible mechanism" ([CARI Institute](https://cari.institute/aesthetics/cassette-futurism), [TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/CassetteFuturism); informal sources, consistent with each other) | Monochrome OLED as the only screen, physical keys, visible mechanism, technical labelling | Fake greebles, beige plastic, sci-fi decoration |
 | Compact cassette itself | Clear or smoked shell that shows the reels; shell about 100.4 x 63.8 x 12 mm ([Wikipedia, Cassette tape](https://en.wikipedia.org/wiki/Cassette_tape), not re-verified this session) | Clear window over working parts; proportion 1:1.57 (our board 76 x 120 = 1:1.58, nearly the same) | Literal reels, tape graphics |
-| 1979 Sony Walkman TPS-L2 | First Walkman, on sale 1 July 1979, adapted from the Pressman recorder; held by MoMA and the V&A ([Smithsonian](https://si.edu/object/nmah_714276), [MoMA](https://www.moma.org/collection/works/185344), [V&A](https://collections.vam.ac.uk/item/O58358/stowaway-tps-l2-personal-stereo-sony)) | A personal music object for headphones, metal-and-plastic two-tone, one bright accent key (the orange "hotline" button, as seen in museum photos; not re-verified this session), printed function labels | Size, mechanism |
+| 1979 Sony Walkman TPS-L2 | First Walkman, on sale 1 July 1979, adapted from the Pressman recorder; held by MoMA and the V&A ([Smithsonian](https://si.edu/object/nmah_714276), [MoMA](https://www.moma.org/collection/works/185344), [V&A](https://collections.vam.ac.uk/item/O58358/stowaway-tps-l2-personal-stereo-sony)) | A personal music object for headphones, metal-and-plastic two-tone, one bright accent key (the orange "hotline" button that faded the music and switched on a talk-over microphone; checked 2026-12-26, [Network World](https://www.networkworld.com/article/784038)), printed function labels | Size, mechanism |
 | Braun / Dieter Rams | Ten principles incl. honest, unobtrusive, "as little design as possible"; T3 pocket radio 1958 ([Vitsoe](https://vitsoe.com/us/about/good-design), [Design Museum](https://designmuseum.org/designers/dieter-rams)) | Grid discipline, one accent colour, every graphic aligned to the key grid, quiet surfaces | Perforated grilles as decoration |
 | Teenage Engineering Pocket Operator | Bare PCB as the product, a cost decision that became identity ([desirability lab](https://desirabilitylab.com/backfill/backfill-2024-04-teenage-engineering-pocket-operator), [TE PO page](https://teenage.engineering/products/po)) | Board face with white silkscreen graphics, part labels as decoration | Fully naked board with no protection (we have a pocket use) |
 | Nothing (transparent) | Transparency as signature; internal parts and screws treated as graphic features; TE co-founder was creative lead at the start ([Dezeen](https://www.dezeen.com/2022/08/19/nothing-phone-1-design/), [Creative Bloq](https://www.creativebloq.com/design/product-design/why-nothing-designs-its-phones-like-logos), [GSMArena](https://www.gsmarena.com/nothing_announces_partnership_with_teenage_engineering-news-47921.php)). Design director Adam Bates: transparency "significantly increases the design workload" ([Dezeen 2024](https://www.dezeen.com/2024/02/20/nothing-tech-smartphone-design-adam-bates-interview/)) | Clear cover over a composed interior; screws shown | Glyph lights, dot-matrix pastiche |
@@ -114,9 +114,11 @@ requirement and pocket use at the same time. C is the later "premium edition" pa
 ### Colour
 - PCB: black solder mask, white silk. Ring pads: gold (ENIG) if the fab offers it, else silver (HASL).
 - Plate: clear, untinted.
-- Tray: warm mid grey (towards the portfolio's warm charcoal #1d1c1a family, lighter so it reads separate from
-  the black board).
-- Keys: off-white (portfolio off-white #f2f0ea family) and graphite.
+- Tray: warm grey near RAL 7044 silk grey, light enough that the side view reads as three separate layers
+  against the black board; final pick from a physical swatch.
+- Keys: off-white near RAL 9002 grey white (a matte grey-white shows finger marks less than pure white and
+  matches the paper of the owner's label) and graphite near RAL 7024 for A-D. No portfolio colours (owner
+  decision).
 - One accent: signal orange on the power slide knob only (nods to the v1 orange toggle in the turntable photos
   and the Walkman's orange key). Charge LED colour per pcb-electrical.
 

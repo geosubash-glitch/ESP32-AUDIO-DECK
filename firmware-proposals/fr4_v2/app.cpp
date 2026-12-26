@@ -26,6 +26,8 @@ static uint32_t lastActivity = 0, lastFrame = 0;
 static uint32_t toastUntil = 0, hudUntil = 0, hintUntil = 0, bootUntil = 0, pickerUntil = 0;
 static uint32_t volConfirmUntil = 0, lastBattWarn = 0, lastSdRetry = 0, lastHistPush = 0;
 static bool highVolOk = false;      // re-asked after every power-off (HF-33)
+static uint32_t connectCapUntil = 0; // phone volume right after connect is held to the boot cap (HF-31)
+static bool batt15Shown = false;     // one early notice at about 15 % (HF-44)
 static bool consumed[16] = {false}; // key press already used (wake, lock, long-press)
 static Screen playerView = Screen::NowPlaying;
 static Source prevSource = Source::Bluetooth;
@@ -55,7 +57,11 @@ static void wake() {
   if (scr != ScreenPower::On) { scr = ScreenPower::On; applyBrightness(); }
 }
 
+static void closeToPlayer();
+
 static void screenOffNow() {
+  // a list left open would swallow A, B and 5 in the pocket (HF-25), so go back to the player
+  if (m.screen == Screen::Menu || m.screen == Screen::Settings || m.screen == Screen::SourcePicker) closeToPlayer();
   scr = ScreenPower::Off;
   oled.power(false);
 }
@@ -77,7 +83,13 @@ static void volumeKey(int dir, bool repeat) {
   if (dir > 0) {
     if (s > gSet.volMax) { showHud(); return; }
     if (vol >= VOL_WARN_ABOVE && !highVolOk) {
-      if (repeat) { showHud(); return; }               // a held key never passes the warning
+      if (repeat) {                                    // a held key never passes the warning,
+        char t[22];                                    // but says why it stopped
+        snprintf(t, sizeof t, "to go above %d", VOL_WARN_ABOVE);
+        if (now >= volConfirmUntil) toast("Loud. Press A again", t);
+        showHud();
+        return;
+      }
       if (now < volConfirmUntil) {
         highVolOk = true;
         toastUntil = 0;
@@ -237,7 +249,7 @@ static void menuActivate() {
         char b[22];
         if (pw.mv > 0) snprintf(b, sizeof b, "Battery %d.%02d V", pw.mv / 1000, (pw.mv % 1000) / 10);
         else snprintf(b, sizeof b, "BT: %s", BT_DEVICE_NAME);
-        toast("Firmware " FW_VERSION, b);
+        toast("FW " FW_VERSION, b);
         break;
       }
     }
@@ -371,6 +383,8 @@ static void onKey(const KeyEvent& e) {
       wake();
       // HF-25: A, B and 5 act and wake; every other key only wakes
       bool passes = !m.locked && isPlayerScreen() && (e.key == 'A' || e.key == 'B' || e.key == '5');
+      // locked: let '*' through so one 1 s hold both wakes and unlocks
+      if (m.locked && e.key == '*') passes = true;
       if (!passes) {
         consumed[i] = true;
         if (m.locked) toast("Keys locked", "Hold * to unlock");
@@ -426,6 +440,7 @@ static void onAudio(const AudioEvent& e) {
   switch (e.type) {
     case AudioEvType::BtLinkChanged:
       if ((BtLink)e.a == BtLink::Connected) {
+        connectCapUntil = millis() + 3000;                 // phones send their own level on connect
         if (m.source == Source::Bluetooth) {
           if (vol > VOL_BOOT_CAP) vol = VOL_BOOT_CAP;        // HF-31
           applyVolume();
@@ -441,6 +456,7 @@ static void onAudio(const AudioEvent& e) {
       uint8_t s = stepFromAvrc(e.a);
       bool clamped = false;
       if (s > gSet.volMax) { s = gSet.volMax; clamped = true; }
+      if (millis() < connectCapUntil && s > VOL_BOOT_CAP) { s = VOL_BOOT_CAP; clamped = true; }
       if (s > VOL_WARN_ABOVE && !highVolOk) { s = VOL_WARN_ABOVE; clamped = true; toast("Loud volume", "Press A on the deck"); }
       vol = s;
       applyVolume();
@@ -458,15 +474,15 @@ static void onAudio(const AudioEvent& e) {
       SdStatus st = (SdStatus)e.a;
       if (st == SdStatus::Ready) { if (sdSilentRetry) toast("SD card found"); else toastUntil = 0; }
       else if (!sdSilentRetry) {
-        if (st == SdStatus::NoCard) toast("No SD card", "Insert card, press D");
-        else toast("No WAV files", "Copy 16-bit WAV files");
+        if (st == SdStatus::NoCard) toast("No SD card", "Insert a card");     // found by the 3 s retry
+        else toast("No WAV files", "Add WAVs, press 5");
         buzzerPlay(Beep::Refuse);
       }
       sdSilentRetry = false;
       break;
     }
     case AudioEvType::SdError:
-      toast(e.a == 1 ? "SD card removed" : "No playable WAV", e.a == 1 ? "Insert card, press D" : "16-bit PCM WAV only");
+      toast(e.a == 1 ? "SD card removed" : "No playable WAV", e.a == 1 ? "Insert a card" : "16-bit PCM WAV only");
       buzzerPlay(Beep::Refuse);
       break;
     case AudioEvType::SdEnded:
@@ -624,6 +640,11 @@ void appLoop() {
       buzzerPlay(Beep::Warn);
     }
     if (!pw.low) lastBattWarn = 0;
+    if (pw.usb) batt15Shown = false;
+    else if (!batt15Shown && pw.pct >= 0 && pw.pct <= 15 && !pw.low) {   // early notice, no beep
+      batt15Shown = true;
+      toast("Battery 15%", "Charge soon");
+    }
   }
   bool jackIn;
   if (jackChanged(jackIn) && !jackIn) {                          // HF-53

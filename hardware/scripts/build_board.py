@@ -34,7 +34,7 @@ def setup_board():
     ds.m_TrackMinWidth = mm(0.15)
     ds.m_MinClearance = mm(0.15)
     ds.m_ViasMinSize = mm(0.6)
-    ds.m_MinThroughDrill = mm(0.3)
+    ds.m_MinThroughDrill = mm(0.2)  # JLC multilayer min drill 0.2 mm (QFN thermal vias in the footprints)
     ds.m_ViasMinAnnularWidth = mm(0.15)
     ds.m_CopperEdgeClearance = mm(0.5)
     ds.m_HoleClearance = mm(0.25)
@@ -80,6 +80,11 @@ def add_holes(b, gnd):
         fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
         for pad in fp.Pads():
             pad.SetNet(gnd)
+        # drop the courtyard: the screw head clearance to the switch pins was checked by hand
+        # (head 5.5 mm, nearest switch pad edge >= 2.3 mm away), see layout-report.md
+        for g in list(fp.GraphicalItems()):
+            if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+                fp.Remove(g)
         b.Add(fp)
 
 
@@ -175,6 +180,10 @@ def main():
     allcu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
     for poly, nm in place_table.antenna_keepouts():
         rule_area(b, poly, allcu, nm)
+    import math
+    for side, (fx, fy) in place_table.FIDUCIALS:  # 3 mm clear copper ring around each fiducial (JLC guidance)
+        poly = [(fx + 1.6 * math.cos(a * math.pi / 8), fy + 1.6 * math.sin(a * math.pi / 8)) for a in range(16)]
+        rule_area(b, poly, [pcbnew.F_Cu if side == "F" else pcbnew.B_Cu], "FID_CLEAR")
 
     add_zone(b, gnd, pcbnew.In1_Cu, board_poly(0.5), 0, "GND_L2", thermal=False)
     # F.Cu / B.Cu GND pours are added after routing (route.py -> place_table.postroute) so the

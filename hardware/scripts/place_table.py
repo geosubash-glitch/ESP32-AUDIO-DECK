@@ -55,7 +55,7 @@ def write_project(pcb_path, nets):
                          "netclass_assignments": None, "netclass_patterns": pats}
     ds = d.setdefault("board", {}).setdefault("design_settings", {})
     ds.setdefault("rules", {}).update({
-        "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.6, "min_through_hole_diameter": 0.3,
+        "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.6, "min_through_hole_diameter": 0.2,
         "min_via_annular_width": 0.15, "min_copper_edge_clearance": 0.5, "min_hole_clearance": 0.25,
         "min_hole_to_hole": 0.5, "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.12,
         "min_microvia_diameter": 0.2, "min_microvia_drill": 0.1, "solder_mask_to_copper_clearance": 0.0,
@@ -407,7 +407,7 @@ def add_front_silk(b):
 
 # ---------------------------------------------------------------- routing helpers
 FIDUCIALS = [("F", (10.0, 116.5)), ("F", (66.0, 116.0)), ("F", (68.0, 14.0)),
-             ("B", (4.0, 99.0)), ("B", (72.0, 99.0)), ("B", (40.0, 3.0))]
+             ("B", (4.0, 99.0)), ("B", (72.0, 99.0)), ("B", (47.0, 3.5))]
 
 
 def antenna_keepouts():
@@ -422,23 +422,92 @@ def power_zones():
 
 
 def preroute(b):
-    """ESP32 ground pad: 9 vias inside pad 39 to the L2 plane (heat + RF ground)."""
-    u1 = [f for f in b.GetFootprints() if f.GetReference() == "U1"][0]
-    gnd = b.GetNetsByName()["/GND"]
-    seen = set()
-    for p in u1.Pads():
-        if p.GetNumber() == "39":
-            x, y = xy(p.GetPosition())
-            k = (round(x, 1), round(y, 1))
-            if k in seen:
+    """Fan-out: every SMD pad on a plane net (/GND -> L2, /+3V3 -> L3) gets a short stub and a
+    tented via next to it. Freerouting does not connect pads to planes, so this is done here."""
+    pads = [p for f in b.GetFootprints() for p in f.Pads()]
+    rects = []
+    for p in pads:
+        bb = p.GetBoundingBox()
+        rects.append((p, pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())))
+    holes = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), pcbnew.ToMM(p.GetDrillSize().x) / 2)
+             for p in pads if p.GetDrillSize().x > 0]
+    holes += [(OX + x, OY + y, MOUNT_PAD / 2) for x, y in MOUNT_HOLES]
+    vias = []
+    keep = [(OX + a, OY + bb, OX + c, OY + d) for a, bb, c, d in KEEP_FREE]
+    keep += [(OX + fx - 1.7, OY + fy - 1.7, OX + fx + 1.7, OY + fy + 1.7) for _, (fx, fy) in FIDUCIALS]
+    R, VCLR, TW = 0.3, 0.2, 0.3
+
+    def dist_rect(x, y, r):
+        _, x0, y0, x1, y1 = r
+        dx = max(x0 - x, 0, x - x1); dy = max(y0 - y, 0, y - y1)
+        return math.hypot(dx, dy)
+
+    def ok(px, py, vx, vy, pad, netname):
+        bx, by = vx - OX, vy - OY
+        if bx < 1.0 or by < 1.0 or bx > BOARD_W - 1.0 or by > BOARD_H - 1.0:
+            return False
+        if bx < NOTCH_W + 1.0 and by < NOTCH_H + 1.0:
+            return False
+        for k in keep:
+            if k[0] - R <= vx <= k[2] + R and k[1] - R <= vy <= k[3] + R:
+                return False
+        for (hx, hy, hr) in holes:
+            if math.hypot(vx - hx, vy - hy) < hr + R + 0.3:
+                return False
+        for (ux, uy) in vias:
+            if math.hypot(vx - ux, vy - uy) < 2 * R + VCLR + 0.05:
+                return False
+        n = 12
+        for r in rects:
+            q = r[0]
+            if q is pad:
                 continue
-            seen.add(k)
-            v = pcbnew.PCB_VIA(b)
-            v.SetPosition(p.GetPosition()); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
-            v.SetNet(gnd); v.SetLocked(True)
-            b.Add(v)
-            if len(seen) >= 9:
-                break
+            same = q.GetNetname() == netname
+            if dist_rect(vx, vy, r) < R + (0.1 if same else VCLR + 0.05):
+                return False
+            if not same and q.IsOnLayer(pad.GetLayer()):
+                for i in range(1, n + 1):
+                    sx = px + (vx - px) * i / n; sy = py + (vy - py) * i / n
+                    if dist_rect(sx, sy, r) < TW / 2 + VCLR + 0.05:
+                        return False
+        return True
+
+    nets = b.GetNetsByName()
+    added = 0
+    for f in b.GetFootprints():
+        fc = f.GetPosition()
+        for p in f.Pads():
+            nn = p.GetNetname()
+            if nn not in PLANE_NETS or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            # pads that already have plated holes of the same number (QFN thermal vias, module EPAD)
+            if any(q.GetNumber() == p.GetNumber() and q.GetDrillSize().x > 0 for q in f.Pads()):
+                continue
+            px, py = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+            bb = p.GetBoundingBox()
+            half = max(pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())) / 2
+            ax, ay = px - pcbnew.ToMM(fc.x), py - pcbnew.ToMM(fc.y)
+            a0 = math.atan2(ay, ax) if (ax or ay) else 0.0
+            done = False
+            for d in [half + 0.45 + 0.25 * k for k in range(20)]:
+                for da in (0, 45, -45, 90, -90, 135, -135, 180):
+                    a = a0 + math.radians(da)
+                    vx, vy = px + d * math.cos(a), py + d * math.sin(a)
+                    if ok(px, py, vx, vy, p, nn):
+                        t = pcbnew.PCB_TRACK(b)
+                        t.SetStart(p.GetPosition()); t.SetEnd(pcbnew.VECTOR2I(mm(vx), mm(vy)))
+                        t.SetWidth(mm(TW)); t.SetLayer(p.GetLayer() if p.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu) else pcbnew.B_Cu)
+                        t.SetNet(nets[nn]); t.SetLocked(True); b.Add(t)
+                        v = pcbnew.PCB_VIA(b)
+                        v.SetPosition(pcbnew.VECTOR2I(mm(vx), mm(vy))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
+                        v.SetNet(nets[nn]); v.SetLocked(True); b.Add(v)
+                        vias.append((vx, vy)); added += 1; done = True
+                        break
+                if done:
+                    break
+            if not done:
+                print("WARN no fan-out via for", f.GetReference(), p.GetNumber(), nn)
+    print("fan-out vias:", added)
 
 
 def patch_dsn(path):

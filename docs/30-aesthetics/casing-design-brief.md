@@ -1,9 +1,10 @@
 # Casing design brief, FR4 Deck v2
 
-From aesthetics-market to the casing designer. Read with: `docs/20-interaction/hf-requirements.md` (HF-xx),
+Brief for the casing design. Read with: `docs/20-interaction/hf-requirements.md` (HF-xx),
 `docs/10-pcb/placement.md` and `mechanical-interface.md` (board coordinates, origin top-left, front view),
 `styling-directions.md` (direction B and its rules), `cmf.md`, `moodboard.png` (our own drawing).
-Board coordinates always win over this brief; if they change, follow the board and tell aesthetics-market.
+Board coordinates always win over this brief; if they change, follow the board and post the change on coordination/BOARD.md.
+Final decisions: `FINAL-PLAN.md` in this folder (it wins over this brief where they differ).
 
 ## 1. What you are designing
 
@@ -29,11 +30,11 @@ pocket, and open with one screwdriver.
 | M11 | Dot on key 5 (0.5-0.8 mm high, ~1.5 mm dia); A-D caps different by touch (suggest 0.5 mm lower, flat top) | HF-12 |
 | M12 | Legends on caps (1-9, *, 0, #, A-D), high contrast; function labels are silkscreen on the board, read through the plate | HF-13 |
 | M13 | OLED: aperture in the plate over the glass, glass <= 1 mm below plate surface, no tint | HF-15 |
-| M14 | No metal over the antenna corner (top-left notch, 6.5 x 20 mm, plus Espressif clearance drawn in placement.png). Plate and tray are plastic there; no metal screw within 15 mm of the antenna | layout-rules.md s4 |
+| M14 | No metal over the antenna corner (top-left notch, 6.5 x 21.5 mm per hardware/scripts/placement_spec.py, plus Espressif clearance drawn in placement.png). Plate and tray are plastic there; no metal screw within 15 mm of the antenna | layout-rules.md s4 |
 | M15 | Mount on the board's 6 x M3 holes: (3.5, 38), (72.5, 3.5), (3.5, 70), (72.5, 70), (22, 116.5), (72.5, 116.5) | placement.md |
 | M16 | microSD card enters from the LEFT edge at the bottom (zone x 0-18, y 101-120): slot opening with a finger notch | placement.md |
-| M17 | Key-switch actuator and height from pcb-electrical's chosen part (datasheet), not assumed | HF-10 |
-| M18 | Battery: size and position from pcb-electrical (J4); tray must hold it without pressure on the board; no metal in contact with the cell | - |
+| M17 | Key switch is a 12 x 12 x 7.3 mm THT tact (bom.csv SW1-16, LCSC C318938, unverified). Model the cap socket from that part's datasheet. 7.3 mm is height above the board; check the stack against M2 and M10 (see FINAL-PLAN.md open points: a shorter actuator may be needed) | HF-10, bom.csv |
+| M18 | Battery: 1S Li-Po with its own protection PCB, JST-PH 2 mm to J4 (bom.csv). Size is a casing choice (electrical-design.md assumes 1000-2000 mAh); working size 103450 class, about 10 x 34 x 50 mm, behind the key area. Tray holds it without pressure on the board; no metal in contact with the cell | electrical-design.md |
 
 ## 3. Styling rules (direction B)
 
@@ -91,4 +92,4 @@ type or styling on the device. Cap height 4.5-5 mm. Board text is IBM Plex Mono 
 - Switch part and actuator height (pcb-electrical) drive the stack; final thickness depends on it and on the
   battery.
 - Exact OLED module outline and glass size (vendor), for the aperture.
-- Owner to confirm: direction B, key legend typeface, tray colour.
+- Owner decided (2026-12-26): direction B approved; legends IBM Plex Mono; tray warm grey.

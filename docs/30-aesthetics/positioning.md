@@ -1,6 +1,6 @@
 # Positioning
 
-Owner: aesthetics-market. Based on `market-research.md`. Everything in this file is `JUDGEMENT` unless a source
+Based on `market-research.md`. Everything in this file is `JUDGEMENT` unless a source
 is given; the facts it leans on are cited in market-research.md.
 
 ## The job
@@ -38,15 +38,17 @@ its circuit board as its face, firmware you can change, and a synth mode as the 
 Why:
 1. It is the only position where "exposed FR4 chassis" (the owner's own label line) is a feature, not a risk.
 2. It uses what is unique (16 keys, eyes-free, synth, open docs) and avoids what loses (audio specs).
-3. It matches the market gap between the $29.90 Cardputer and the $99 Pocket Operator (₹3,000-8,000 in India),
-   where locally made avoids the 1.4-1.7x import premium TE products carry.
+3. It avoids the 1.4-1.7x import premium TE products carry in India. (The first draft claimed an open gap at
+   ₹3,000-8,000; the cost check in FINAL-PLAN.md does not support that price, see below.)
 4. It suits a student-designer project: honesty about how it is made is the story, and the documentation this
    team is writing is part of the product.
 
 Borrow from C only where it is cheap: the owner's label graphic, a serial number, considered packaging.
 
-Price band if it were ever sold (ASSUMPTION, no BOM cost yet): assembled ₹4,000-7,000. Needs pcb-electrical's
-BOM and the casing cost to check. This is a guide for design decisions, not a business plan.
+Price band if it were ever sold: first draft said ₹4,000-7,000 before any cost was known. Checked against
+the BOM and case cost (FINAL-PLAN.md section 5), a 100-unit run costs about ₹3,700 a unit before GST,
+warranty and margin, so the band is revised to ₹7,500-9,000 incl. GST for an assembled unit. This is a
+guide for design decisions, not a business plan.
 
 ## What this means for design (handed to styling and casing)
 

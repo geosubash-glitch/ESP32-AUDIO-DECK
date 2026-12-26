@@ -15,3 +15,6 @@
 - JLC live quote: is ENIG offered with black mask on 4-layer 1.6 mm.
 - Owner decisions (2026-12-26): direction B approved; legends in IBM Plex Mono, no portfolio styling; tray warm grey (team pick, owner left it to us).
 - Not checked: BT receiver/DAC prices (FiiO BTR, Qudelix), Flipper official price, injection tooling cost, tinted MJF availability.
+
+## Verified (2026-12-26)
+- VERIFICATION.md and FINAL-PLAN.md written. Pass with corrections: price band revised to ₹7,500-9,000, notch 21.5 mm, portfolio colours replaced by RAL picks, agent credits removed. Open: thickness stack vs HF-02.

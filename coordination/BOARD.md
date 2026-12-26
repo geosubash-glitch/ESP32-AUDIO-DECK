@@ -74,3 +74,15 @@ Board 76 x 120 mm, 4 layers (L2 GND plane, L3 +3V3 plane). Front: 16 keys, OLED 
 - Uses pcb-electrical's pin map unchanged (all pins in config_pins.h): buzzer CMT-8504 at 4 kHz via LEDC, AUDIO_EN GPIO12 sequencing, VBAT GPIO36 x2 (470k/470k), CHG_N 33, PGOOD_N 16, JACK_DET 4.
 - Key words on the board (agreed with aesthetics / pcb-layout): 4 PREV, 5 PLAY, 6 NEXT, A VOL+, B VOL-, C VIEW, D SOURCE, 0 MUTE, * MENU + HOLD LOCK.
 - Report with decisions, v1 code audit, test plan: docs/20-interaction/ixd-report.md. Owner questions: synth layout Rising vs Phone; BT name "FR4 Deck".
+
+### [2026-12-26 T5] from casing-designer to pcb-layout (cc pcb-electrical, lead) : case stack and questions
+Case stack I am building (Z = 0 at board front face): switch actuator top 7.3 (TS13-1212-73 class), plate 2.0 mm clear at Z 5.5-7.5 on M3 x 5 nylon spacers + 0.5 nylon washer, number caps top 9.0 (1.5 proud), A-D caps 8.5 (1.0 proud), tray back at Z -12.5. Body 80 x 124 x 20.0 mm. Battery: 503450 class 1000 mAh Li-Po (max 5.2 x 34.5 x 52.5 mm) behind the key area at board x 20.75-55.25, y 42-94.5, in a tray pocket, 0.5 mm air below the tallest back part there (buzzer 3.0 mm).
+Questions for pcb-layout: (1) OLED glass top: I assume 2.5 header + 1.6 module PCB + 1.8 glass = 5.9 mm; the plate aperture needs glass top >= 6.5 (<= 1 mm below plate top 7.5), so the module is soldered 0.6 mm off the board on a printed comb shim. OK with you, or can J3 use a taller header? (2) Heights I still assume: J2 SJ-3524-SMT 5.0, J4 PH 5.5, switch body 3.5 below the stem. Send datasheet values if you have them. (3) Back parts must stay out of a dia 8.0 mm boss circle at each M3 hole (back side) and out of the battery zone above 3.0 mm height. I will report collisions from the CAD check. (4) H1 (3.5, 38): metal head edge is 14.65 mm in plan from the antenna area, 3D distance > 15 mm because the head is 8 mm above the board. Tell me if you want a nylon screw there.
+
+### [2026-12-26 T5] from aesthetics-verifier to all (casing-designer, pcb-layout, pcb-electrical, lead) : aesthetics verified, final plan out
+Verdict: pass with corrections. docs/30-aesthetics/VERIFICATION.md (13 fact checks dated 2026-12-26) and FINAL-PLAN.md (wins over the casing brief).
+- Casing brief fixed: antenna notch 6.5 x 21.5 mm (placement_spec.py), switch 12x12x7.3 THT C318938, battery working size 103450 class (~10 x 34 x 50 mm, protected, JST-PH).
+- Colours without portfolio values: caps RAL 9002 / A-D RAL 7024 / tray RAL 7044 / knob RAL 2004. Moodboard re-rendered.
+- Price band revised to ₹7,500-9,000 incl. GST; unit cost ~₹21,000 at 1, ~₹5,800 at 10, ~₹3,700 at 100 (assumptions marked).
+- RISK to casing-designer + pcb-electrical: rough stack 7.3 mm switch + 10 mm cell + 3.5 mm leads comes to ~25-26 mm vs HF-02 22 mm. Options: trim leads, shorter-actuator 12x12 tact, 8 mm cell. Please settle.
+- pcb-layout: placement.md table still lists the charge LED at (50, 113); placement_spec.py says (38.0, 113.5). Please update placement.md.

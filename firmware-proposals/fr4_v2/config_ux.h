@@ -49,7 +49,7 @@
 // ---- Synth (HF-48..51) ----
 #define SYNTH_SAMPLE_RATE       44100
 #define SYNTH_BLOCK_FRAMES      64     // 1.45 ms per render block
-#define SYNTH_DMA_COUNT         4      // 4 x 64 frames = 5.8 ms DMA queue (HF-49/50)
+#define SYNTH_DMA_COUNT         3      // 3 x 64 frames = 4.35 ms DMA queue (HF-49/50). Was 4: the queue stays full while the writer blocks, so it adds its whole length. Check for clicks (test T9)
 #define SYNTH_DMA_FRAMES        64
 #define SYNTH_ATTACK_MS         3
 #define SYNTH_RELEASE_MS        60

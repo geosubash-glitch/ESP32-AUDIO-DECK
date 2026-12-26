@@ -21,6 +21,8 @@ static QueueHandle_t sEvents;
 static volatile int32_t sGain = 0;          // Q16, applied now
 static volatile int32_t sGainTarget = 0;    // Q16
 static volatile int32_t sGainStep = 1;      // Q16 per frame
+static volatile int32_t sVolGain = 0;       // Q16, the user's volume; fades and pauses never change it
+static volatile bool sFadeToPause = false;  // SD: fading out, then pause
 static int32_t sStepGain[VOL_STEPS + 1];    // Q16 per volume step
 static volatile uint16_t sPeakL = 0, sPeakR = 0;
 static uint32_t sRate = 44100;
@@ -130,13 +132,13 @@ void audioTakePeaks(uint8_t& l, uint8_t& r) {
 
 void audioSetVolume(uint8_t step, bool muted) {
   if (step > VOL_STEPS) step = VOL_STEPS;
-  setRamp(muted ? 0 : sStepGain[step], 60);
+  sVolGain = muted ? 0 : sStepGain[step];
+  if (!sFadeToPause) setRamp(sVolGain, 60);   // a volume press must not cancel a pause fade
 }
 
 void audioRampFromMute() {
-  int32_t t = sGainTarget;
   sGain = 0;
-  setRamp(t, VOL_RAMP_MS);
+  setRamp(sVolGain, VOL_RAMP_MS);
 }
 
 void audioMuteHard() { sGain = 0; sGainTarget = 0; audioEnable(false); }
@@ -214,7 +216,6 @@ static volatile uint32_t sDataPos = 0, sDataLen = 0, sByteRate = 1;
 static uint32_t sDataStart = 0;
 static uint16_t sBlockAlign = 4;
 static volatile PlayState sSdPlay = PlayState::Stopped;
-static bool sFadeToPause = false;
 static portMUX_TYPE sSdMux = portMUX_INITIALIZER_UNLOCKED;
 static char sSdTitle[64] = "";
 
@@ -334,8 +335,8 @@ static void sdHandle(const SdMsg& m) {
     case SdCmd::PlayPause:
       if (!ready) return;
       if (sSdPlay == PlayState::Playing) startFadeToPause();
-      else if (sIndex >= 0 && sFile) { sSdPlay = PlayState::Playing; audioRampFromMute(); postEvent(AudioEvType::SdTrackChanged); }
-      else if (startTrack(0, true)) audioRampFromMute();
+      else if (sIndex >= 0 && sFile) { sFadeToPause = false; sSdPlay = PlayState::Playing; audioRampFromMute(); postEvent(AudioEvType::SdTrackChanged); }
+      else if (startTrack(0, true)) { sFadeToPause = false; audioRampFromMute(); }
       break;
     case SdCmd::Pause:
       if (sSdPlay == PlayState::Playing) startFadeToPause();
@@ -464,13 +465,13 @@ Source audioSource() { return sActive; }
 
 void audioSelect(Source s) {
   if (s == sActive) return;
-  int32_t keep = sGainTarget;
   // fade out what is playing (gain only moves while data flows, so the wait is capped)
   setRamp(0, VOL_FAST_FADE_MS);
   uint32_t t0 = millis();
   while (sGain != 0 && millis() - t0 < VOL_FAST_FADE_MS + 40) delay(5);
   if (sActive == Source::Bluetooth) btPause();
   if (sActive == Source::SdCard && sSdPlay == PlayState::Playing) sSdPlay = PlayState::Paused;
+  sFadeToPause = false;
   if (sActive == Source::Synth) synthAllOff();
 
   sSwitching = true;
@@ -485,10 +486,7 @@ void audioSelect(Source s) {
   xSemaphoreGive(sI2SLock);
   delay(10);
   audioEnable(true);
-  sGain = 0;
-  sGainTarget = keep;                         // ramps from 0 when audio flows (audioRampFromMute)
-  sGainStep = 1;
   sSwitching = false;
-  audioRampFromMute();
+  audioRampFromMute();                        // 0 -> the user's volume (sVolGain)
   if (s == Source::Synth) synthReset();
 }

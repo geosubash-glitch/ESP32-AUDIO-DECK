@@ -1,9 +1,9 @@
 # Market research: where the FR4 Deck sits
 
-Owner: aesthetics-market. Price checks: 2026-12-26, through web-search extracts of retailer and press pages
+Price checks: 2026-12-26, through web-search extracts of retailer and press pages
 (direct page reads were not possible for most shops). Each price carries its source; undated or expired
 listings are marked. Prices move; re-check before quoting them anywhere public.
-`JUDGEMENT:` marks my reading, not a sourced fact.
+`JUDGEMENT:` marks a reading, not a sourced fact. Second check of ten-plus items on 2026-12-26: see VERIFICATION.md.
 
 ## 1. What the FR4 Deck is, in market terms
 
@@ -24,10 +24,10 @@ That puts it on the edge of four groups at once:
 
 | Product | Price found | Source | What it is |
 |---|---|---|---|
-| Snowsky Echo Mini (FiiO sub-brand) | US $49.99; India ₹5,999 (Headphone Zone); AU $109.95 | [Headfonics review](https://headfonics.com/fiio-snowsky-echo-mini-review/), [Headphone Zone](https://www.headphonezone.in/products/snowsky-echo-mini), [JB Hi-Fi](https://www.jbhifi.com.au/products/fiio-snowsky-echo-mini-portable-music-player-black) | Tiny file player styled like a cassette; reviewers call the controls clunky and the UI dated ([Domus, 2025](https://www.domusweb.it/en/news/2025/05/05/new-snowsky-retro-mini-fiio.html)) |
+| Snowsky Echo Mini (FiiO sub-brand) | US $49.99; India ₹5,999 (Headphone Zone; standalone price not re-confirmed on 2026-12-26, only bundles from ₹7,299 seen); AU $109.95 | [Headfonics review](https://headfonics.com/fiio-snowsky-echo-mini-review/), [Headphone Zone](https://www.headphonezone.in/products/snowsky-echo-mini), [JB Hi-Fi](https://www.jbhifi.com.au/products/fiio-snowsky-echo-mini-portable-music-player-black) | Tiny file player styled like a cassette; reviewers call the controls clunky and the UI dated ([Domus, 2025](https://www.domusweb.it/en/news/2025/05/05/new-snowsky-retro-mini-fiio.html)) |
 | Snowsky Echo Nano | ₹4,999 | [Headphone Zone](https://www.headphonezone.in/products/snowsky-echo-nano-unboxed) | Smaller sibling |
-| Snowsky DISC | ₹8,999 India launch, BT with LDAC | [FoneArena](https://www.fonearena.com/blog/?p=485034) | CD-player styled DAP |
-| HiBy R1 | US $85 list, $59 sale on HiBy store; India ₹7,999 (MRP ₹10,999, sold out) | [HiBy store](https://store.hiby.com/en-cn/products/hiby-r1), [The Audio Store](https://www.theaudiostore.in/products/hiby-r1-hires-portable-music-player) | Touchscreen Linux DAP, CS43131 DAC |
+| Snowsky DISC | ₹8,999 India launch (June 2026), BT with LDAC, Wi-Fi | [FoneArena](https://www.fonearena.com/blog/?p=485034) | CD-player styled DAP |
+| HiBy R1 | US $85 list, $59 sale on HiBy store; India from ₹9,499 (MRP ₹10,999) at The Audio Store; ₹7,999 was a sold-out unboxed unit at Headphone Zone | [HiBy store](https://store.hiby.com/en-cn/products/hiby-r1), [The Audio Store](https://www.theaudiostore.in/products/hiby-r1-hires-portable-music-player), [Headphone Zone](https://www.headphonezone.in/products/hiby-r1-unboxed) | Touchscreen Linux DAP, CS43131 DAC |
 | FiiO CP13 | US $99-129; India ₹8,799 (MRP ₹8,999), launch ₹9,999 | [Headphone Zone](https://www.headphonezone.in/products/fiio-cp13), [FoneArena](https://www.fonearena.com/blog/422574/fiio-cp13-portable-stereo-cassette-player-price-india-features.html), [What Hi-Fi](https://www.whathifi.com/news/you-can-now-buy-fiios-portable-cassette-player-in-a-trendy-transparent-finish) | New portable cassette player; sold in a transparent shell too |
 | FiiO JM21 | US $199 launch; India ₹19,999 (MRP ₹24,999, unboxed; listed as discontinued) | [TechRadar](https://www.techradar.com/audio/this-affordable-new-hi-res-music-player-is-the-ipod-replacement-ive-been-waiting-for), [Headphone Zone](https://www.headphonezone.in/products/fiio-jm21-unboxed) | Android DAP, "iPod replacement" framing |
 | Shanling M0 Pro | about US $229 (review figure); no India price found | [e-catalog comparison](https://e-catalog.com/cmp/158178/jm21-vs-m0-pro/) | Very small touchscreen DAP |
@@ -80,7 +80,7 @@ DAC/headphone path, good keys and a designed enclosure, not by being more progra
 | Product | Price found | Source |
 |---|---|---|
 | Light Phone III | US $699 now; launched at $799 (2025); Light Phone II was $299 | [9to5Google](https://9to5google.com/2025/03/27/minimalist-light-phone-3-launches-with-a-maximalist-799-price/), [The Gadgeteer, 2026](https://the-gadgeteer.com/2026/04/17/minimalist-phones-2026/) |
-| Light Flip (clamshell, aimed at Gen Z) | US $299; music app plays loaded files, not streaming | [Fast Company](https://www.fastcompany.com/91549434/is-the-light-phone-getting-too-smart) |
+| Light Flip (clamshell, aimed at Gen Z) | US $299 pre-order, announced July 2026, shipping from April 2027; music app plays loaded files, not streaming | [Fast Company](https://www.fastcompany.com/91549434/is-the-light-phone-getting-too-smart) |
 | Minimal phone / Mudita Kompakt | from $399 / about $369 on sale | [The Gadgeteer](https://the-gadgeteer.com/2026/04/17/minimalist-phones-2026/) |
 
 Light says Gen Z users like flip phones but complain about build quality (Fast Company). A Taiwanese report on
@@ -108,9 +108,11 @@ No India-specific DAP unit data was found.
 ## 4. Takeaways for positioning and styling
 
 1. Do not compete on audio specs. Every DAP in the table beats a PCM5102A/SBC path on paper.
-2. The open price gap: nothing between the $29.90 Cardputer and the $99 Pocket Operator is a finished,
-   physical-key music object with a real headphone path. In India that gap is roughly ₹3,000-8,000, where the
-   Echo Mini (₹5,999) and CP13 (₹8,799) sell on form. `JUDGEMENT`.
+2. The price gap is narrower than first written. The Echo Mini ($49.99) is a finished physical-button player
+   with a real headphone path, so it sits inside the $29.90-$99 range. What nothing in that range offers is a
+   full keypad, open firmware and a synth mode together. The unit cost estimate in FINAL-PLAN.md puts a
+   100-unit run at about ₹3,700 before GST and margin, so the FR4 Deck would sell next to the CP13 (₹8,799)
+   and Snowsky DISC (₹8,999), not below the Echo Mini. `JUDGEMENT`.
 3. Exposed electronics is an established, accepted look in this exact category (Pocket Operator since 2015,
    Nothing since 2022, CP13 transparent shell). It reads as intentional when everything else is controlled.
 4. 16 physical keys + eyes-free control + a synth mode is the one thing none of the budget DAPs offer

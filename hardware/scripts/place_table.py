@@ -1,0 +1,409 @@
+"""Placement, net classes, zones and pre/post-routing for the FR4 Deck v2 board.
+
+All coordinates: front view, mm, origin = board top-left (see placement_spec.py).
+Parts on the back side are mirrored left-right by KiCad; positions are still front-view.
+"""
+import math, json, os, re
+import numpy as np
+import pcbnew
+from placement_spec import *
+
+mm = pcbnew.FromMM
+OX, OY = 50.0, 50.0
+
+NETCLASSES = [  # name, width, clearance, via dia, via drill
+    ("Power", 0.5, 0.2, 0.8, 0.4),
+    ("Rail", 0.3, 0.2, 0.6, 0.3),
+    ("Audio", 0.3, 0.2, 0.6, 0.3),
+    ("USB", 0.3, 0.15, 0.6, 0.3),
+]
+CLASS_OF = {
+    "Power": ["/VBUS", "/VBUS_C", "/VSYS", "/VBAT", "/VBAT_CONN", "/+3V3", "/GND"],
+    "Rail": ["/+3V3_DAC", "/+3V3_HP", "/+3V3_DACD", "/TPA_HPVDD", "/TPA_HPVSS", "/DAC_VNEG", "/DAC_LDOO",
+             "/DAC_CAPP", "/DAC_CAPM", "/TPA_CPP", "/TPA_CPN", "/BZ_P", "/BZ_N"],
+    "Audio": ["/DAC_L", "/DAC_R", "/AMP_INL", "/AMP_INR", "/TPA_INLP", "/TPA_INLN", "/TPA_INRP", "/TPA_INRN",
+              "/HP_L", "/HP_R"],
+    "USB": ["/USB_DP", "/USB_DM"],
+}
+# nets connected through planes (not autorouted): each SMD pad gets a fan-out via
+PLANE_NETS = ["/GND", "/+3V3"]
+
+
+def net_class(name):
+    for c, lst in CLASS_OF.items():
+        if name in lst:
+            return c
+    return None
+
+
+def write_project(pcb_path, nets):
+    pro = pcb_path[:-10] + ".kicad_pro"
+    d = json.load(open(pro)) if os.path.exists(pro) else {}
+    d["meta"] = {"filename": os.path.basename(pro), "version": 1}
+    base = {"name": "Default", "clearance": 0.15, "track_width": 0.2, "via_diameter": 0.6, "via_drill": 0.3,
+            "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.2, "diff_pair_gap": 0.25,
+            "diff_pair_via_gap": 0.25, "wire_width": 6, "bus_width": 12, "line_style": 0,
+            "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}
+    classes = [base]
+    for n, w, c, vd, vh in NETCLASSES:
+        cl = dict(base); cl.update(name=n, clearance=c, track_width=w, via_diameter=vd, via_drill=vh)
+        classes.append(cl)
+    pats = [{"netclass": c, "pattern": n} for c, lst in CLASS_OF.items() for n in lst]
+    d["net_settings"] = {"classes": classes, "meta": {"version": 3}, "net_colors": None,
+                         "netclass_assignments": None, "netclass_patterns": pats}
+    ds = d.setdefault("board", {}).setdefault("design_settings", {})
+    ds.setdefault("rules", {}).update({
+        "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.6, "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.15, "min_copper_edge_clearance": 0.5, "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.5, "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.12,
+        "min_microvia_diameter": 0.2, "min_microvia_drill": 0.1, "solder_mask_to_copper_clearance": 0.0,
+        "max_error": 0.005, "min_resolved_spokes": 1, "use_height_for_length_calcs": True,
+        "allow_blind_buried_vias": False, "allow_microvias": False})
+    # silk findings are cosmetic: the gerber export subtracts mask openings from silk
+    ds.setdefault("rule_severities", {}).update({
+        "silk_overlap": "ignore", "silk_over_copper": "ignore", "silk_edge_clearance": "ignore",
+        "lib_footprint_issues": "ignore", "lib_footprint_mismatch": "ignore"})
+    json.dump(d, open(pro, "w"), indent=2)
+
+
+# ---------------------------------------------------------------- geometry helpers
+def P(x, y): return pcbnew.VECTOR2I(mm(float(OX + x)), mm(float(OY + y)))
+def xy(v): return (pcbnew.ToMM(v.x) - OX, pcbnew.ToMM(v.y) - OY)
+
+
+def pad_xy(fp, num):
+    for p in fp.Pads():
+        if p.GetNumber() == num:
+            return xy(p.GetPosition())
+    raise KeyError((fp.GetReference(), num))
+
+
+# areas on the back that auto-placement must leave free (x0,y0,x1,y1)
+KEEP_FREE = [
+    (0.0, 19.0, 12.0, 34.0),   # board below the antenna end (RF clearance), see layout-rules.md section 4
+]
+
+
+class Placer:
+    def __init__(self, b, fps):
+        self.b, self.fps = b, fps
+        self.occ = {"F": [], "B": []}
+        self.tht = []
+        self.placed = set()
+        self.local = {ref: self._local_pads(fp) for ref, fp in fps.items()}
+
+    @staticmethod
+    def _local_pads(fp):
+        pos = fp.GetPosition()
+        d = {}
+        for p in fp.Pads():
+            q = p.GetPosition() - pos
+            d.setdefault(p.GetNumber(), []).append((pcbnew.ToMM(q.x), pcbnew.ToMM(q.y)))
+        return d
+
+    def set(self, ref, x, y, rot=0, side="B"):
+        fp = self.fps[ref]
+        if fp.IsFlipped():
+            fp.Flip(fp.GetPosition(), True)
+        fp.SetOrientationDegrees(0)
+        fp.SetPosition(P(x, y))
+        fp.SetOrientationDegrees(rot)
+        if side == "B":
+            fp.Flip(fp.GetPosition(), True)
+
+    def affine(self, ref):
+        """f(lx, ly) -> board (x, y) for local (rot 0, unflipped) footprint coordinates."""
+        fp = self.fps[ref]
+        pos = {}
+        for p in fp.Pads():
+            pos.setdefault(p.GetNumber(), []).append(xy(p.GetPosition()))
+        L, B = [], []
+        for num, lst in self.local[ref].items():
+            if num and num in pos and len(pos[num]) == len(lst) == 1:
+                L.append(lst[0]); B.append(pos[num][0])
+        A = np.array([[lx, ly, 1.0] for lx, ly in L]); Bm = np.array(B)
+        M, *_ = np.linalg.lstsq(A, Bm, rcond=None)
+        return lambda lx, ly: tuple(np.array([lx, ly, 1.0]) @ M)
+
+    def orient(self, ref, side, lvec, want, x=40.0, y=60.0):
+        """rotation so the local direction lvec points along want (board, front view)."""
+        best = None
+        for rot in (0, 90, 180, 270):
+            self.set(ref, x, y, rot, side)
+            f = self.affine(ref)
+            v = np.array(f(*lvec)) - np.array(f(0, 0))
+            s = float(v @ np.array(want)) / (np.linalg.norm(v) + 1e-9)
+            if best is None or s > best[0]:
+                best = (s, rot)
+        self.set(ref, x, y, best[1], side)
+
+    def align(self, ref, local_pt, target):
+        cur = self.affine(ref)(*local_pt)
+        fp = self.fps[ref]
+        x, y = xy(fp.GetPosition())
+        fp.SetPosition(P(x + target[0] - cur[0], y + target[1] - cur[1]))
+
+    def rect(self, ref):
+        fp = self.fps[ref]
+        bb = None
+        for g in fp.GraphicalItems():
+            if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+                r = g.GetBoundingBox()
+                if bb is None:
+                    bb = r
+                else:
+                    bb.Merge(r)
+        if bb is None:
+            bb = fp.GetBoundingBox(False, False)
+        x0, y0 = xy(bb.GetOrigin()); x1, y1 = xy(bb.GetEnd())
+        return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+
+    def commit(self, ref):
+        fp = self.fps[ref]
+        side = "B" if fp.IsFlipped() else "F"
+        self.occ[side].append(self.rect(ref))
+        for p in fp.Pads():
+            if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+                x, y = xy(p.GetPosition())
+                s = p.GetSize()
+                self.tht.append((x, y, max(pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)) / 2 + 0.3))
+        self.placed.add(ref)
+
+    def fits(self, r, side, margin=0.15):
+        x0, y0, x1, y1 = r
+        if x0 < 0.7 or y0 < 0.7 or x1 > BOARD_W - 0.7 or y1 > BOARD_H - 0.7:
+            return False
+        if x0 < NOTCH_W + 0.7 and y0 < NOTCH_H + 0.7:
+            return False
+        for kx0, ky0, kx1, ky1 in KEEP_FREE:
+            if x0 < kx1 and x1 > kx0 and y0 < ky1 and y1 > ky0:
+                return False
+        for (a0, b0, a1, b1) in self.occ[side]:
+            if x0 < a1 + margin and x1 > a0 - margin and y0 < b1 + margin and y1 > b0 - margin:
+                return False
+        for (cx, cy, rr) in self.tht:
+            nx, ny = min(max(cx, x0), x1), min(max(cy, y0), y1)
+            if (nx - cx) ** 2 + (ny - cy) ** 2 < rr ** 2:
+                return False
+        for (hx, hy) in MOUNT_HOLES:
+            nx, ny = min(max(hx, x0), x1), min(max(hy, y0), y1)
+            if (nx - hx) ** 2 + (ny - hy) ** 2 < (MOUNT_PAD / 2 + 0.4) ** 2:
+                return False
+        return True
+
+    def near(self, ref, tx, ty, side="B", rots=(0, 90, 180, 270), rmax=16.0):
+        step = 0.25
+        n = int(rmax / step)
+        cands = sorted((math.hypot(i, j) * step, tx + i * step, ty + j * step)
+                       for i in range(-n, n + 1) for j in range(-n, n + 1) if math.hypot(i, j) * step <= rmax)
+        for d, x, y in cands:
+            for rot in rots:
+                self.set(ref, x, y, rot, side)
+                if self.fits(self.rect(ref), side):
+                    self.commit(ref)
+                    return True
+        print("WARN could not place", ref, "near", tx, ty)
+        self.commit(ref)
+        return False
+
+
+def place(b, fps, comps, nets, pinnet, Pfun):
+    pl = Placer(b, fps)
+    # ---- front: keys, OLED header, LED
+    for n in range(1, 17):
+        r, c = (n - 1) // 4, (n - 1) % 4
+        pl.set("SW%d" % n, KEY_COL_X[c] - 6.25, KEY_ROW_Y[r] - 2.5, 0, "F")
+        pl.commit("SW%d" % n)
+    # OLED header: horizontal row on the module's top edge, centred on x = 38.
+    # ASSUMPTION (vendor-dependent): hole row 1.5 mm below the module top edge.
+    hy = OLED_CENTER[1] - OLED_MODULE[1] / 2 + 1.5
+    pl.orient("J3", "F", (0, 1), (1, 0))
+    pl.align("J3", pl.local["J3"]["1"][0], (38.0 - 1.5 * 2.54, hy))
+    pl.commit("J3")
+    pl.set("D18", LED_CHARGE[0], LED_CHARGE[1], 0, "F"); pl.commit("D18")
+    cx, cy = OLED_CENTER; w, h = OLED_MODULE
+    pl.occ["F"].append((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
+
+    # ---- back: ESP32, antenna end at the left edge over the notch
+    pl.orient("U1", "B", (0, 1), (1, 0))                    # local +y = away from the antenna
+    pl.align("U1", (0.0, -15.79), (0.0, 10.0))               # antenna end of the module at x = 0
+    pl.commit("U1")
+
+    # audio corner (top right, back)
+    pl.orient("J2", "B", (0, -1), (0, -1))                  # plug opening at the top edge
+    pl.align("J2", (0.0, -8.5), (64.0, -0.5))
+    pl.commit("J2")
+    pl.set("U7", 55.5, 9.0, 0, "B"); pl.commit("U7")
+    pl.set("U6", 50.0, 24.0, 0, "B"); pl.commit("U6")
+    pl.set("U4", 42.0, 31.0, 0, "B"); pl.commit("U4")
+    pl.set("U5", 63.0, 24.0, 0, "B"); pl.commit("U5")
+
+    # bottom edge: USB-C, ESD, charger, LDO, battery, slide switch, CH340, SD
+    pl.orient("J1", "B", (0, 1), (0, 1))
+    pl.align("J1", (0.0, 3.65), (38.0, BOARD_H + 0.6))
+    pl.commit("J1")
+    pl.set("U9", 38.0, 109.5, 0, "B"); pl.commit("U9")
+    pl.set("U2", 50.0, 112.0, 0, "B"); pl.commit("U2")
+    pl.set("U3", 58.0, 104.5, 0, "B"); pl.commit("U3")
+    ys = EDGE_PARTS["SW_POWER"]["y"]
+    pl.orient("SW17", "B", (0, 1), (1, 0))
+    pl.align("SW17", (0.0, 3.15), (BOARD_W + 1.0, ys))       # knob 1 mm past the right edge
+    pl.commit("SW17")
+    pl.orient("J4", "B", (0, 1), (0, -1))                   # wire entry faces up (battery behind the keys)
+    pl.align("J4", (0.0, 0.0), (64.0, 114.5))
+    pl.commit("J4")
+    pl.set("U8", 27.5, 106.5, 90, "B"); pl.commit("U8")
+    yd = EDGE_PARTS["J_SD"]["y"]
+    pl.orient("J5", "B", (0, 1), (-1, 0))
+    pl.align("J5", (0.0, 8.12), (-0.2, yd))
+    pl.commit("J5")
+    pl.set("BZ1", 29.0, 70.0, 0, "B"); pl.commit("BZ1")
+    pl.near("SW18", 31.0, 6.5); pl.near("SW19", 31.0, 14.0)
+
+    # ---- key diodes, under each key next to switch pin 1
+    for n in range(1, 17):
+        r, c = (n - 1) // 4, (n - 1) % 4
+        pl.near("D%d" % n, KEY_COL_X[c] - 2.0, KEY_ROW_Y[r] - 2.5, "B", rots=(0, 180))
+
+    order = sorted([r for r in fps if r not in pl.placed and r[0] in "CRDQFLT"],
+                   key=lambda r: (_prio(comps[r]), r))
+    for ref in order:
+        tx, ty = _target(pl, ref, comps, pinnet, fps)
+        pl.near(ref, tx, ty, "B")
+
+    for ref, fp in fps.items():
+        t = fp.Reference()
+        t.SetLayer(pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); t.SetTextThickness(mm(0.12))
+        t.SetMirrored(fp.IsFlipped())
+        fp.Value().SetVisible(False)
+    add_front_silk(b)
+    return pl
+
+
+def _prio(c):
+    note = c["fields"].get("Note", "")
+    v = c["value"]
+    if any(k in note for k in ("flying", "VNEG", "HPVSS", "HPVDD", "LDOO")):
+        return 0
+    if v.startswith("100nF") or "series R" in note or note.startswith("at U1"):
+        return 1
+    if note.startswith(("U", "J")):
+        return 2
+    return 3
+
+
+SPECIAL_TARGET = {
+    "TH1": ("J4", "1", (-4, -3)), "Q1": ("J4", "1", (0, -5)), "R7": ("J4", "1", (3, -5)),
+    "R13": ("SW17", "2", (-4, 0)),
+    "C13": ("U1", "3", (0, 2.5)), "R14": ("U1", "3", (1.8, 2.5)), "R15": ("U1", "25", (0, -2.5)),
+    "Q2": ("U8", "14", (4, 0)), "Q3": ("U8", "13", (4, 0)), "R19": ("U8", "13", (6.5, 0)), "R20": ("U8", "14", (6.5, 0)),
+    "R1": ("J1", "A5", (-1, -3.5)), "R2": ("J1", "B5", (1, -3.5)), "F1": ("J1", "A9", (5, -5)),
+    "R36": ("BZ1", "1", (0, -3)), "D19": ("BZ1", "2", (-3, 0)), "Q4": ("BZ1", "2", (0, 4)), "R37": ("BZ1", "2", (0, 7)),
+    "R17": ("U1", "24", (2.5, 0)),
+    "D20": ("J2", "T", (-2.5, 0)), "D21": ("J2", "R", (2.5, 1)), "R38": ("J2", "TN", (-3, 2)),
+    "R21": ("J3", "4", (0, 3)), "R22": ("J3", "3", (0, 3)),
+    "R23": ("J5", "2", (2.5, 0)), "R24": ("J5", "3", (2.5, 0)), "R25": ("J5", "7", (2.5, 0)),
+    "R26": ("J5", "8", (2.5, 0)), "R27": ("J5", "1", (2.5, 0)),
+    "C18": ("J5", "4", (3, 0)), "C19": ("J5", "4", (3, 1)),
+    "R39": ("U1", "6", (0, 3)), "R40": ("U1", "7", (0, 3)), "R41": ("U1", "5", (0, 3)), "R42": ("U1", "23", (0, 3)),
+    "R9": ("U1", "9", (0, 3)), "R10": ("U1", "27", (0, -3)), "R16": ("U1", "14", (0, 3)),
+    "R11": ("U1", "4", (0, 4)), "R12": ("U1", "4", (1.8, 4)), "C4": ("U1", "4", (0, 2.5)),
+    "D17": ("U2", "9", (0, -4)), "R8": ("D18", "2", (0, -3)),
+    "FB1": ("U6", "20", (0, -2.5)),
+    "C16": ("J3", "2", (0, 3)), "C17": ("J3", "2", (1, 3)),
+    "C11": ("U1", "2", (0, 3)), "C12": ("U1", "2", (0, 2)),
+    "C14": ("U8", "16", (0, -2)), "C15": ("U8", "4", (0, 2)), "R18": ("U8", "4", (0, 3.5)),
+    "C5": ("U3", "1", (0, 2.5)), "C6": ("U3", "5", (0, -2.5)),
+    "C7": ("U4", "1", (0, 2.5)), "C8": ("U4", "5", (0, -2.5)),
+    "C9": ("U5", "1", (0, 2.5)), "C10": ("U5", "5", (0, -2.5)),
+    "R32": ("U6", "6", (-2.5, 0)), "R34": ("U6", "7", (-2.5, 0)),
+    "R33": ("U6", "6", (-2.5, 2)), "R35": ("U6", "7", (-2.5, 2)),
+    "C29": ("U7", "2", (-3, 2)), "C30": ("U7", "3", (-3, 2)),
+}
+
+
+def _target(pl, ref, comps, pinnet, fps):
+    if ref in SPECIAL_TARGET:
+        a, pin, (dx, dy) = SPECIAL_TARGET[ref]
+        x, y = pad_xy(fps[a], pin)
+        return x + dx, y + dy
+    note = comps[ref]["fields"].get("Note", "")
+    m = re.match(r"(?:DC block |)(U\d+|J\d+)\b.*?(?:pins? )(\d+)", note)
+    if m and m.group(1) in fps:
+        x, y = pad_xy(fps[m.group(1)], m.group(2))
+        cx, cy = xy(fps[m.group(1)].GetPosition())
+        v = np.array([x - cx, y - cy]); v = v / (np.linalg.norm(v) + 1e-9)
+        return x + 1.8 * v[0], y + 1.8 * v[1]
+    my = [n for (r, p), n in pinnet.items() if r == ref]
+    for pref in ("UJSB", "UJSBCRDQ"):
+        for n in my:
+            if n in PLANE_NETS:
+                continue
+            for (r, p), n2 in pinnet.items():
+                if n2 == n and r != ref and r in pl.placed and r[0] in pref:
+                    return pad_xy(fps[r], p)
+    return 38.0, 60.0
+
+
+# ---------------------------------------------------------------- front silkscreen (aesthetics-market)
+SILK_TEXT = [  # text, x, y, height, justify ("c" centred on x/y, "l" left at x, "r" right at x; y = baseline for l/r)
+    ("PREV", 13, 70, 1.2, "c"), ("PLAY", 29, 70, 1.2, "c"), ("NEXT", 45, 70, 1.2, "c"),
+    ("VOL+", 63, 54, 1.2, "c"), ("VOL-", 63, 70, 1.2, "c"), ("VIEW", 63, 86, 1.2, "c"),
+    ("MENU", 13, 102, 1.2, "c"), ("MUTE", 29, 102, 1.2, "c"), ("SOURCE", 63, 102, 1.2, "c"),
+    ("HOLD LOCK", 13, 103.6, 1.0, "c"),
+    ("FR4 DECK", 7, 108, 2.5, "l"), ("16-KEY TACTILE AUDIO TERMINAL", 69, 108, 1.2, "r"),
+    ("DAP-ESP32-M16  REV 2.0  2026", 7, 111.2, 1.2, "l"), ("DESIGNED BY GEO / NID AMARAVATI", 69, 111.2, 1.2, "r"),
+    ("CHG", 40.5, 113.5, 1.2, "lc"),
+]
+
+
+def _silk_line(b, x0, y0, x1, y1, w=0.15):
+    s = pcbnew.PCB_SHAPE(b)
+    s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.F_SilkS); s.SetWidth(mm(w))
+    s.SetStart(P(x0, y0)); s.SetEnd(P(x1, y1))
+    b.Add(s)
+
+
+def add_front_silk(b):
+    for txt, x, y, hgt, j in SILK_TEXT:
+        t = pcbnew.PCB_TEXT(b)
+        t.SetText(txt); t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(hgt), mm(hgt)))
+        t.SetTextThickness(mm(max(0.15, hgt * 0.15)))
+        t.SetPosition(P(x, y))
+        if j == "c":
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        elif j == "lc":
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        else:
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if j == "l" else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+            t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_BOTTOM)
+        b.Add(t)
+    # display frame: 1 mm outside the planned 34 x 20 plate aperture
+    x0, y0, x1, y1 = 38 - 18, 20 - 11, 38 + 18, 20 + 11
+    # skipped: it would sit under the OLED module body (module 35.4 x 33.5 covers it); see mechanical-interface.md
+    # edge rulers, y 40..100, broken 4 mm around M3 pads
+    breaks = {"L": [38.0, 70.0], "R": [70.0]}
+    for side, x_edge, sgn in (("L", 0.6, 1), ("R", 75.4, -1)):
+        for yy in range(40, 101):
+            if any(abs(yy - c) < MOUNT_PAD / 2 + 2.0 for c in breaks[side]):
+                continue
+            ln = 2.5 if yy % 5 == 0 else 1.2
+            _silk_line(b, x_edge, yy, x_edge + sgn * ln, yy)
+
+
+# ---------------------------------------------------------------- routing helpers
+FIDUCIALS = [("F", (10.0, 116.5)), ("F", (66.0, 116.0)), ("F", (68.0, 14.0)),
+             ("B", (4.0, 99.0)), ("B", (72.0, 99.0)), ("B", (40.0, 3.0))]
+
+
+def antenna_keepouts():
+    x0, y0, x1, y1 = KEEP_FREE[0]
+    return [([(0.0, NOTCH_H), (x1, NOTCH_H), (x1, y1), (0.0, y1)], "ANTENNA_RF_CLEARANCE")]
+
+
+def power_zones():
+    full = [(NOTCH_W + 0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5),
+            (0.5, NOTCH_H + 0.5), (NOTCH_W + 0.5, NOTCH_H + 0.5)]
+    return [("/+3V3", pcbnew.In2_Cu, full, 0)]

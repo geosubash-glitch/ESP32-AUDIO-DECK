@@ -1,0 +1,17 @@
+# STATUS: aesthetics-market
+
+## Done
+- market-research.md: market map (DAPs, cassette revival, TE/Playdate/Analogue, ESP32 handhelds, dumbphones), prices checked 2026-12-26 with sources, India prices where found.
+- positioning.md: three positions, recommendation "open pocket music deck" (board as the face, one-job player, synth as extra).
+- styling-directions.md: references, directions A Open Deck / B Clear Cassette / C Instrument; recommend B; form rules.
+- cmf.md: prototype and small-batch materials, colours, finishes, India feasibility and cost signals.
+- casing-design-brief.md: must-haves M1-M18, styling rules, CMF, 4 references.
+- moodboard.html / moodboard.png: own drawing of direction B from placement.md numbers.
+- PCB: pcb-layout agreed black mask + white silk, ENIG-or-HASL at quote, tented vias, clean front, reserved silk box x 3-73 y 101-112. Silk text and positions sent; final words confirmed by ixd (PREV PLAY NEXT VOL+ VOL- VIEW SOURCE MUTE MENU, HOLD LOCK) and resent.
+
+## Open
+- pcb-electrical: switch actuator height and battery size (drive thickness, HF-02).
+- OLED module glass outline (plate aperture, silk frame).
+- JLC live quote: is ENIG offered with black mask on 4-layer 1.6 mm.
+- Owner decisions: direction B, key legend typeface (Anybody vs mono), tray colour.
+- Not checked: BT receiver/DAC prices (FiiO BTR, Qudelix), Flipper official price, injection tooling cost, tinted MJF availability.

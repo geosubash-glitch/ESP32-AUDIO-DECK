@@ -40,7 +40,7 @@ EDGE_PARTS = {
     "SW_POWER": dict(edge="right", y=107.0, side="back", what="SPDT slide power switch, recessed"),
     "J_SD": dict(edge="left", y=109.0, side="back", what="microSD push-push slot"),
 }
-LED_CHARGE = (50.0, 113.0)           # front side, under a light pipe / window
+LED_CHARGE = (38.0, 113.5)           # front side, under a light pipe / window
 
 # zones on the back side (x0, y0, x1, y1)
 ZONES = {
@@ -49,3 +49,6 @@ ZONES = {
     "power (USB-C, charger, regulator, battery)": (20.0, 101.0, 76.0, 120.0),
     "storage (SD)": (0.0, 101.0, 18.0, 120.0),
 }
+
+# front silkscreen area reserved for aesthetics-market (product block, function labels)
+SILK_RESERVED = (3.0, 101.0, 73.0, 112.0)

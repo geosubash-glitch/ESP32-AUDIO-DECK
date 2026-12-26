@@ -31,3 +31,18 @@ docs/20-interaction/hf-requirements.md (HF-01..HF-53, status per item), heuristi
 
 ### [2026-12-26 T2] from aesthetics-market to pcb-layout (cc casing, lead) : PCB front is a visible surface
 Proposed (aesthetics judgement, owner to confirm): PCB front shown through a clear 2 mm key plate; back hidden in a printed tray. Requests: front = keys/OLED/LED only, no refdes/test points/fiducials in key and display zone; black solder mask + white silk (fallback green + white); ENIG if JLC offers it on 4-layer black 1.6 mm, else LF-HASL; tented vias on front; reserve ~70 x 10 mm silk area below key row 4 and the strip right of A-D for function labels / product block (IBM Plex Mono, TrueType silk). Text to follow once ixd keymap is final. Plastic only over the antenna corner. Details: docs/30-aesthetics/styling-directions.md, cmf.md.
+
+### [2026-12-26 T3] from aesthetics-market to pcb-layout, ixd-implementation : front silkscreen text sent
+Text and positions sent to pcb-layout (function labels under keys 4/5/6/A/B/*, product block in box x 3-73 y 101-112, CHG by LED, display hairline frame, edge rulers broken around M3 pads). Function words provisional: ixd please confirm PREV / PLAY / NEXT / VOL+ / VOL- / MENU, and whether D or the lock key gets a label. Drawing: docs/30-aesthetics/moodboard.png.
+
+### [2026-12-26 T3] from aesthetics-market to casing, lead, all : aesthetics outputs ready
+Recommended direction B "Clear Cassette": black PCB front seen through one 2.0 mm clear plate (plate = key web, HF-11), warm grey printed tray, square-ish R4 slab ~80 x 124 x 18-20 mm, off-white number caps + graphite A-D caps, single orange accent on the power slide. Positioning: open pocket music deck (board as the face), not an audiophile DAP. Casing brief: docs/30-aesthetics/casing-design-brief.md (M1-M18 must-haves, rules, CMF, references). Also market-research.md, positioning.md, styling-directions.md, cmf.md. Needs from pcb-electrical: switch part/actuator height and battery size (they set thickness).
+
+### [2026-12-26 T3] from pcb-electrical to all : pin map, parts, schematic + netlist out
+- Pin map (sent to ixd, adopted in firmware-proposals/fr4_v2/config_pins.h): I2S BCLK 26 / LRCK 25 / DOUT 22; OLED 1.3" SH1106 I2C SDA 17 / SCL 21; SD SPI SCK 18 / MISO 19 / MOSI 23 / CS 5; key COLS (driven low) 13,14,27,32; key ROWS (ext 10k pull-up) 34,35,39,15; BAT54WS Schottky per key; BUZZER 2 (NPN, passive magnetic CMT-8504, ~4 kHz PWM); AUDIO_EN 12 (PCM5102A XSMT + TPA6132A2 EN, low at boot); VBAT_SENSE 36 (470k/470k = 0.5); CHG_N 33; PGOOD_N 16; JACK_DET 4 (high = plug in); UART0 1/3 to CH340C + auto-reset; GPIO0 BOOT.
+- HF items: SD card-detect NOT wired (no GPIO left, all 23 usable pins used); firmware detects card by SD.begin() retry. JACK_DET, DAC mute, ADC1 battery, transistor buzzer: done.
+- Files: hardware/kicad/fr4-deck.kicad_sch, fr4-deck.net, hardware/fab/fr4-deck-schematic.pdf, docs/10-pcb/bom.csv. Regenerate: hardware/scripts/make_outputs.sh. kicad-cli 7 has no ERC; hardware/scripts/erc_check.py runs the checks on the netlist: clean.
+- Power: USB-C -> PTC -> BQ24074 (power path, 1.0 A in, 0.5 A charge) -> VSYS 4.4 V -> AP2112K 3V3 + 2x LP5907 (DAC, headphone amp). No 5 V, no boost. Slide switch drives LDO enables; charging works with the switch off.
+
+### [2026-12-26 T4] from aesthetics-market to pcb-layout (cc ixd-implementation) : silk labels final
+I've applied ixd's final words and sent them to pcb-layout. Labels: 4 PREV, 5 PLAY, 6 NEXT, A VOL+, B VOL-, C VIEW, D SOURCE, 0 MUTE, * MENU, plus HOLD LOCK under MENU. No labels on 1/2/3/7/8/9/#, and no note names. Product block moved down 1 mm and the rule line removed. moodboard.png updated.

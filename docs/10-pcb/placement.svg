@@ -70,8 +70,8 @@
 <text x="584.0" y="758.0" font-family="Helvetica,Arial" font-size="10" text-anchor="start" fill="#222">power slide</text>
 <rect x="104.0" y="722.0" width="96.0" height="84.0" fill="#888" stroke="#000"/>
 <text x="101.0" y="770.0" font-family="Helvetica,Arial" font-size="10" text-anchor="end" fill="#222">microSD</text>
-<circle cx="410.0" cy="788.0" r="7.2" fill="#f5a623"/>
-<text x="425.0" y="794.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#fff">charge LED (front)</text>
+<circle cx="338.0" cy="791.0" r="7.2" fill="#f5a623"/>
+<text x="353.0" y="797.0" font-family="Helvetica,Arial" font-size="9" text-anchor="start" fill="#fff">charge LED (front)</text>
 <text x="338.0" y="890.0" font-family="Helvetica,Arial" font-size="12" text-anchor="middle" fill="#222">76 mm</text>
 <text x="620.0" y="398.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">120 mm</text>
 <text x="636.0" y="120.0" font-family="Helvetica,Arial" font-size="12" text-anchor="start" fill="#222">FR4 Deck v2: PCB placement, front view</text>
